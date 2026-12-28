@@ -24,6 +24,45 @@ public class ReticulaBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
 
     @Override
     protected void addTags(final HolderLookup.Provider registries) {
+        builder(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.TIN_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.DEEPSLATE_TIN_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.ZINC_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.DEEPSLATE_ZINC_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.NICKEL_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.DEEPSLATE_NICKEL_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.TIN_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.ZINC_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.NICKEL_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUPRONICKEL_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BRONZE_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BRASS_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_STAIRS).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_SLAB).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_VERTICAL_SLAB).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BRASS_LANTERN).orElseThrow());
+        builder(BlockTags.NEEDS_STONE_TOOL)
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.TIN_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.DEEPSLATE_TIN_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.ZINC_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.DEEPSLATE_ZINC_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.NICKEL_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.DEEPSLATE_NICKEL_ORE).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.TIN_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.ZINC_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.NICKEL_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUPRONICKEL_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BRONZE_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BRASS_BLOCK).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_STAIRS).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_SLAB).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_VERTICAL_SLAB).orElseThrow());
+        builder(BlockTags.SLABS)
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_SLAB).orElseThrow());
+        builder(BlockTags.STAIRS)
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.CUT_BRASS_STAIRS).orElseThrow());
         builder(SmelterTier.BRICK.casings())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(Blocks.BRICKS).orElseThrow());
 

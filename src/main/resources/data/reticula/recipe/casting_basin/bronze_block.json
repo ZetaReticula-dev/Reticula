@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 169,
+  "metal": "reticula:bronze",
+  "result": {
+    "id": "reticula:bronze_block"
+  }
+}

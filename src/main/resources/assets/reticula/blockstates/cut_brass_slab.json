@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/cut_brass_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/cut_brass"
+    },
+    "type=top": {
+      "model": "reticula:block/cut_brass_slab_top"
+    }
+  }
+}

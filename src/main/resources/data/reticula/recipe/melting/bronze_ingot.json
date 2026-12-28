@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:bronze_ingot",
+  "metal": "reticula:bronze",
+  "time": 187
+}

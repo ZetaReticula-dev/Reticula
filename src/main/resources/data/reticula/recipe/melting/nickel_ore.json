@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:nickel_ore",
+  "metal": "reticula:nickel",
+  "ore": true,
+  "time": 264
+}

@@ -1,5 +1,8 @@
 package usa.reticula.blocks;
 
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
@@ -550,6 +553,29 @@ public class ReticulaBlocks {
 	public static final Block MOLTEN_STEEL;
 	public static final Block MOLTEN_GLASS;
 	public static final Block STEEL_BLOCK;
+	public static final Block TIN_ORE;
+	public static final Block DEEPSLATE_TIN_ORE;
+	public static final Block ZINC_ORE;
+	public static final Block DEEPSLATE_ZINC_ORE;
+	public static final Block NICKEL_ORE;
+	public static final Block DEEPSLATE_NICKEL_ORE;
+	public static final Block TIN_BLOCK;
+	public static final Block ZINC_BLOCK;
+	public static final Block NICKEL_BLOCK;
+	public static final Block CUPRONICKEL_BLOCK;
+	public static final Block BRONZE_BLOCK;
+	public static final Block BRASS_BLOCK;
+	public static final Block BRASS_LANTERN;
+	public static final Block CUT_BRASS;
+	public static final Block CUT_BRASS_STAIRS;
+	public static final Block CUT_BRASS_SLAB;
+	public static final Block CUT_BRASS_VERTICAL_SLAB;
+	public static final Block MOLTEN_TIN;
+	public static final Block MOLTEN_ZINC;
+	public static final Block MOLTEN_NICKEL;
+	public static final Block MOLTEN_BRONZE;
+	public static final Block MOLTEN_BRASS;
+	public static final Block MOLTEN_CUPRONICKEL;
 	public static final Block REINFORCED_GLASS;
 	public static final Block CAMPFIRE_KINDLING;
 	public static final Block CRANK_RECORD_PLAYER;
@@ -1787,6 +1813,41 @@ public class ReticulaBlocks {
 				.mapColor(MapColor.FIRE).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> 15)
 				.pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
 		STEEL_BLOCK = registerBlock("steel_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+		TIN_ORE = registerBlock("tin_ore", p -> new DropExperienceBlock(ConstantInt.of(0), p), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE));
+		DEEPSLATE_TIN_ORE = registerBlock("deepslate_tin_ore", p -> new DropExperienceBlock(ConstantInt.of(0), p), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE));
+		ZINC_ORE = registerBlock("zinc_ore", p -> new DropExperienceBlock(ConstantInt.of(0), p), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE));
+		DEEPSLATE_ZINC_ORE = registerBlock("deepslate_zinc_ore", p -> new DropExperienceBlock(ConstantInt.of(0), p), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE));
+		NICKEL_ORE = registerBlock("nickel_ore", p -> new DropExperienceBlock(ConstantInt.of(0), p), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE));
+		DEEPSLATE_NICKEL_ORE = registerBlock("deepslate_nickel_ore", p -> new DropExperienceBlock(ConstantInt.of(0), p), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE));
+		TIN_BLOCK = registerBlock("tin_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+		ZINC_BLOCK = registerBlock("zinc_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+		NICKEL_BLOCK = registerBlock("nickel_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+		CUPRONICKEL_BLOCK = registerBlock("cupronickel_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK));
+		BRONZE_BLOCK = registerBlock("bronze_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_ORANGE).sound(BlockSoundSets.COPPER));
+		BRASS_BLOCK = registerBlock("brass_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GOLD).sound(BlockSoundSets.COPPER));
+		BRASS_LANTERN = registerBlock("brass_lantern", LanternBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.LANTERN).mapColor(MapColor.GOLD));
+		CUT_BRASS = registerBlock("cut_brass", Block::new, BlockBehaviour.Properties.ofFullCopy(BRASS_BLOCK));
+		CUT_BRASS_STAIRS = registerBlock("cut_brass_stairs", p -> new ReticulaStairBlock(CUT_BRASS.defaultBlockState(), p), BlockBehaviour.Properties.ofFullCopy(CUT_BRASS));
+		CUT_BRASS_SLAB = registerBlock("cut_brass_slab", SlabBlock::new, BlockBehaviour.Properties.ofFullCopy(CUT_BRASS));
+		CUT_BRASS_VERTICAL_SLAB = registerBlock("cut_brass_vertical_slab", VerticalSlabBlock::new, BlockBehaviour.Properties.ofFullCopy(CUT_BRASS));
+		MOLTEN_TIN = registerBlock("molten_tin", p -> new MoltenMetalBlock(ReticulaFluids.MOLTEN_TIN, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.FIRE).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> 15)
+				.pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+		MOLTEN_ZINC = registerBlock("molten_zinc", p -> new MoltenMetalBlock(ReticulaFluids.MOLTEN_ZINC, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.FIRE).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> 15)
+				.pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+		MOLTEN_NICKEL = registerBlock("molten_nickel", p -> new MoltenMetalBlock(ReticulaFluids.MOLTEN_NICKEL, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.FIRE).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> 15)
+				.pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+		MOLTEN_BRONZE = registerBlock("molten_bronze", p -> new MoltenMetalBlock(ReticulaFluids.MOLTEN_BRONZE, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.FIRE).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> 15)
+				.pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+		MOLTEN_BRASS = registerBlock("molten_brass", p -> new MoltenMetalBlock(ReticulaFluids.MOLTEN_BRASS, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.FIRE).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> 15)
+				.pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
+		MOLTEN_CUPRONICKEL = registerBlock("molten_cupronickel", p -> new MoltenMetalBlock(ReticulaFluids.MOLTEN_CUPRONICKEL, p), BlockBehaviour.Properties.of()
+				.mapColor(MapColor.FIRE).replaceable().noCollision().randomTicks().strength(100.0F).lightLevel(state -> 15)
+				.pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
 		REINFORCED_GLASS = registerBlock("reinforced_glass", TransparentBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).requiresCorrectToolForDrops().strength(5.0F, 30.0F));
 
 		CAMPFIRE_KINDLING = registerBlock("campfire_kindling", CampfireKindlingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE));

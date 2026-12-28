@@ -38,6 +38,7 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.WritableRegistry;
 
+import usa.reticula.blocks.custom.smelting.MoltenMetal;
 import usa.reticula.particles.ReticulaParticles;
 import usa.reticula.particles.client.SteamParticle;
 import usa.reticula.blocks.custom.client.ScaledFoliageTintSource;
@@ -155,6 +156,18 @@ public class ReticulaClient implements ClientModInitializer {
 				new Material(Reticula.id("block/molten_debris_flow")), null, null));
 		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_NETHERITE, new FluidModel.Unbaked(new Material(Reticula.id("block/molten_netherite")),
 				new Material(Reticula.id("block/molten_netherite_flow")), null, null));
+		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_TIN, new FluidModel.Unbaked(new Material(MoltenMetal.TIN.texture()),
+				new Material(MoltenMetal.TIN.texture().withSuffix("_flow")), null, null));
+		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_ZINC, new FluidModel.Unbaked(new Material(MoltenMetal.ZINC.texture()),
+				new Material(MoltenMetal.ZINC.texture().withSuffix("_flow")), null, null));
+		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_NICKEL, new FluidModel.Unbaked(new Material(MoltenMetal.NICKEL.texture()),
+				new Material(MoltenMetal.NICKEL.texture().withSuffix("_flow")), null, null));
+		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_BRONZE, new FluidModel.Unbaked(new Material(MoltenMetal.BRONZE.texture()),
+				new Material(MoltenMetal.BRONZE.texture().withSuffix("_flow")), null, null));
+		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_BRASS, new FluidModel.Unbaked(new Material(MoltenMetal.BRASS.texture()),
+				new Material(MoltenMetal.BRASS.texture().withSuffix("_flow")), null, null));
+		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_CUPRONICKEL, new FluidModel.Unbaked(new Material(MoltenMetal.CUPRONICKEL.texture()),
+				new Material(MoltenMetal.CUPRONICKEL.texture().withSuffix("_flow")), null, null));
 		FluidRenderingRegistry.register(ReticulaFluids.MOLTEN_STEEL, new FluidModel.Unbaked(new Material(Reticula.id("block/molten_steel")),
 				new Material(Reticula.id("block/molten_steel_flow")), null, null));
 		// Vanilla's lava until molten glass has a texture of its own (MoltenGeometry.textureId borrows it too).

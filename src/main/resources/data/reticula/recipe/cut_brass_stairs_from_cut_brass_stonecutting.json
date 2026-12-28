@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "reticula:cut_brass",
+  "result": {
+    "id": "reticula:cut_brass_stairs"
+  }
+}

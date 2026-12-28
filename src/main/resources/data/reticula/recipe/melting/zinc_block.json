@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 810,
+  "ingredient": "reticula:zinc_block",
+  "metal": "reticula:zinc",
+  "time": 245
+}

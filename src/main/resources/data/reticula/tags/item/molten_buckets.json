@@ -6,6 +6,12 @@
     "reticula:molten_debris_bucket",
     "reticula:molten_netherite_bucket",
     "reticula:molten_steel_bucket",
-    "reticula:molten_glass_bucket"
+    "reticula:molten_glass_bucket",
+    "reticula:molten_tin_bucket",
+    "reticula:molten_zinc_bucket",
+    "reticula:molten_nickel_bucket",
+    "reticula:molten_bronze_bucket",
+    "reticula:molten_brass_bucket",
+    "reticula:molten_cupronickel_bucket"
   ]
 }

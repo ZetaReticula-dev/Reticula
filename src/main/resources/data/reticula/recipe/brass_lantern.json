@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "reticula:brass_ingot",
+    "T": "minecraft:torch"
+  },
+  "pattern": [
+    "B",
+    "T"
+  ],
+  "result": {
+    "id": "reticula:brass_lantern"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:deepslate_zinc_ore",
+  "metal": "reticula:zinc",
+  "ore": true,
+  "time": 82
+}

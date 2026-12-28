@@ -10,12 +10,12 @@ dd9ceeb8bc916eb6997b01e490fba0d84a753d73 data/minecraft/tags/block/features_cann
 91d60a1e2b05808497a3df98b6cf0277951f4ec8 data/minecraft/tags/block/guarded_by_piglins.json
 46ccf0c642ca1b1cccadb02bbba1506146ee3151 data/minecraft/tags/block/mineable/axe.json
 4fa1222f6559bfb8038de69920e0a9e9439f6620 data/minecraft/tags/block/mineable/hoe.json
-ff81e02f2ead31de46610f6556019abab5a8eac1 data/minecraft/tags/block/mineable/pickaxe.json
+f8280a6ec504963b82e00de500f752a2e99ba647 data/minecraft/tags/block/mineable/pickaxe.json
 8197cbc84a477435374d7694841ce0c483d630fb data/minecraft/tags/block/mineable/shovel.json
-4d44e7854e54bc2133b1f39fef93447ea9920ad5 data/minecraft/tags/block/needs_stone_tool.json
+1619cd7ce343a708a0607adf182f64c554dbdb1f data/minecraft/tags/block/needs_stone_tool.json
 91f6d2c10dc09c7802863cbc520f9db6d1aca9aa data/minecraft/tags/block/shears_major_breaking_speed.json
-1eb1464bb71926a24a47e116d7aaff69067eb210 data/minecraft/tags/block/slabs.json
-2f2e6b9ae749c91457875fac6e5684bd09498b4c data/minecraft/tags/block/stairs.json
+525a00ed17f25086f17dc654eb3966de786edab1 data/minecraft/tags/block/slabs.json
+bf545a6d36b26b096d1125a9f0123b2ba5537398 data/minecraft/tags/block/stairs.json
 38932e87c8d97a9eaa662c2114dc9380966d1f36 data/minecraft/tags/block/walls.json
 5efb29f476a8b05cc98e1c852f99a4c42beeb2cc data/reticula/tags/block/fletching_tables.json
 78324d910f5cc8784b4ebcd3728d920fa0ab2e6d data/reticula/tags/block/smelter_casings/brick.json

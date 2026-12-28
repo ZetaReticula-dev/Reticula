@@ -87,6 +87,66 @@ public final class ReticulaFluids {
 					.fogType(FogType.LAVA)
 					.fallDistanceMultiplier(0.5F)));
 
+	public static final FlowingFluid MOLTEN_TIN = registerFluid("molten_tin", new MoltenMetalFluid(MoltenMetal.TIN,
+			Fluid.Properties.of()
+					.bucketItem(ResourceKey.create(Registries.ITEM, Reticula.id("molten_tin_bucket")))
+					.soundEvent(SoundEvents.BUCKET_FILL_LAVA)
+					.dripParticle(ParticleTypes.DRIPPING_LAVA)
+					.explosionResistance(100.0F)
+					.randomTicking()
+					.drag(0.5F)
+					.fogType(FogType.LAVA)
+					.fallDistanceMultiplier(0.5F)));
+	public static final FlowingFluid MOLTEN_ZINC = registerFluid("molten_zinc", new MoltenMetalFluid(MoltenMetal.ZINC,
+			Fluid.Properties.of()
+					.bucketItem(ResourceKey.create(Registries.ITEM, Reticula.id("molten_zinc_bucket")))
+					.soundEvent(SoundEvents.BUCKET_FILL_LAVA)
+					.dripParticle(ParticleTypes.DRIPPING_LAVA)
+					.explosionResistance(100.0F)
+					.randomTicking()
+					.drag(0.5F)
+					.fogType(FogType.LAVA)
+					.fallDistanceMultiplier(0.5F)));
+	public static final FlowingFluid MOLTEN_NICKEL = registerFluid("molten_nickel", new MoltenMetalFluid(MoltenMetal.NICKEL,
+			Fluid.Properties.of()
+					.bucketItem(ResourceKey.create(Registries.ITEM, Reticula.id("molten_nickel_bucket")))
+					.soundEvent(SoundEvents.BUCKET_FILL_LAVA)
+					.dripParticle(ParticleTypes.DRIPPING_LAVA)
+					.explosionResistance(100.0F)
+					.randomTicking()
+					.drag(0.5F)
+					.fogType(FogType.LAVA)
+					.fallDistanceMultiplier(0.5F)));
+	public static final FlowingFluid MOLTEN_BRONZE = registerFluid("molten_bronze", new MoltenMetalFluid(MoltenMetal.BRONZE,
+			Fluid.Properties.of()
+					.bucketItem(ResourceKey.create(Registries.ITEM, Reticula.id("molten_bronze_bucket")))
+					.soundEvent(SoundEvents.BUCKET_FILL_LAVA)
+					.dripParticle(ParticleTypes.DRIPPING_LAVA)
+					.explosionResistance(100.0F)
+					.randomTicking()
+					.drag(0.5F)
+					.fogType(FogType.LAVA)
+					.fallDistanceMultiplier(0.5F)));
+	public static final FlowingFluid MOLTEN_BRASS = registerFluid("molten_brass", new MoltenMetalFluid(MoltenMetal.BRASS,
+			Fluid.Properties.of()
+					.bucketItem(ResourceKey.create(Registries.ITEM, Reticula.id("molten_brass_bucket")))
+					.soundEvent(SoundEvents.BUCKET_FILL_LAVA)
+					.dripParticle(ParticleTypes.DRIPPING_LAVA)
+					.explosionResistance(100.0F)
+					.randomTicking()
+					.drag(0.5F)
+					.fogType(FogType.LAVA)
+					.fallDistanceMultiplier(0.5F)));
+	public static final FlowingFluid MOLTEN_CUPRONICKEL = registerFluid("molten_cupronickel", new MoltenMetalFluid(MoltenMetal.CUPRONICKEL,
+			Fluid.Properties.of()
+					.bucketItem(ResourceKey.create(Registries.ITEM, Reticula.id("molten_cupronickel_bucket")))
+					.soundEvent(SoundEvents.BUCKET_FILL_LAVA)
+					.dripParticle(ParticleTypes.DRIPPING_LAVA)
+					.explosionResistance(100.0F)
+					.randomTicking()
+					.drag(0.5F)
+					.fogType(FogType.LAVA)
+					.fallDistanceMultiplier(0.5F)));
 	public static final FlowingFluid VOID_BRINE = registerFluid("void_brine", new VoidBrineFluid(
 			Fluid.Properties.of()
 					.bucketItem(ResourceKey.create(Registries.ITEM, Reticula.id("void_brine_bucket")))

@@ -6,3 +6,49 @@ espresso_flavored:* -> reticula:*
 
 # Version 2.2.0 had this one. Its successor stays in Mostly Airtight.
 espresso_flavored:combustion_generator -> mostly_airtight:generator
+
+# Moved from Mostly Airtight on 2026-12-28: metals.
+mostly_airtight:tin_ore -> reticula:tin_ore
+mostly_airtight:deepslate_tin_ore -> reticula:deepslate_tin_ore
+mostly_airtight:raw_tin -> reticula:raw_tin
+mostly_airtight:zinc_ore -> reticula:zinc_ore
+mostly_airtight:deepslate_zinc_ore -> reticula:deepslate_zinc_ore
+mostly_airtight:raw_zinc -> reticula:raw_zinc
+mostly_airtight:nickel_ore -> reticula:nickel_ore
+mostly_airtight:deepslate_nickel_ore -> reticula:deepslate_nickel_ore
+mostly_airtight:raw_nickel -> reticula:raw_nickel
+mostly_airtight:tin_ingot -> reticula:tin_ingot
+mostly_airtight:tin_block -> reticula:tin_block
+mostly_airtight:tin -> reticula:tin
+mostly_airtight:molten_tin -> reticula:molten_tin
+mostly_airtight:molten_tin_bucket -> reticula:molten_tin_bucket
+mostly_airtight:zinc_ingot -> reticula:zinc_ingot
+mostly_airtight:zinc_block -> reticula:zinc_block
+mostly_airtight:zinc -> reticula:zinc
+mostly_airtight:molten_zinc -> reticula:molten_zinc
+mostly_airtight:molten_zinc_bucket -> reticula:molten_zinc_bucket
+mostly_airtight:nickel_ingot -> reticula:nickel_ingot
+mostly_airtight:nickel_block -> reticula:nickel_block
+mostly_airtight:nickel -> reticula:nickel
+mostly_airtight:molten_nickel -> reticula:molten_nickel
+mostly_airtight:molten_nickel_bucket -> reticula:molten_nickel_bucket
+mostly_airtight:bronze_ingot -> reticula:bronze_ingot
+mostly_airtight:bronze_block -> reticula:bronze_block
+mostly_airtight:bronze -> reticula:bronze
+mostly_airtight:molten_bronze -> reticula:molten_bronze
+mostly_airtight:molten_bronze_bucket -> reticula:molten_bronze_bucket
+mostly_airtight:brass_ingot -> reticula:brass_ingot
+mostly_airtight:brass_block -> reticula:brass_block
+mostly_airtight:brass -> reticula:brass
+mostly_airtight:molten_brass -> reticula:molten_brass
+mostly_airtight:molten_brass_bucket -> reticula:molten_brass_bucket
+mostly_airtight:cupronickel_ingot -> reticula:cupronickel_ingot
+mostly_airtight:cupronickel_block -> reticula:cupronickel_block
+mostly_airtight:cupronickel -> reticula:cupronickel
+mostly_airtight:molten_cupronickel -> reticula:molten_cupronickel
+mostly_airtight:molten_cupronickel_bucket -> reticula:molten_cupronickel_bucket
+mostly_airtight:brass_lantern -> reticula:brass_lantern
+mostly_airtight:cut_brass -> reticula:cut_brass
+mostly_airtight:cut_brass_stairs -> reticula:cut_brass_stairs
+mostly_airtight:cut_brass_slab -> reticula:cut_brass_slab
+mostly_airtight:cut_brass_vertical_slab -> reticula:cut_brass_vertical_slab

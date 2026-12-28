@@ -14,6 +14,9 @@ public final class Alloy {
 	private static final List<Alloy> ALLOYS = new ArrayList<>();
 
 	public static final Alloy NETHERITE = register(3, new Part(MoltenMetal.NETHERITE, 10), new Part(MoltenMetal.DEBRIS, 40), new Part(MoltenMetal.GOLD, 40));
+	public static final Alloy BRONZE = register(1, new Part(MoltenMetal.BRONZE, 40), new Part(MoltenMetal.COPPER, 30), new Part(MoltenMetal.TIN, 10));
+	public static final Alloy BRASS = register(1, new Part(MoltenMetal.BRASS, 30), new Part(MoltenMetal.COPPER, 20), new Part(MoltenMetal.ZINC, 10));
+	public static final Alloy CUPRONICKEL = register(1, new Part(MoltenMetal.CUPRONICKEL, 20), new Part(MoltenMetal.COPPER, 10), new Part(MoltenMetal.NICKEL, 10));
 
 	private final int minTierLevel;
 	private final Part result;

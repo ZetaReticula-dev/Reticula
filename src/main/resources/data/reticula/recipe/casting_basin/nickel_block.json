@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 237,
+  "metal": "reticula:nickel",
+  "result": {
+    "id": "reticula:nickel_block"
+  }
+}

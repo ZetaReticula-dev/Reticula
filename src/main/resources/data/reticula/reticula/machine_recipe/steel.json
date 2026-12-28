@@ -1,0 +1,19 @@
+{
+	"machine": "arc_furnace",
+	"inputs": [
+		{
+			"items": "#c:ingots/iron",
+			"count": 8
+		},
+		{
+			"items": "#minecraft:coals"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:steel_ingot",
+			"count": 8
+		}
+	],
+	"energy": 900
+}

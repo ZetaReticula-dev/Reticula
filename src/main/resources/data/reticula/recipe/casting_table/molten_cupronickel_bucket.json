@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 1000,
+  "cast": "minecraft:bucket",
+  "cooling_time": 1,
+  "metal": "reticula:cupronickel",
+  "result": {
+    "id": "reticula:molten_cupronickel_bucket"
+  }
+}

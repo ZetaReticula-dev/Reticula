@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 199,
+  "metal": "reticula:cupronickel",
+  "result": {
+    "id": "reticula:cupronickel_block"
+  }
+}

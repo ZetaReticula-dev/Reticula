@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "nickel_ingot",
+  "ingredient": "reticula:raw_nickel",
+  "result": {
+    "id": "reticula:nickel_ingot"
+  }
+}

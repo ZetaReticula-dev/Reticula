@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 74,
+  "metal": "reticula:zinc",
+  "result": {
+    "id": "reticula:zinc_block"
+  }
+}

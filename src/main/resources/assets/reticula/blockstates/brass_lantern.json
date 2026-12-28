@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "reticula:block/brass_lantern"
+    },
+    "hanging=true": {
+      "model": "reticula:block/brass_lantern_hanging"
+    }
+  }
+}

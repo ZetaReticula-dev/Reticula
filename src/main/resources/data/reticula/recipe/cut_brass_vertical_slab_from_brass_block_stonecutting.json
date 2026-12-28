@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "reticula:brass_block",
+  "result": {
+    "count": 8,
+    "id": "reticula:cut_brass_vertical_slab"
+  }
+}

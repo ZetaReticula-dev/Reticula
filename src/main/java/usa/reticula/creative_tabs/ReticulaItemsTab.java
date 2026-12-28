@@ -32,6 +32,15 @@ public class ReticulaItemsTab {
                     output.accept(ReticulaItems.DIAMOND_HALBERD);
                     output.accept(ReticulaItems.NETHERITE_HALBERD);
                     output.accept(ReticulaItems.STEEL_INGOT);
+                    output.accept(ReticulaItems.RAW_TIN);
+                    output.accept(ReticulaItems.RAW_ZINC);
+                    output.accept(ReticulaItems.RAW_NICKEL);
+                    output.accept(ReticulaItems.TIN_INGOT);
+                    output.accept(ReticulaItems.ZINC_INGOT);
+                    output.accept(ReticulaItems.NICKEL_INGOT);
+                    output.accept(ReticulaItems.BRONZE_INGOT);
+                    output.accept(ReticulaItems.BRASS_INGOT);
+                    output.accept(ReticulaItems.CUPRONICKEL_INGOT);
                     output.accept(ReticulaItems.STEEL_SWORD);
                     output.accept(ReticulaItems.STEEL_SHOVEL);
                     output.accept(ReticulaItems.STEEL_PICKAXE);
@@ -278,6 +287,12 @@ public class ReticulaItemsTab {
                     output.accept(ReticulaItems.MOLTEN_DEBRIS_BUCKET);
                     output.accept(ReticulaItems.MOLTEN_NETHERITE_BUCKET);
                     output.accept(ReticulaItems.MOLTEN_STEEL_BUCKET);
+                    output.accept(ReticulaItems.MOLTEN_TIN_BUCKET);
+                    output.accept(ReticulaItems.MOLTEN_ZINC_BUCKET);
+                    output.accept(ReticulaItems.MOLTEN_NICKEL_BUCKET);
+                    output.accept(ReticulaItems.MOLTEN_BRONZE_BUCKET);
+                    output.accept(ReticulaItems.MOLTEN_BRASS_BUCKET);
+                    output.accept(ReticulaItems.MOLTEN_CUPRONICKEL_BUCKET);
                     output.accept(ReticulaItems.MOLTEN_GLASS_BUCKET);
                     output.accept(ReticulaItems.LASHING_POTATO);
                     output.accept(ReticulaItems.GRAPPLING_HOOK);

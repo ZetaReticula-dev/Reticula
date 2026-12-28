@@ -1,5 +1,11 @@
 {
   "values": [
-    "reticula:steel_ingot"
+    "reticula:steel_ingot",
+    "reticula:tin_ingot",
+    "reticula:zinc_ingot",
+    "reticula:nickel_ingot",
+    "reticula:bronze_ingot",
+    "reticula:brass_ingot",
+    "reticula:cupronickel_ingot"
   ]
 }

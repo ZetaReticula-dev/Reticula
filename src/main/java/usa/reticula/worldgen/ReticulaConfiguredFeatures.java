@@ -119,6 +119,11 @@ public final class ReticulaConfiguredFeatures {
 	 * players spawning in cold forests still find seeds.
 	 */
 	public static void bootstrap() {
+		// Tin is thickest at y 48 like copper, zinc a little deeper at y 20, nickel rarer and mostly in the deepslate (y -24).
+		for (final String ore : new String[]{"tin", "zinc", "nickel"}) {
+			BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES,
+					ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("ore_" + ore)));
+		}
 		HangingFruitDecorator.bootstrap();
 		SpacedPlacement.bootstrap();
 		ClearOfGiantsPlacement.bootstrap();

@@ -45,10 +45,24 @@ public final class MoltenMetal {
 	/** Until it has a texture of its own, molten glass borrows vanilla's lava (same size and frames). */
 	public static final MoltenMetal GLASS = register(Reticula.id("glass"), 0xEDB45A, 1100, () -> ReticulaBlocks.MOLTEN_GLASS,
 			Identifier.withDefaultNamespace("block/lava_still"));
+	// Tin and zinc melt at 232 and 420, nickel at 1455; their copper alloys pour somewhere in between. Until they have textures of their own, all but
+	// brass borrow those of the closest metal.
+	public static final MoltenMetal TIN = register(Reticula.id("tin"), 0xD0ACA1, 300, () -> ReticulaBlocks.MOLTEN_TIN,
+			Reticula.id("block/molten_steel"));
+	public static final MoltenMetal ZINC = register(Reticula.id("zinc"), 0xD4B685, 480, () -> ReticulaBlocks.MOLTEN_ZINC,
+			Reticula.id("block/molten_steel"));
+	public static final MoltenMetal NICKEL = register(Reticula.id("nickel"), 0xC55829, 1550, () -> ReticulaBlocks.MOLTEN_NICKEL,
+			Reticula.id("block/molten_iron"));
+	public static final MoltenMetal BRONZE = register(Reticula.id("bronze"), 0xB86418, 1100, () -> ReticulaBlocks.MOLTEN_BRONZE,
+			Reticula.id("block/molten_copper"));
+	public static final MoltenMetal BRASS = register(Reticula.id("brass"), 0xDCA24B, 1050, () -> ReticulaBlocks.MOLTEN_BRASS,
+			Reticula.id("block/molten_brass"));
+	public static final MoltenMetal CUPRONICKEL = register(Reticula.id("cupronickel"), 0xDC8056, 1300, () -> ReticulaBlocks.MOLTEN_CUPRONICKEL,
+			Reticula.id("block/molten_copper"));
 
 	/**
 	 * What the numbers in worlds saved before 2026-12-27 mean: until then this was an enum, and saves held the ordinal. The metals after
-	 * glass have since moved to Mostly Airtight.
+	 * glass moved to Mostly Airtight for a day; chrome and stainless steel still live there.
 	 */
 	private static final List<String> OLD_ORDER = List.of("copper", "gold", "iron", "debris", "netherite", "steel", "glass", "tin", "zinc", "nickel",
 			"bronze", "brass", "cupronickel", "chrome", "stainless_steel");

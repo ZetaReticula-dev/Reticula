@@ -393,6 +393,38 @@ public final class ReticulaItems {
 	public static final Item DIAMOND_HALBERD;
 	public static final Item NETHERITE_HALBERD;
 	public static final Item STEEL_INGOT;
+	public static final Item RAW_TIN;
+	public static final Item RAW_ZINC;
+	public static final Item RAW_NICKEL;
+	public static final Item TIN_INGOT;
+	public static final Item ZINC_INGOT;
+	public static final Item NICKEL_INGOT;
+	public static final Item BRONZE_INGOT;
+	public static final Item BRASS_INGOT;
+	public static final Item CUPRONICKEL_INGOT;
+	public static final Item TIN_ORE;
+	public static final Item DEEPSLATE_TIN_ORE;
+	public static final Item ZINC_ORE;
+	public static final Item DEEPSLATE_ZINC_ORE;
+	public static final Item NICKEL_ORE;
+	public static final Item DEEPSLATE_NICKEL_ORE;
+	public static final Item TIN_BLOCK;
+	public static final Item ZINC_BLOCK;
+	public static final Item NICKEL_BLOCK;
+	public static final Item CUPRONICKEL_BLOCK;
+	public static final Item BRONZE_BLOCK;
+	public static final Item BRASS_BLOCK;
+	public static final Item BRASS_LANTERN;
+	public static final Item CUT_BRASS;
+	public static final Item CUT_BRASS_STAIRS;
+	public static final Item CUT_BRASS_SLAB;
+	public static final Item CUT_BRASS_VERTICAL_SLAB;
+	public static final Item MOLTEN_TIN_BUCKET;
+	public static final Item MOLTEN_ZINC_BUCKET;
+	public static final Item MOLTEN_NICKEL_BUCKET;
+	public static final Item MOLTEN_BRONZE_BUCKET;
+	public static final Item MOLTEN_BRASS_BUCKET;
+	public static final Item MOLTEN_CUPRONICKEL_BUCKET;
 	public static final Item STEEL_BLOCK;
 	public static final Item REINFORCED_GLASS;
 	public static final Item STEEL_SWORD;
@@ -1617,6 +1649,44 @@ public final class ReticulaItems {
 
 		STEEL_INGOT = registerItem("steel_ingot", Item::new, new Item.Properties());
 		STEEL_BLOCK = registerBlockItem("steel_block", ReticulaBlocks.STEEL_BLOCK);
+		RAW_TIN = registerItem("raw_tin", Item::new, new Item.Properties());
+		RAW_ZINC = registerItem("raw_zinc", Item::new, new Item.Properties());
+		RAW_NICKEL = registerItem("raw_nickel", Item::new, new Item.Properties());
+		TIN_INGOT = registerItem("tin_ingot", Item::new, new Item.Properties());
+		ZINC_INGOT = registerItem("zinc_ingot", Item::new, new Item.Properties());
+		NICKEL_INGOT = registerItem("nickel_ingot", Item::new, new Item.Properties());
+		BRONZE_INGOT = registerItem("bronze_ingot", Item::new, new Item.Properties());
+		BRASS_INGOT = registerItem("brass_ingot", Item::new, new Item.Properties());
+		CUPRONICKEL_INGOT = registerItem("cupronickel_ingot", Item::new, new Item.Properties());
+		TIN_ORE = registerBlockItem("tin_ore", ReticulaBlocks.TIN_ORE);
+		DEEPSLATE_TIN_ORE = registerBlockItem("deepslate_tin_ore", ReticulaBlocks.DEEPSLATE_TIN_ORE);
+		ZINC_ORE = registerBlockItem("zinc_ore", ReticulaBlocks.ZINC_ORE);
+		DEEPSLATE_ZINC_ORE = registerBlockItem("deepslate_zinc_ore", ReticulaBlocks.DEEPSLATE_ZINC_ORE);
+		NICKEL_ORE = registerBlockItem("nickel_ore", ReticulaBlocks.NICKEL_ORE);
+		DEEPSLATE_NICKEL_ORE = registerBlockItem("deepslate_nickel_ore", ReticulaBlocks.DEEPSLATE_NICKEL_ORE);
+		TIN_BLOCK = registerBlockItem("tin_block", ReticulaBlocks.TIN_BLOCK);
+		ZINC_BLOCK = registerBlockItem("zinc_block", ReticulaBlocks.ZINC_BLOCK);
+		NICKEL_BLOCK = registerBlockItem("nickel_block", ReticulaBlocks.NICKEL_BLOCK);
+		CUPRONICKEL_BLOCK = registerBlockItem("cupronickel_block", ReticulaBlocks.CUPRONICKEL_BLOCK);
+		BRONZE_BLOCK = registerBlockItem("bronze_block", ReticulaBlocks.BRONZE_BLOCK);
+		BRASS_BLOCK = registerBlockItem("brass_block", ReticulaBlocks.BRASS_BLOCK);
+		BRASS_LANTERN = registerBlockItem("brass_lantern", ReticulaBlocks.BRASS_LANTERN);
+		CUT_BRASS = registerBlockItem("cut_brass", ReticulaBlocks.CUT_BRASS);
+		CUT_BRASS_STAIRS = registerBlockItem("cut_brass_stairs", ReticulaBlocks.CUT_BRASS_STAIRS);
+		CUT_BRASS_SLAB = registerBlockItem("cut_brass_slab", ReticulaBlocks.CUT_BRASS_SLAB);
+		CUT_BRASS_VERTICAL_SLAB = registerBlockItem("cut_brass_vertical_slab", ReticulaBlocks.CUT_BRASS_VERTICAL_SLAB);
+		MOLTEN_TIN_BUCKET = registerItem("molten_tin_bucket", p -> new MoltenMetalBucketItem(ReticulaFluids.MOLTEN_TIN, p),
+				new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+		MOLTEN_ZINC_BUCKET = registerItem("molten_zinc_bucket", p -> new MoltenMetalBucketItem(ReticulaFluids.MOLTEN_ZINC, p),
+				new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+		MOLTEN_NICKEL_BUCKET = registerItem("molten_nickel_bucket", p -> new MoltenMetalBucketItem(ReticulaFluids.MOLTEN_NICKEL, p),
+				new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+		MOLTEN_BRONZE_BUCKET = registerItem("molten_bronze_bucket", p -> new MoltenMetalBucketItem(ReticulaFluids.MOLTEN_BRONZE, p),
+				new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+		MOLTEN_BRASS_BUCKET = registerItem("molten_brass_bucket", p -> new MoltenMetalBucketItem(ReticulaFluids.MOLTEN_BRASS, p),
+				new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
+		MOLTEN_CUPRONICKEL_BUCKET = registerItem("molten_cupronickel_bucket", p -> new MoltenMetalBucketItem(ReticulaFluids.MOLTEN_CUPRONICKEL, p),
+				new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 		REINFORCED_GLASS = registerBlockItem("reinforced_glass", ReticulaBlocks.REINFORCED_GLASS);
 		STEEL_SWORD = registerItem("steel_sword", Item::new, new Item.Properties().sword(ForgeMaterial.STEEL.toolMaterial(), 3.0F, -2.4F));
 		STEEL_SHOVEL = registerItem("steel_shovel", Item::new, new Item.Properties().shovel(ForgeMaterial.STEEL.toolMaterial(), 1.5F, -3.0F));
@@ -2928,6 +2998,38 @@ public final class ReticulaItems {
 		FluidStorage.combinedItemApiProvider(WOODEN_WATER_BUCKET)
 				.register(context -> new FullItemFluidStorage(context, WOODEN_BUCKET, FluidVariant.of(Fluids.WATER), FluidConstants.BUCKET));
 
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS)
+				.register(output -> {
+					output.insertAfter(Items.DEEPSLATE_IRON_ORE, TIN_ORE);
+					output.insertAfter(TIN_ORE, DEEPSLATE_TIN_ORE);
+					output.insertAfter(DEEPSLATE_TIN_ORE, ZINC_ORE);
+					output.insertAfter(ZINC_ORE, DEEPSLATE_ZINC_ORE);
+					output.insertAfter(DEEPSLATE_ZINC_ORE, NICKEL_ORE);
+					output.insertAfter(NICKEL_ORE, DEEPSLATE_NICKEL_ORE);
+				});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS)
+				.register(output -> {
+					output.insertAfter(Items.IRON_BARS, TIN_BLOCK);
+					output.insertAfter(TIN_BLOCK, ZINC_BLOCK);
+					output.insertAfter(ZINC_BLOCK, NICKEL_BLOCK);
+					output.insertAfter(NICKEL_BLOCK, CUPRONICKEL_BLOCK);
+					output.insertAfter(CUPRONICKEL_BLOCK, BRONZE_BLOCK);
+					output.insertAfter(BRONZE_BLOCK, BRASS_BLOCK);
+					output.insertAfter(BRASS_BLOCK, CUT_BRASS);
+					output.insertAfter(CUT_BRASS, CUT_BRASS_STAIRS);
+					output.insertAfter(CUT_BRASS_STAIRS, CUT_BRASS_SLAB);
+					output.insertAfter(CUT_BRASS_SLAB, CUT_BRASS_VERTICAL_SLAB);
+				});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
+				.register(output -> {
+					output.insertAfter(Items.SOUL_LANTERN, BRASS_LANTERN);
+				});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
+				.register(output -> {
+					output.insertAfter(Items.RAW_IRON, RAW_TIN);
+					output.insertAfter(RAW_TIN, RAW_ZINC);
+					output.insertAfter(RAW_ZINC, RAW_NICKEL);
+				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
 				.register(output -> {
 					output.insertAfter(Items.SPYGLASS, CRAB_CLAW);
@@ -2966,6 +3068,12 @@ public final class ReticulaItems {
 					output.insertAfter(MOLTEN_DEBRIS_BUCKET, MOLTEN_NETHERITE_BUCKET);
 					output.insertAfter(MOLTEN_NETHERITE_BUCKET, MOLTEN_STEEL_BUCKET);
 					output.insertAfter(MOLTEN_STEEL_BUCKET, MOLTEN_GLASS_BUCKET);
+					output.insertAfter(MOLTEN_GLASS_BUCKET, MOLTEN_TIN_BUCKET);
+					output.insertAfter(MOLTEN_TIN_BUCKET, MOLTEN_ZINC_BUCKET);
+					output.insertAfter(MOLTEN_ZINC_BUCKET, MOLTEN_NICKEL_BUCKET);
+					output.insertAfter(MOLTEN_NICKEL_BUCKET, MOLTEN_BRONZE_BUCKET);
+					output.insertAfter(MOLTEN_BRONZE_BUCKET, MOLTEN_BRASS_BUCKET);
+					output.insertAfter(MOLTEN_BRASS_BUCKET, MOLTEN_CUPRONICKEL_BUCKET);
 					output.insertAfter(Items.MUSIC_DISC_FLURRY, MUSIC_DISC_SUNDAY_CLOTHES);
 					output.insertAfter(MUSIC_DISC_SUNDAY_CLOTHES, MUSIC_DISC_SET_THE_WORLD_ON_FIRE);
 					output.insertAfter(MUSIC_DISC_SET_THE_WORLD_ON_FIRE, MUSIC_DISC_MEET_AGAIN);
@@ -3492,6 +3600,12 @@ public final class ReticulaItems {
 					output.insertAfter(STEEL_SWORD_BLADE, STEEL_SWORD_GUARD);
 					output.insertAfter(STEEL_SWORD_GUARD, STEEL_SPEAR_HEAD);
 					output.insertAfter(Items.IRON_INGOT, STEEL_INGOT);
+					output.insertAfter(STEEL_INGOT, TIN_INGOT);
+					output.insertAfter(TIN_INGOT, ZINC_INGOT);
+					output.insertAfter(ZINC_INGOT, NICKEL_INGOT);
+					output.insertAfter(NICKEL_INGOT, BRONZE_INGOT);
+					output.insertAfter(BRONZE_INGOT, BRASS_INGOT);
+					output.insertAfter(BRASS_INGOT, CUPRONICKEL_INGOT);
 					output.insertAfter(SPEAR_HEAD_IRON_CAST, HAMMER_HEAD_IRON_CAST);
 					output.insertAfter(HAMMER_HEAD_IRON_CAST, DOLABRA_HEAD_IRON_CAST);
 					output.insertAfter(IRON_SPEAR_HEAD, IRON_HAMMER_HEAD);

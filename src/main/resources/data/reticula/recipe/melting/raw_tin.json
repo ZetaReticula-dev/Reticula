@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:raw_tin",
+  "metal": "reticula:tin",
+  "ore": true,
+  "time": 51
+}

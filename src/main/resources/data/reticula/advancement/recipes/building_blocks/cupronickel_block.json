@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cupronickel_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:cupronickel_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:cupronickel_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cupronickel_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:cupronickel_block"
+    ]
+  }
+}
