@@ -1,5 +1,8 @@
 package usa.reticula.items;
 
+import usa.reticula.blocks.custom.power_armor.PowerArmor;
+import usa.reticula.blocks.custom.power_armor.PowerSuit;
+import net.minecraft.world.item.ItemStack;
 import usa.reticula.blocks.custom.belt.BeltItem;
 import usa.reticula.items.custom.PartItem;
 import java.util.List;
@@ -453,6 +456,7 @@ public final class ReticulaItems {
 	public static final Item GRAPHITE_ROD;
 	public static final Item ROD_CLAMP;
 	public static final Item COPPER_BAR;
+	public static final Item COPPER_POWER_ARMOR;
 	public static final Item BELT;
 	public static final Item CRUSHED_IRON;
 	public static final Item CRUSHED_COPPER;
@@ -1835,6 +1839,8 @@ public final class ReticulaItems {
 		GRAPHITE_ROD = registerPartItem("graphite_rod", ReticulaBlocks.GRAPHITE_ROD);
 		ROD_CLAMP = registerPartItem("rod_clamp", ReticulaBlocks.ROD_CLAMP);
 		COPPER_BAR = registerPartItem("copper_bar", ReticulaBlocks.COPPER_BAR);
+		COPPER_POWER_ARMOR = registerItem("copper_power_armor", p -> new PartItem(ReticulaBlocks.COPPER_POWER_ARMOR, p),
+				PowerArmor.itemProperties(new Item.Properties().useBlockDescriptionPrefix(), PowerSuit.COPPER));
 		BELT = registerItem("belt", p -> new BeltItem(ReticulaBlocks.BELT, p), new Item.Properties().useBlockDescriptionPrefix());
 		CRUSHED_IRON = registerItem("crushed_iron", Item::new, new Item.Properties());
 		CRUSHED_COPPER = registerItem("crushed_copper", Item::new, new Item.Properties());
@@ -3180,6 +3186,12 @@ public final class ReticulaItems {
 		FluidStorage.combinedItemApiProvider(WOODEN_WATER_BUCKET)
 				.register(context -> new FullItemFluidStorage(context, WOODEN_BUCKET, FluidVariant.of(Fluids.WATER), FluidConstants.BUCKET));
 
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT)
+				.register(output -> {
+					final ItemStack charged = new ItemStack(COPPER_POWER_ARMOR);
+					charged.set(ReticulaDataComponents.STORED_POWER, PowerSuit.COPPER.capacity());
+					output.insertAfter(Items.NETHERITE_BOOTS, charged);
+				});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS)
 				.register(output -> {
 					output.insertAfter(Items.CRAFTER, BATTERY);

@@ -2148,5 +2148,15 @@
 	"subtitles.reticula.electric.assembler": "Assembler taps",
 	"subtitles.reticula.workshop.wire_mill": "Wire mill rattles",
 	"jei.reticula.workshop.energy": "%s kJ: %s on a water wheel",
-	"jei.reticula.workshop.chance": "%s%% of the time"
+	"jei.reticula.workshop.chance": "%s%% of the time",
+	"block.reticula.copper_power_armor": "Copper Power Armor",
+	"block.reticula.copper_power_armor.tooltip": "Use it to open it, then walk in from behind. Charge it with redstone or a battery beside it.",
+	"key.reticula.step_out": "Get Out of Power Armor",
+	"message.reticula.power_armor.walk_in": "Walk in from behind. Power: %s / %s",
+	"message.reticula.power_armor.empty": "The power armor is empty!",
+	"message.reticula.power_armor.low": "The power armor is almost empty",
+	"message.reticula.power_armor.cursed": "What you're wearing won't come off",
+	"message.reticula.power_armor.stand_still": "Stand on something first",
+	"message.reticula.power_armor.no_room": "There isn't enough room to get out here",
+	"message.reticula.power_armor.not_here": "You can't leave it here"
 }

@@ -34,6 +34,11 @@ public interface Surroundings {
 		action.run();
 	}
 
+	/** Whether a player is where the blocks around them are, and can be moved to them. */
+	default boolean isReallyThere(final Player player) {
+		return true;
+	}
+
 	static Surroundings get() {
 		return Holder.current;
 	}

@@ -13,6 +13,8 @@
 		"TheEndBiomeSourceCellsMixin"
 	],
 	"client": [
+		"AvatarRendererArmorMixin",
+		"LivingEntityRendererArmorMixin",
 		"CreativeSlotWrapperAccessor",
 		"AbstractContainerScreenToolBeltMixin",
 		"AbstractContainerScreenWornSlotsMixin",

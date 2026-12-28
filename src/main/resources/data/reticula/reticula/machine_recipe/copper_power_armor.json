@@ -1,0 +1,32 @@
+{
+	"machine": "assembler",
+	"inputs": [
+		{
+			"items": "#c:plates/copper",
+			"count": 12
+		},
+		{
+			"items": "reticula:motor",
+			"count": 2
+		},
+		{
+			"items": "reticula:tube_circuit",
+			"count": 2
+		},
+		{
+			"items": "reticula:battery"
+		},
+		{
+			"items": "minecraft:glass"
+		},
+		{
+			"items": "reticula:steel_frame"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:copper_power_armor"
+		}
+	],
+	"energy": 240
+}

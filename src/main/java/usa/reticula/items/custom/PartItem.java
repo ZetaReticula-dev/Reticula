@@ -1,5 +1,6 @@
 package usa.reticula.items.custom;
 
+import usa.reticula.blocks.custom.power_armor.PowerArmorBlock;
 import java.util.function.Consumer;
 
 import net.minecraft.ChatFormatting;
@@ -41,7 +42,7 @@ public class PartItem extends BlockItem {
 		lines.accept(Component.translatable(this.getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
 		final Integer power = stack.get(ReticulaDataComponents.STORED_POWER);
 		if (power != null) {
-			lines.accept(Component.translatable("message.reticula.battery", power, BatteryBlockEntity.CAPACITY).withStyle(ChatFormatting.GOLD));
+			lines.accept(Component.translatable("message.reticula.battery", power, this.getBlock() instanceof PowerArmorBlock armor ? armor.suit().capacity() : BatteryBlockEntity.CAPACITY).withStyle(ChatFormatting.GOLD));
 		}
 	}
 }

@@ -1,5 +1,6 @@
 package usa.reticula;
 
+import usa.reticula.blocks.custom.power_armor.client.PowerArmorClient;
 import usa.reticula.blocks.custom.motion.MotionBlockEntity;
 import usa.reticula.blocks.custom.belt.BeltBlockEntity;
 import usa.reticula.blocks.custom.belt.SplitterBlockEntity;
@@ -140,6 +141,7 @@ public class ReticulaClient implements ClientModInitializer {
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("splitter"),
 				(BlockEntityRendererProvider<SplitterBlockEntity, SplitterRenderer.State>) SplitterRenderer::new);
 		WorkshopRenderer.registerModels();
+		PowerArmorClient.register();
 		ElectricRenderer.registerModels();
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ReticulaMenus.ELECTRIC_BLAST_FURNACE,
 				ElectricBlastFurnaceScreen::new);

@@ -1,0 +1,32 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "reticula:copper_power_armor",
+						"state": {
+							"half": "lower"
+						}
+					},
+					"name": "reticula:copper_power_armor",
+					"modifier": {
+						"type": "minecraft:copy_components",
+						"include": [
+							"reticula:stored_power"
+						],
+						"source": "block_entity"
+					}
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "reticula:blocks/copper_power_armor"
+}

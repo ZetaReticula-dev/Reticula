@@ -152,3 +152,7 @@ mostly_airtight:instrument -> reticula:instrument
 mostly_airtight:workshop -> reticula:workshop
 mostly_airtight:electric -> reticula:electric
 mostly_airtight:furnace_hatch -> reticula:furnace_hatch
+
+# Moved from Mostly Airtight on 2026-12-28: copper power armor.
+mostly_airtight:copper_power_armor -> reticula:copper_power_armor
+mostly_airtight:put_on_at -> reticula:put_on_at

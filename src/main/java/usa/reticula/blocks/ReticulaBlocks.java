@@ -1,5 +1,7 @@
 package usa.reticula.blocks;
 
+import usa.reticula.blocks.custom.power_armor.PowerArmorBlock;
+import usa.reticula.blocks.custom.power_armor.PowerSuit;
 import usa.reticula.blocks.custom.motion.ShaftBlock;
 import usa.reticula.blocks.custom.motion.WheelBlock;
 import usa.reticula.blocks.custom.motion.GearboxBlock;
@@ -626,6 +628,7 @@ public class ReticulaBlocks {
 	public static final Block STEEL_OUTPUT_HATCH;
 	public static final Block STEEL_ENERGY_HATCH;
 	public static final HeatingCoilBlock CUPRONICKEL_HEATING_COIL;
+	public static final Block COPPER_POWER_ARMOR;
 	public static final Block STEEL_CASING;
 	public static final Block RIBBED_CASING;
 	public static final Block LID_CASING;
@@ -2002,6 +2005,8 @@ public class ReticulaBlocks {
 		GRAPHITE_ROD = registerBlock("graphite_rod", p -> new ThinBlock(10.0, p), BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON).mapColor(MapColor.COLOR_BLACK).noOcclusion());
 		ROD_CLAMP = registerBlock("rod_clamp", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.5F, 6.0F).sound(BlockSoundSets.COPPER));
 		COPPER_BAR = registerBlock("copper_bar", p -> new ThinBlock(6.0, p), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2.5F, 6.0F).sound(BlockSoundSets.COPPER).noOcclusion());
+		COPPER_POWER_ARMOR = registerBlock("copper_power_armor", p -> new PowerArmorBlock(p, PowerSuit.COPPER), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
+				.strength(3.0F, 12.0F).sound(BlockSoundSets.COPPER).noOcclusion().pushReaction(PushReaction.IMMOVEABLE).isSuffocating((state, level, pos) -> false));
 		REINFORCED_GLASS = registerBlock("reinforced_glass", TransparentBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS).requiresCorrectToolForDrops().strength(5.0F, 30.0F));
 
 		CAMPFIRE_KINDLING = registerBlock("campfire_kindling", CampfireKindlingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE));

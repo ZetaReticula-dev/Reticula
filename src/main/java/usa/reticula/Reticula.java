@@ -1,5 +1,6 @@
 package usa.reticula;
 
+import usa.reticula.blocks.custom.power_armor.PowerArmor;
 import usa.reticula.blocks.custom.machine.MachineRecipe;
 import usa.reticula.blocks.custom.power.PowerNets;
 import usa.reticula.blocks.custom.motion.ShaftNets;
@@ -82,6 +83,7 @@ public class Reticula implements ModInitializer {
 		ReticulaItems.bootstrap();
 		PowerNets.register();
 		ShaftNets.register();
+		PowerArmor.register();
 		ReticulaBlocksTab.bootstrap();
 		ReticulaWoodVariantsTab.bootstrap();
 		PumpkinPieEvents.bootstrap();

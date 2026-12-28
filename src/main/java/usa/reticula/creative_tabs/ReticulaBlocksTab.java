@@ -483,6 +483,7 @@ public class ReticulaBlocksTab {
 					output.accept(ReticulaItems.GRAPHITE_ROD);
 					output.accept(ReticulaItems.ROD_CLAMP);
 					output.accept(ReticulaItems.COPPER_BAR);
+					output.accept(ReticulaItems.COPPER_POWER_ARMOR);
 					output.accept(ReticulaItems.BELT);
 					output.accept(ReticulaItems.REINFORCED_GLASS);
 					output.accept(ReticulaItems.CASTING_TABLE);

@@ -1,5 +1,6 @@
 package usa.reticula.blocks;
 
+import usa.reticula.blocks.custom.power_armor.PowerArmorBlockEntity;
 import usa.reticula.blocks.custom.motion.MotionBlockEntity;
 import usa.reticula.blocks.custom.power.BatteryBlockEntity;
 import usa.reticula.blocks.custom.power.InstrumentBlockEntity;
@@ -86,6 +87,8 @@ public class ReticulaBlockEntities {
 			new BlockEntityType<>(ExtractorBlockEntity::new, Set.of(ReticulaBlocks.EXTRACTOR)));
 	public static final BlockEntityType<SplitterBlockEntity> SPLITTER = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("splitter"),
 			new BlockEntityType<>(SplitterBlockEntity::new, Set.of(ReticulaBlocks.SPLITTER)));
+	public static final BlockEntityType<PowerArmorBlockEntity> COPPER_POWER_ARMOR = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("copper_power_armor"),
+			new BlockEntityType<>(PowerArmorBlockEntity::new, Set.of(ReticulaBlocks.COPPER_POWER_ARMOR)));
 	public static final BlockEntityType<ReticulaChestBlockEntity> CHEST;
 
 	public static final BlockEntityType<StatueBlockEntity> STATUE;
