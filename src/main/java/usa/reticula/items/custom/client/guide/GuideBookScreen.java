@@ -64,6 +64,9 @@ public class GuideBookScreen extends Screen {
 	private static final int ACCENT_COLOR = 0xFF9A4A12;
 	private static final int ACCENT_LIGHT = 0xFFE08A3A;
 
+	private final java.util.Map<GuideMultiblock, Turn> turns = new java.util.IdentityHashMap<>();
+	private final java.util.List<Hit> turningBoxes = new java.util.ArrayList<>();
+	private @Nullable Turn held;
 	private static final int MULTIBLOCK_HEIGHT = 96;
 	/** A block item's "gui" display angles, turned so a structure's front (south) face is at the lower left. */
 	private static final float MULTIBLOCK_YAW = 45.0F;
@@ -305,6 +308,7 @@ public class GuideBookScreen extends Screen {
 			}
 			case GuidePage.Multiblock multiblock -> List.of(new Widget(page, MULTIBLOCK_HEIGHT, -1));
 			case GuidePage.Spotlight spotlight -> List.of(new Widget(page, SPOTLIGHT_HEIGHT, -1));
+			case GuidePage.Process process -> List.of(new Widget(page, process.rows().size() * (ROW_WIDGET_HEIGHT + 2) - 2, -1));
 			case GuidePage.Bench bench -> List.of(new Widget(page, bench.rows().size() * (ROW_WIDGET_HEIGHT + 2) - 2, -1));
 			case GuidePage.Image image -> List.of(new Widget(page, imageSize(image)[1], -1));
 		};
@@ -357,6 +361,7 @@ public class GuideBookScreen extends Screen {
 		this.hoveredItem = ItemStack.EMPTY;
 		this.hoveredText = null;
 		this.hits.clear();
+		this.turningBoxes.clear();
 		final int mouseX = graphics.mouseX();
 		final int mouseY = graphics.mouseY();
 		for (int side = 0; side < 2; side++) {
@@ -503,6 +508,14 @@ public class GuideBookScreen extends Screen {
 					this.hoveredItem = stack;
 				}
 			}
+			case GuidePage.Process process -> {
+				int rowY = y;
+				for (final GuidePage.ProcessRow row : process.rows()) {
+					this.drawCells(graphics, List.of(new SlotCell(GuideStacks.resolve(row.from())), new IconCell(GuideStacks.first(row.at())), new ArrowCell(),
+							new SlotCell(GuideStacks.resolve(row.to()))), x, rowY, mouseX, mouseY);
+					rowY += ROW_WIDGET_HEIGHT + 2;
+				}
+			}
 			case GuidePage.Bench bench -> {
 				int rowY = y;
 				for (final GuidePage.BenchRow row : bench.rows()) {
@@ -623,8 +636,13 @@ public class GuideBookScreen extends Screen {
 		final float pitch = (float) Math.toRadians(MULTIBLOCK_PITCH);
 		final float tall = multiblock.sizeY() * (float) Math.cos(pitch) + footprint * (float) Math.sin(pitch);
 		final float scale = 0.92F * Math.min((PAGE_WIDTH - 4) / Math.max(1.0F, footprint), (MULTIBLOCK_HEIGHT - 4) / Math.max(1.0F, tall));
+		final Turn turn = multiblock.turns() ? this.turns.computeIfAbsent(multiblock, key -> new Turn()) : null;
+		if (turn != null) {
+			turn.advance();
+			this.turningBoxes.add(new Hit(x, y, x + PAGE_WIDTH, boxBottom, () -> this.held = turn));
+		}
 		graphics.guiRenderState.addPicturesInPictureState(new MultiblockRenderState(multiblock.blocks(), multiblock.sizeX() / 2.0F,
-				multiblock.sizeY() / 2.0F, multiblock.sizeZ() / 2.0F, MULTIBLOCK_YAW, MULTIBLOCK_PITCH, x + 1, y + 1, x + PAGE_WIDTH - 1, boxBottom - 1, scale));
+				multiblock.sizeY() / 2.0F, multiblock.sizeZ() / 2.0F, turn == null ? MULTIBLOCK_YAW : turn.yaw, turn == null ? MULTIBLOCK_PITCH : turn.pitch, x + 1, y + 1, x + PAGE_WIDTH - 1, boxBottom - 1, scale));
 	}
 
 	private void drawSlot(final GuiGraphicsExtractor graphics, final List<ItemStack> stacks, final int x, final int y, final int mouseX, final int mouseY) {
@@ -670,6 +688,12 @@ public class GuideBookScreen extends Screen {
 			return true;
 		}
 		if (event.isLeftMouse()) {
+			for (final Hit box : this.turningBoxes) {
+				if (within(event.x(), event.y(), box.x0(), box.y0(), box.x1(), box.y1())) {
+					box.action().run();
+					return true;
+				}
+			}
 			for (final Hit hit : List.copyOf(this.hits)) {
 				if (within(event.x(), event.y(), hit.x0(), hit.y0(), hit.x1(), hit.y1())) {
 					hit.action().run();
@@ -678,6 +702,21 @@ public class GuideBookScreen extends Screen {
 			}
 		}
 		return false;
+	}
+
+	@Override
+	public boolean mouseDragged(final MouseButtonEvent event, final double byX, final double byY) {
+		if (this.held != null) {
+			this.held.drag(byX, byY);
+			return true;
+		}
+		return super.mouseDragged(event, byX, byY);
+	}
+
+	@Override
+	public boolean mouseReleased(final MouseButtonEvent event) {
+		this.held = null;
+		return super.mouseReleased(event);
 	}
 
 	@Override
@@ -709,6 +748,31 @@ public class GuideBookScreen extends Screen {
 	}
 
 	private record Hit(int x0, int y0, int x1, int y1, Runnable action) {
+	}
+
+	/** How a picture that turns is being looked at. It goes round slowly until someone drags it. */
+	private static final class Turn {
+		private static final float DEGREES_PER_SECOND = 14.0F;
+		private static final float DEGREES_PER_PIXEL = 1.2F;
+
+		private float yaw = MULTIBLOCK_YAW;
+		private float pitch = MULTIBLOCK_PITCH;
+		private boolean dragged;
+		private long lastMillis = Util.getMillis();
+
+		private void advance() {
+			final long now = Util.getMillis();
+			if (!this.dragged) {
+				this.yaw = (this.yaw + (now - this.lastMillis) / 1000.0F * DEGREES_PER_SECOND) % 360.0F;
+			}
+			this.lastMillis = now;
+		}
+
+		private void drag(final double byX, final double byY) {
+			this.dragged = true;
+			this.yaw = (this.yaw + (float) byX * DEGREES_PER_PIXEL) % 360.0F;
+			this.pitch = Math.clamp(this.pitch + (float) byY * DEGREES_PER_PIXEL, -90.0F, 90.0F);
+		}
 	}
 
 	private sealed interface Block {

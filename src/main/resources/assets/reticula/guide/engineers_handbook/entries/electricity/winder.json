@@ -1,0 +1,21 @@
+{
+  "name": "guide.reticula.electricity.winder",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:winder"
+      ],
+      "text": "guide.reticula.electricity.winder.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:machine/copper_coil",
+        "reticula:machine/magnet"
+      ],
+      "text": "guide.reticula.electricity.winder.makes"
+    }
+  ]
+}

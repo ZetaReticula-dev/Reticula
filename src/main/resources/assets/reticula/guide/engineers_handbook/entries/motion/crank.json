@@ -1,0 +1,16 @@
+{
+  "name": "guide.reticula.motion.crank",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:hand_crank",
+        "reticula:clutch",
+        "reticula:flywheel",
+        "reticula:gearbox"
+      ],
+      "text": "guide.reticula.motion.crank.text"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "guide.reticula.electricity.first",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.electricity.first.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:copper_coil",
+        "reticula:dynamo",
+        "reticula:power_cable"
+      ],
+      "text": "guide.reticula.electricity.first.dynamo"
+    }
+  ]
+}

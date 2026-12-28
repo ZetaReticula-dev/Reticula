@@ -1,0 +1,71 @@
+{
+  "name": "guide.reticula.machines.drop_hammer",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "multiblock",
+      "text": "guide.reticula.machines.drop_hammer.text",
+      "turns": true,
+      "mapping": {
+        "c": "reticula:steel_casing",
+        "K": "reticula:machine_controls[facing=south]",
+        "i": "reticula:item_hatch[facing=south]",
+        "s": "reticula:shaft_bearing[facing=east]",
+        "g": "reticula:guide_rail",
+        "a": "reticula:hammer_anvil",
+        "w": "reticula:hammer_weight",
+        "h": "minecraft:iron_chain",
+        "r": "reticula:ribbed_casing",
+        "l": "reticula:lid_casing"
+      },
+      "pattern": [
+        [
+          "",
+          "rrlrs"
+        ],
+        [
+          "",
+          "gh.hg"
+        ],
+        [
+          "",
+          "gwwwg"
+        ],
+        [
+          "",
+          "gwwwg"
+        ],
+        [
+          "",
+          "g...g"
+        ],
+        [
+          "",
+          "g...g"
+        ],
+        [
+          "",
+          "g...g"
+        ],
+        [
+          "",
+          "gaaag"
+        ],
+        [
+          "ccccc",
+          "ccccc",
+          "cKcic"
+        ]
+      ]
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:guide_rail",
+        "reticula:hammer_weight",
+        "reticula:hammer_anvil"
+      ],
+      "text": "guide.reticula.machines.drop_hammer.text2"
+    }
+  ]
+}

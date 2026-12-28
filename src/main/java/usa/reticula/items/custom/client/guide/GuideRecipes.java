@@ -1,5 +1,7 @@
 package usa.reticula.items.custom.client.guide;
 
+import java.util.Collections;
+import usa.reticula.blocks.custom.machine.MachineRecipe;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -93,10 +95,31 @@ public final class GuideRecipes {
 		}
 	}
 
+	/** In front of the names of {@link MachineRecipe}s, because some things can be made by hand as well. */
+	private static final String MACHINE = "machine/";
+
+	/** What a workshop or electric machine needs, laid out like a crafting grid. */
+	private static View machine(final Minecraft minecraft, final Identifier id) {
+		return minecraft.level.registryAccess().lookupOrThrow(MachineRecipe.REGISTRY)
+				.get(ResourceKey.create(MachineRecipe.REGISTRY, id.withPath(id.getPath().substring(MACHINE.length()))))
+				.<View>map(holder -> {
+					final MachineRecipe recipe = holder.value();
+					final List<List<ItemStack>> grid = new ArrayList<>(Collections.nCopies(9, List.of()));
+					for (int i = 0; i < Math.min(grid.size(), recipe.inputs().size()); i++) {
+						final MachineRecipe.Input input = recipe.inputs().get(i);
+						grid.set(i, input.items().stream().map(item -> new ItemStack(item, input.count())).toList());
+					}
+					return new Crafting(grid, List.of(recipe.outputs().getFirst().stack()), false);
+				}).orElseGet(() -> new Missing(id));
+	}
+
 	public static View view(final Identifier id) {
 		final Minecraft minecraft = Minecraft.getInstance();
 		if (minecraft.level == null) {
 			return new Missing(id);
+		}
+		if (id.getPath().startsWith(MACHINE)) {
+			return machine(minecraft, id);
 		}
 		final RecipeHolder<?> holder = minecraft.level.recipeAccess().getSynchronizedRecipes().get(ResourceKey.create(Registries.RECIPE, id));
 		if (holder == null) {

@@ -41,6 +41,13 @@ public sealed interface GuidePage {
 	record Bench(@Nullable String title, @Nullable String text, List<BenchRow> rows) implements GuidePage {
 	}
 
+	/** {@code "type": "process"}: what a machine turns into what, {@code "rows": [{"from", "at", "to"}]}, for work that has no crafting recipe. */
+	record Process(@Nullable String title, @Nullable String text, List<ProcessRow> rows) implements GuidePage {
+	}
+
+	record ProcessRow(JsonElement from, JsonElement at, JsonElement to) {
+	}
+
 	record BenchRow(JsonElement pattern, @Nullable JsonElement material, JsonElement result) {
 	}
 

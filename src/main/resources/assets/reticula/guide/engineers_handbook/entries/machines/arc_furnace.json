@@ -1,0 +1,83 @@
+{
+  "name": "guide.reticula.machines.arc_furnace",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "multiblock",
+      "text": "guide.reticula.machines.arc_furnace.text",
+      "turns": true,
+      "mapping": {
+        "c": "reticula:steel_casing",
+        "K": "reticula:machine_controls[facing=south]",
+        "i": "reticula:item_hatch[facing=south]",
+        "e": "reticula:power_hatch[facing=east]",
+        "b": "reticula:fire_bricks",
+        "t": "reticula:furnace_tap[facing=south,lit=true]",
+        "d": "reticula:furnace_door[facing=east,lit=true]",
+        "r": "reticula:ribbed_casing",
+        "l": "reticula:lid_casing",
+        "h": "reticula:scrap_hatch[facing=up]",
+        "p": "reticula:rod_port[lit=true]",
+        "g": "reticula:graphite_rod",
+        "m": "reticula:rod_clamp",
+        "x": "reticula:copper_bar[axis=x]",
+        "z": "reticula:copper_bar[axis=z]"
+      },
+      "pattern": [
+        [
+          "",
+          ".xmx",
+          ".z.z",
+          ".m.m"
+        ],
+        [
+          "",
+          "..g",
+          "",
+          ".g.g"
+        ],
+        [
+          ".rrr.",
+          "rlplr",
+          "rlhlr",
+          "rplpr",
+          ".rrr."
+        ],
+        [
+          ".bbb.",
+          "b...b",
+          "b...d",
+          "b...b",
+          ".bbb."
+        ],
+        [
+          ".bbb.",
+          "b...b",
+          "b...b",
+          "b...b",
+          ".btb."
+        ],
+        [
+          ".ccc.",
+          "ccccc",
+          "cccce",
+          "ccccc",
+          ".Kci."
+        ]
+      ]
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:graphite_rod",
+        "reticula:rod_port",
+        "reticula:rod_clamp",
+        "reticula:copper_bar",
+        "reticula:furnace_tap",
+        "reticula:furnace_door",
+        "reticula:scrap_hatch"
+      ],
+      "text": "guide.reticula.machines.arc_furnace.text2"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "guide.reticula.metals.electric_furnace",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.metals.electric_furnace.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:steel_electric_blast_furnace",
+        "reticula:steel_furnace_casing",
+        "reticula:cupronickel_heating_coil",
+        "reticula:steel_input_hatch",
+        "reticula:steel_output_hatch",
+        "reticula:steel_energy_hatch"
+      ],
+      "text": "guide.reticula.metals.electric_furnace.parts"
+    },
+    {
+      "type": "text",
+      "text": "guide.reticula.metals.electric_furnace.text2"
+    }
+  ]
+}

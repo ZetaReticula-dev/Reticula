@@ -1,0 +1,49 @@
+{
+  "name": "guide.reticula.machines.coil_winder",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "multiblock",
+      "text": "guide.reticula.machines.coil_winder.text",
+      "turns": true,
+      "mapping": {
+        "c": "reticula:steel_casing",
+        "K": "reticula:machine_controls[facing=south]",
+        "i": "reticula:item_hatch[facing=south]",
+        "s": "reticula:shaft_bearing[facing=east]",
+        "g": "reticula:guide_rail",
+        "d": "reticula:winding_drum[axis=x]",
+        "o": "reticula:wire_spool",
+        "r": "reticula:ribbed_casing",
+        "f": "reticula:wire_feeder"
+      },
+      "pattern": [
+        [
+          "rrrrr",
+          "..f.."
+        ],
+        [
+          "gooog"
+        ],
+        [
+          "gooog",
+          "cddds"
+        ],
+        [
+          "ccccc",
+          "cKcic"
+        ]
+      ]
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:fine_copper_wire",
+        "reticula:winding_drum",
+        "reticula:wire_spool",
+        "reticula:wire_feeder"
+      ],
+      "text": "guide.reticula.machines.coil_winder.text2"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "guide.reticula.lift.circuits",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.lift.circuits.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:meter",
+        "reticula:breaker",
+        "reticula:power_switch"
+      ],
+      "text": "guide.reticula.lift.circuits.text2"
+    }
+  ]
+}

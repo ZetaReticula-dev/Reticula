@@ -1,0 +1,30 @@
+{
+  "name": "guide.reticula.motion.mill",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "multiblock",
+      "text": "guide.reticula.motion.mill.text",
+      "turns": true,
+      "mapping": {
+        "W": "reticula:water_wheel[facing=north]",
+        "L": "reticula:large_gear[facing=north]",
+        "s": "reticula:small_gear[axis=z]",
+        "D": "reticula:dynamo[facing=north]",
+        "c": "reticula:power_cable",
+        "B": "reticula:battery[bars=4]"
+      },
+      "pattern": [
+        [
+          ".W.....",
+          ".L.s...",
+          "...L.s.",
+          ".....DB"
+        ],
+        [
+          "......."
+        ]
+      ]
+    }
+  ]
+}

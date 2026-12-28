@@ -1,0 +1,31 @@
+{
+  "name": "guide.reticula.metals.ores",
+  "sort": 0,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.metals.ores.text"
+    },
+    {
+      "type": "process",
+      "text": "guide.reticula.metals.ores.text2",
+      "rows": [
+        {
+          "from": "reticula:raw_tin",
+          "at": "minecraft:furnace",
+          "to": "reticula:tin_ingot"
+        },
+        {
+          "from": "reticula:raw_zinc",
+          "at": "minecraft:furnace",
+          "to": "reticula:zinc_ingot"
+        },
+        {
+          "from": "reticula:raw_nickel",
+          "at": "minecraft:furnace",
+          "to": "reticula:nickel_ingot"
+        }
+      ]
+    }
+  ]
+}

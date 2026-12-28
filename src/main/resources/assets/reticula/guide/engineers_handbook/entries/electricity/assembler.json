@@ -1,0 +1,28 @@
+{
+  "name": "guide.reticula.electricity.assembler",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:assembler"
+      ],
+      "text": "guide.reticula.electricity.assembler.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:machine/motor"
+      ],
+      "text": "guide.reticula.electricity.assembler.motor"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:glass_tube",
+        "reticula:machine/tube_circuit"
+      ],
+      "text": "guide.reticula.electricity.assembler.circuit"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "guide.reticula.motion.windmills",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:windmill",
+        "reticula:sail"
+      ],
+      "text": "guide.reticula.motion.windmills.text"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 package usa.reticula.items.custom.client.guide;
 
+import net.minecraft.world.level.block.Blocks;
+import usa.reticula.blocks.custom.power.LineBlock;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -21,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * of rows (north to south) of characters (west to east); {@code mapping} maps each character to a block state string as the
  * {@code /setblock} command takes it ({@code "reticula:brick_furnace[facing=south,lit=true]"}). Space and {@code _} are air.
  */
-public record GuideMultiblock(List<Placed> blocks, int sizeX, int sizeY, int sizeZ) {
+public record GuideMultiblock(List<Placed> blocks, int sizeX, int sizeY, int sizeZ, boolean turns) {
 	public record Placed(BlockPos pos, BlockState state) {
 	}
 
@@ -62,6 +64,15 @@ public record GuideMultiblock(List<Placed> blocks, int sizeX, int sizeY, int siz
 				}
 			}
 		}
-		return new GuideMultiblock(List.copyOf(blocks), sizeX, sizeY, sizeZ);
+		return new GuideMultiblock(joinedUp(blocks), sizeX, sizeY, sizeZ, json.has("turns") && json.get("turns").getAsBoolean());
+	}
+
+	/** Cables and pipes are written without their arms, and get them from what's next to them, as they would in the world. */
+	private static List<Placed> joinedUp(final List<Placed> blocks) {
+		final Map<BlockPos, BlockState> at = new HashMap<>();
+		blocks.forEach(placed -> at.put(placed.pos(), placed.state()));
+		return blocks.stream().map(placed -> placed.state().getBlock() instanceof LineBlock line
+				? new Placed(placed.pos(), line.joinedUp(placed.state(), side -> at.getOrDefault(placed.pos().relative(side), Blocks.AIR.defaultBlockState())))
+				: placed).toList();
 	}
 }

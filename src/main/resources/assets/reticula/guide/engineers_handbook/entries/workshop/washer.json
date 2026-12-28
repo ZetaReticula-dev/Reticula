@@ -1,0 +1,38 @@
+{
+  "name": "guide.reticula.workshop.washer",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:washer"
+      ],
+      "text": "guide.reticula.workshop.washer.text"
+    },
+    {
+      "type": "process",
+      "rows": [
+        {
+          "from": "reticula:crushed_iron",
+          "at": "reticula:washer",
+          "to": "reticula:clean_iron"
+        },
+        {
+          "from": "reticula:crushed_copper",
+          "at": "reticula:washer",
+          "to": "reticula:clean_copper"
+        },
+        {
+          "from": "minecraft:gravel",
+          "at": "reticula:washer",
+          "to": "minecraft:flint"
+        }
+      ],
+      "text": "guide.reticula.workshop.washer.makes"
+    },
+    {
+      "type": "text",
+      "text": "guide.reticula.workshop.washer.text2"
+    }
+  ]
+}

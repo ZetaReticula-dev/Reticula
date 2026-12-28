@@ -1,0 +1,14 @@
+{
+  "name": "guide.reticula.motion.dynamos",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:dynamo",
+        "reticula:machine/motor"
+      ],
+      "text": "guide.reticula.motion.dynamos.text"
+    }
+  ]
+}

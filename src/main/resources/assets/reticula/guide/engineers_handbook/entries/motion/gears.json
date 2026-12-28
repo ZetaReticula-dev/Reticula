@@ -1,0 +1,19 @@
+{
+  "name": "guide.reticula.motion.gears",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.motion.gears.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:shaft",
+        "reticula:small_gear",
+        "reticula:large_gear"
+      ],
+      "text": "guide.reticula.motion.gears.text2"
+    }
+  ]
+}

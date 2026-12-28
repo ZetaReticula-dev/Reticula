@@ -1,0 +1,34 @@
+{
+  "name": "guide.reticula.workshop.lathe",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:lathe"
+      ],
+      "text": "guide.reticula.workshop.lathe.text"
+    },
+    {
+      "type": "process",
+      "rows": [
+        {
+          "from": "minecraft:iron_ingot",
+          "at": "reticula:lathe",
+          "to": "reticula:iron_rod"
+        },
+        {
+          "from": "reticula:steel_ingot",
+          "at": "reticula:lathe",
+          "to": "reticula:steel_rod"
+        },
+        {
+          "from": "reticula:iron_rod",
+          "at": "reticula:lathe",
+          "to": "reticula:screw"
+        }
+      ],
+      "text": "guide.reticula.workshop.lathe.makes"
+    }
+  ]
+}

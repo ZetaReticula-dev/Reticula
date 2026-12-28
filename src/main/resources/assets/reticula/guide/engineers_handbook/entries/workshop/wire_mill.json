@@ -1,0 +1,24 @@
+{
+  "name": "guide.reticula.workshop.wire_mill",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:wire_mill"
+      ],
+      "text": "guide.reticula.workshop.wire_mill.text"
+    },
+    {
+      "type": "process",
+      "rows": [
+        {
+          "from": "minecraft:copper_ingot",
+          "at": "reticula:wire_mill",
+          "to": "reticula:fine_copper_wire"
+        }
+      ],
+      "text": "guide.reticula.workshop.wire_mill.makes"
+    }
+  ]
+}

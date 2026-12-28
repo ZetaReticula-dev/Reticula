@@ -201,6 +201,7 @@ public final class ReticulaItems {
 	public static final Item BLANK_TEMPLATE;
 	public static final Item FIELD_GUIDE;
 	public static final Item FORGE_HANDBOOK;
+	public static final Item ENGINEERS_HANDBOOK;
 	public static final Item COOK_BOOK;
 	public static final Item ENCHANTERS_CODEX;
 	public static final Item SPELL_BOOK;
@@ -1533,6 +1534,7 @@ public final class ReticulaItems {
 		BLANK_TEMPLATE = registerItem("blank_template", Item::new, new Item.Properties());
 		FIELD_GUIDE = registerItem("field_guide", GuideBookItem::new, new Item.Properties().stacksTo(1));
 		FORGE_HANDBOOK = registerItem("forge_handbook", GuideBookItem::new, new Item.Properties().stacksTo(1));
+		ENGINEERS_HANDBOOK = registerItem("engineers_handbook", GuideBookItem::new, new Item.Properties().stacksTo(1));
 		ENCHANTERS_CODEX = registerItem("enchanters_codex", GuideBookItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 		COOK_BOOK = registerItem("cook_book", GuideBookItem::new, new Item.Properties().stacksTo(1));
 		SPELL_BOOK = registerItem("spell_book", SpellBookItem::new, new Item.Properties().stacksTo(16));
@@ -3389,6 +3391,7 @@ public final class ReticulaItems {
 					output.insertBefore(Items.WOODEN_SHOVEL, FLINT_SHOVEL);
 					output.insertAfter(Items.WRITABLE_BOOK, FIELD_GUIDE);
 					output.insertAfter(FIELD_GUIDE, FORGE_HANDBOOK);
+					output.insertAfter(FORGE_HANDBOOK, ENGINEERS_HANDBOOK);
 					output.insertAfter(FORGE_HANDBOOK, ENCHANTERS_CODEX);
 					output.insertAfter(ENCHANTERS_CODEX, COOK_BOOK);
 					output.insertAfter(ENCHANTERS_CODEX, SPELL_BOOK);

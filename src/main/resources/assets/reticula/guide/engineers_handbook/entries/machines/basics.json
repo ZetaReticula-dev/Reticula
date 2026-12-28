@@ -1,0 +1,27 @@
+{
+  "name": "guide.reticula.machines.basics",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:machine_controls",
+        "reticula:steel_casing",
+        "reticula:ribbed_casing",
+        "reticula:lid_casing",
+        "reticula:fire_bricks"
+      ],
+      "text": "guide.reticula.machines.basics.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:item_hatch",
+        "reticula:power_hatch",
+        "reticula:shaft_bearing",
+        "reticula:pipe_hatch"
+      ],
+      "text": "guide.reticula.machines.basics.text2"
+    }
+  ]
+}

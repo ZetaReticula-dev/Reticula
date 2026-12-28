@@ -1,0 +1,14 @@
+{
+  "name": "guide.reticula.workshop.using",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.workshop.using.text"
+    },
+    {
+      "type": "text",
+      "text": "guide.reticula.workshop.using.text2"
+    }
+  ]
+}

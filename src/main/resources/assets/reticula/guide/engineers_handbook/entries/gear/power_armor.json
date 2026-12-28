@@ -1,0 +1,17 @@
+{
+  "name": "guide.reticula.safety.power_armor",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:machine/copper_power_armor"
+      ],
+      "text": "guide.reticula.safety.power_armor.text"
+    },
+    {
+      "type": "text",
+      "text": "guide.reticula.safety.power_armor.use"
+    }
+  ]
+}

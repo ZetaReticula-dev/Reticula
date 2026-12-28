@@ -1,0 +1,18 @@
+{
+  "name": "guide.reticula.metals.copper_alloys",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.metals.copper_alloys.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:brass_lantern",
+        "reticula:cut_brass"
+      ],
+      "text": "guide.reticula.metals.copper_alloys.uses"
+    }
+  ]
+}

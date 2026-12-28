@@ -1,0 +1,13 @@
+{
+  "name": "guide.reticula.motion.wheels",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:water_wheel"
+      ],
+      "text": "guide.reticula.motion.wheels.text"
+    }
+  ]
+}

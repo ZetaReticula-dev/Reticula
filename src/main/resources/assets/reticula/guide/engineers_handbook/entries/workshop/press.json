@@ -1,0 +1,34 @@
+{
+  "name": "guide.reticula.workshop.press",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:press"
+      ],
+      "text": "guide.reticula.workshop.press.text"
+    },
+    {
+      "type": "process",
+      "rows": [
+        {
+          "from": "minecraft:iron_ingot",
+          "at": "reticula:press",
+          "to": "reticula:iron_plate"
+        },
+        {
+          "from": "minecraft:copper_ingot",
+          "at": "reticula:press",
+          "to": "reticula:copper_plate"
+        },
+        {
+          "from": "reticula:steel_ingot",
+          "at": "reticula:press",
+          "to": "reticula:steel_plate"
+        }
+      ],
+      "text": "guide.reticula.workshop.press.makes"
+    }
+  ]
+}

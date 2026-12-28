@@ -1,0 +1,43 @@
+{
+  "name": "guide.reticula.workshop.crusher",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:crusher"
+      ],
+      "text": "guide.reticula.workshop.crusher.text"
+    },
+    {
+      "type": "process",
+      "rows": [
+        {
+          "from": "minecraft:raw_iron",
+          "at": "reticula:crusher",
+          "to": "reticula:crushed_iron"
+        },
+        {
+          "from": "minecraft:cobblestone",
+          "at": "reticula:crusher",
+          "to": "minecraft:gravel"
+        },
+        {
+          "from": "minecraft:gravel",
+          "at": "reticula:crusher",
+          "to": "minecraft:sand"
+        },
+        {
+          "from": "minecraft:bone",
+          "at": "reticula:crusher",
+          "to": "minecraft:bone_meal"
+        }
+      ],
+      "text": "guide.reticula.workshop.crusher.makes"
+    },
+    {
+      "type": "text",
+      "text": "guide.reticula.workshop.crusher.text2"
+    }
+  ]
+}

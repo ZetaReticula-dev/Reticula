@@ -1,0 +1,10 @@
+{
+  "name": "guide.reticula.electricity.using",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.electricity.using.text"
+    }
+  ]
+}

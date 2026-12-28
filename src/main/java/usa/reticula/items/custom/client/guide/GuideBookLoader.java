@@ -151,6 +151,14 @@ public final class GuideBookLoader implements ResourceManagerReloadListener {
 			}
 			case "multiblock" -> new GuidePage.Multiblock(title, text, GuideMultiblock.parse(json));
 			case "spotlight" -> new GuidePage.Spotlight(title, text, required(json, "item"));
+			case "process" -> {
+				final List<GuidePage.ProcessRow> rows = new ArrayList<>();
+				for (final JsonElement element : json.getAsJsonArray("rows")) {
+					final JsonObject row = element.getAsJsonObject();
+					rows.add(new GuidePage.ProcessRow(required(row, "from"), required(row, "at"), required(row, "to")));
+				}
+				yield new GuidePage.Process(title, text, List.copyOf(rows));
+			}
 			case "bench" -> {
 				final List<GuidePage.BenchRow> rows = new ArrayList<>();
 				for (final JsonElement element : json.getAsJsonArray("rows")) {

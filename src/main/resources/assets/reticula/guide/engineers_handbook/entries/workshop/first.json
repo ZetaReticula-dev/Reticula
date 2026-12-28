@@ -1,0 +1,45 @@
+{
+  "name": "guide.reticula.workshop.first",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.workshop.first.text"
+    },
+    {
+      "type": "process",
+      "rows": [
+        {
+          "from": "minecraft:copper_grate",
+          "at": "reticula:casting_table",
+          "to": "reticula:steel_frame_iron_cast"
+        },
+        {
+          "from": "reticula:small_gear",
+          "at": "reticula:casting_table",
+          "to": "reticula:gear_iron_cast"
+        },
+        {
+          "from": "reticula:steel_frame_iron_cast",
+          "at": "reticula:casting_table",
+          "to": "reticula:steel_frame"
+        },
+        {
+          "from": "reticula:gear_iron_cast",
+          "at": "reticula:casting_table",
+          "to": "reticula:bronze_gear"
+        }
+      ],
+      "text": "guide.reticula.workshop.first.casts"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:iron_plate",
+        "reticula:copper_plate",
+        "reticula:steel_plate"
+      ],
+      "text": "guide.reticula.workshop.first.plates"
+    }
+  ]
+}

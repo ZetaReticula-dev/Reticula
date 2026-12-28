@@ -177,6 +177,7 @@ public class ReticulaItemsTab {
                     output.accept(ReticulaItems.CRUDE_HOE);
                     output.accept(ReticulaItems.FIELD_GUIDE);
                     output.accept(ReticulaItems.FORGE_HANDBOOK);
+                    output.accept(ReticulaItems.ENGINEERS_HANDBOOK);
                     output.accept(ReticulaItems.COOK_BOOK);
                     output.accept(ReticulaItems.ENCHANTERS_CODEX);
                     output.accept(ReticulaItems.SPELL_BOOK);
