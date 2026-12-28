@@ -14,8 +14,9 @@ never hand-copy a grid), `image` (any PNG by full path, e.g. `reticula:textures/
 from the file and it fits the page width, so a big render/screenshot comes out sharp; optional `width`/`height` override; add a
 `.png.mcmeta` with `{"texture": {"blur": true}}` for smooth downscaling of non-pixel-art pictures), `multiblock` (a still 3D
 picture from the real block models, `pattern` layers top-down + `mapping` to `/setblock` block states, drawn by
-`MultiblockPictureRenderer`; swap a page to `image` to use a PNG instead), `spotlight`, `bench` (tool bench rows, written out: the
-bench has no recipe type). Every page takes optional `title`/`text` lang keys; text that overflows flows onto the next page. Long headings wrap to a second line, contents rows cut long names with "...", and a recipe page's rows are separate blocks after the first, so tall recipe pages run on to the next page instead of off the bottom. Text
+`MultiblockPictureRenderer`; swap a page to `image` to use a PNG instead), `spotlight`, `process` (`rows` of `from`, `at`, `to`: what a machine turns into what), `bench` (tool bench rows, written out: the
+bench has no recipe type). A `multiblock` with `"turns": true` turns slowly and can be dragged; cables and pipes in it get their arms from their neighbours. A recipe id starting
+`machine/` shows a workshop or electric machine's recipe. Every page takes optional `title`/`text` lang keys; text that overflows flows onto the next page. Long headings wrap to a second line, contents rows cut long names with "...", and a recipe page's rows are separate blocks after the first, so tall recipe pages run on to the next page instead of off the bottom. Text
 markup in lang values: `**bold**`, `__highlight__`, `[label](category/entry)` links, one paragraph per line, `- ` bullets,
 `!tip ` / `!warning ` / `!remember ` paragraphs as boxed callouts.
 Recipe pages need their serializer synced: `ReticulaRecipes` syncs shaped, shapeless, smelting and both casting serializers

@@ -1,6 +1,6 @@
 # Reticula: the plan
 
-Draft 1, 2026-12-28. **Steps 0 to 2 of moving day are done (2026-12-28); nothing from Mostly Airtight has moved yet.** Espresso Flavored becomes **Reticula**, in a new folder, and takes the first
+Draft 1, 2026-12-28. **Steps 0 to 2 of moving day are done (2026-12-28); steps 3 and 4 too: the tech has moved and compiles, but none of it has been played** (see [tech.md](tech.md)). **Next is step 5, Mostly Airtight.** Espresso Flavored becomes **Reticula**, in a new folder, and takes the first
 half of Mostly Airtight's tech with it. This file says what comes over, what's new, and how moving day goes.
 
 *(mine)* marks suggestions the user hasn't decided on. They count until the user says otherwise.
