@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "reticula:block/chocolate_pie_0"
+    },
+    "bites=1": {
+      "model": "reticula:block/chocolate_pie_1"
+    },
+    "bites=2": {
+      "model": "reticula:block/chocolate_pie_2"
+    },
+    "bites=3": {
+      "model": "reticula:block/chocolate_pie_3"
+    }
+  }
+}

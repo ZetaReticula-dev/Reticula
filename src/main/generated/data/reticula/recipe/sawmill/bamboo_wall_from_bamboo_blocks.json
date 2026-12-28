@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#minecraft:bamboo_blocks",
+  "result": {
+    "count": 2,
+    "id": "reticula:bamboo_wall"
+  }
+}

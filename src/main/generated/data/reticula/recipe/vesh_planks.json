@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#reticula:vesh_stems"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reticula:vesh_planks"
+  }
+}

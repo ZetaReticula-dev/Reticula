@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:husbandry/fat",
+  "criteria": {
+    "tallow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:tallow"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.husbandry.tallow.description"
+    },
+    "icon": {
+      "id": "reticula:tallow"
+    },
+    "title": {
+      "translate": "advancements.reticula.husbandry.tallow.title"
+    }
+  },
+  "requirements": [
+    [
+      "tallow"
+    ]
+  ]
+}

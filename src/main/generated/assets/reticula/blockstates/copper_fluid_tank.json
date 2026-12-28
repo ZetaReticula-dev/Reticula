@@ -1,0 +1,2128 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_single_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_first_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_middle_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_single_last_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_single_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_first_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_middle_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_first_last_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_single_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_first_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_middle_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_middle_last_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "true",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_single_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_first_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle_window"
+      },
+      "when": {
+        "down": "true",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle_window",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle_window",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_middle_window",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last_window"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last_window",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last_window",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "south": "false",
+        "up": "true",
+        "west": "true",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_side_last_last_window",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "north": "true",
+        "south": "false",
+        "up": "true",
+        "west": "false",
+        "window": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_1_single_single"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_1_single_single"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_2_first_first"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_2_first_first"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_2_first_last"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_2_first_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_2_last_first"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_2_last_first"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_2_last_last"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_2_last_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "wide": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_first_first"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_first_first"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_first_middle"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_first_middle"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_first_last"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_first_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_middle_first"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_middle_first"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_middle_middle"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_middle_middle"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_middle_last"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_middle_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_last_first"
+      },
+      "when": {
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_last_first"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_last_middle"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_last_middle"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_top_3_last_last"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "up": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "reticula:block/copper_fluid_tank_bottom_3_last_last"
+      },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "wide": "true"
+      }
+    }
+  ]
+}

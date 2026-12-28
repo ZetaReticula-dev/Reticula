@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/stump",
+  "textures": {
+    "particle": "minecraft:block/jungle_log",
+    "texture": "reticula:block/jungle_stump"
+  }
+}

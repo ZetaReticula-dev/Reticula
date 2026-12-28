@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:stripped_thren_stalk",
+  "result": {
+    "id": "reticula:stripped_thren_stalk_stairs"
+  }
+}

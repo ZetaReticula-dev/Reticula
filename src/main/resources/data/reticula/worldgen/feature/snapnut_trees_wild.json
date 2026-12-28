@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "features": [
+    {
+      "feature": "reticula:red_snapnut_tree",
+      "placement": []
+    },
+    {
+      "feature": "reticula:orange_snapnut_tree",
+      "placement": []
+    },
+    {
+      "feature": "reticula:yellow_snapnut_tree",
+      "placement": []
+    },
+    {
+      "feature": "reticula:green_snapnut_tree",
+      "placement": []
+    },
+    {
+      "feature": "reticula:blue_snapnut_tree",
+      "placement": []
+    },
+    {
+      "feature": "reticula:indigo_snapnut_tree",
+      "placement": []
+    },
+    {
+      "feature": "reticula:violet_snapnut_tree",
+      "placement": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:sword_guard_sand_cast",
+    "reticula:sword_guard_iron_cast"
+  ],
+  "cooling_time": 60,
+  "metal": "copper",
+  "result": {
+    "id": "reticula:copper_sword_guard"
+  }
+}

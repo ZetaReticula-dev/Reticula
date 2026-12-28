@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:raw_pasta",
+    "reticula:cooked_mutton_chops",
+    "reticula:tomato_sauce"
+  ],
+  "result": {
+    "id": "reticula:pasta_with_mutton_chop"
+  }
+}

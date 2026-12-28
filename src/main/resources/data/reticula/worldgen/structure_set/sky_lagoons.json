@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20261228,
+    "separation": 48,
+    "spacing": 96
+  },
+  "structures": [
+    {
+      "structure": "reticula:sky_lagoon",
+      "weight": 1
+    }
+  ]
+}

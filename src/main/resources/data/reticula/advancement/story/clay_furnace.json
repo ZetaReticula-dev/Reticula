@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/flint_tools",
+  "criteria": {
+    "clay_furnace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:clay_furnace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.clay_furnace.description"
+    },
+    "icon": {
+      "id": "reticula:clay_furnace"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.clay_furnace.title"
+    }
+  },
+  "requirements": [
+    [
+      "clay_furnace"
+    ]
+  ]
+}

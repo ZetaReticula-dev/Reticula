@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "reticula:fireclay_brick",
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "B B",
+    "I I",
+    "B B"
+  ],
+  "result": {
+    "id": "reticula:fireclay_drain"
+  }
+}

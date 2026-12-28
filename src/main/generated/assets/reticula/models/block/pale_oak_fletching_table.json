@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/pale_oak_planks",
+    "east": "reticula:block/pale_oak_fletching_table_side",
+    "north": "reticula:block/pale_oak_fletching_table_front",
+    "particle": "reticula:block/pale_oak_fletching_table_front",
+    "south": "reticula:block/pale_oak_fletching_table_front",
+    "up": "reticula:block/pale_oak_fletching_table_top",
+    "west": "reticula:block/pale_oak_fletching_table_side"
+  }
+}

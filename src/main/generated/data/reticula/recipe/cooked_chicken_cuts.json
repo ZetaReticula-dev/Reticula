@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "reticula:chicken_cuts",
+  "result": {
+    "id": "reticula:cooked_chicken_cuts"
+  }
+}

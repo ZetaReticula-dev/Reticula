@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "minecraft:container"
+            ],
+            "source": "block_entity"
+          },
+          "name": "reticula:copper_tea_pot"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:blocks/copper_tea_pot"
+}

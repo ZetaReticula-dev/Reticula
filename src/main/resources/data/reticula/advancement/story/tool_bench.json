@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/bloomery",
+  "criteria": {
+    "tool_bench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:tool_bench"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.tool_bench.description"
+    },
+    "icon": {
+      "id": "reticula:tool_bench"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.tool_bench.title"
+    }
+  },
+  "requirements": [
+    [
+      "tool_bench"
+    ]
+  ]
+}

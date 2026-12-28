@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "reticula:acorn",
+    "reticula:reeds"
+  ],
+  "result": {
+    "id": "reticula:acorn_pipe"
+  }
+}

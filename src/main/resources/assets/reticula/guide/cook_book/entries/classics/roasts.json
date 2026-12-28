@@ -1,0 +1,17 @@
+{
+  "name": "guide.reticula.cook.roasts.title",
+  "icon": "minecraft:cooked_beef",
+  "sort": 8,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "minecraft:cooked_beef",
+        "minecraft:cooked_porkchop",
+        "minecraft:cooked_chicken",
+        "minecraft:cooked_mutton"
+      ],
+      "text": "guide.reticula.cook.roasts"
+    }
+  ]
+}

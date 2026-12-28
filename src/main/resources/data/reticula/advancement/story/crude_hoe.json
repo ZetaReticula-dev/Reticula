@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/leaf_sticks",
+  "criteria": {
+    "crude_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:crude_hoe"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.crude_hoe.description"
+    },
+    "icon": {
+      "id": "reticula:crude_hoe"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.crude_hoe.title"
+    }
+  },
+  "requirements": [
+    [
+      "crude_hoe"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#minecraft:birch_logs",
+  "result": {
+    "count": 4,
+    "id": "minecraft:birch_button"
+  }
+}

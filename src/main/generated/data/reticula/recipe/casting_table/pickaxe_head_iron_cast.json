@@ -1,0 +1,16 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": [
+    "reticula:copper_pickaxe_head",
+    "reticula:iron_pickaxe_head",
+    "reticula:golden_pickaxe_head",
+    "reticula:netherite_pickaxe_head",
+    "reticula:steel_pickaxe_head"
+  ],
+  "cooling_time": 117,
+  "metal": "iron",
+  "result": {
+    "id": "reticula:pickaxe_head_iron_cast"
+  }
+}

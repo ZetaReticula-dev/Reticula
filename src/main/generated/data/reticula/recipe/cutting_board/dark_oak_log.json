@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:dark_oak_log",
+  "results": [
+    {
+      "id": "minecraft:stripped_dark_oak_log"
+    },
+    {
+      "id": "reticula:bark"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

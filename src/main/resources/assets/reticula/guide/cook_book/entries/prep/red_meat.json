@@ -1,0 +1,17 @@
+{
+  "name": "guide.reticula.cook.red_meat.title",
+  "icon": "reticula:minced_beef",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/beef",
+        "reticula:cutting_board/porkchop",
+        "reticula:cutting_board/mutton",
+        "reticula:cutting_board/chicken"
+      ],
+      "text": "guide.reticula.cook.red_meat"
+    }
+  ]
+}

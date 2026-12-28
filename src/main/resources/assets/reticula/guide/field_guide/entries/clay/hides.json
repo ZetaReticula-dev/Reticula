@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.field.hides.title",
+  "icon": "reticula:cow_hide",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.hides.text"
+    }
+  ]
+}

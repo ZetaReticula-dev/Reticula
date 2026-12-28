@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "reticula:block/straw_bale"
+    },
+    "axis=z": {
+      "model": "reticula:block/straw_bale_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "reticula:block/straw_bale_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

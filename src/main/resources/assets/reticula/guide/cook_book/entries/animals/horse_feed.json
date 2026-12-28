@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.horse_feed",
+  "icon": "reticula:horse_feed",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/horse_feed"
+      ],
+      "text": "guide.reticula.cook.horse_feed"
+    }
+  ]
+}

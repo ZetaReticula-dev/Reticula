@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/maple_log_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/maple_log"
+    },
+    "type=top": {
+      "model": "reticula:block/maple_log_slab_top"
+    }
+  }
+}

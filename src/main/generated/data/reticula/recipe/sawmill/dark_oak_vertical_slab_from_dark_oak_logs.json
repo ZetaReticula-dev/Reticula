@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#minecraft:dark_oak_logs",
+  "result": {
+    "count": 8,
+    "id": "reticula:dark_oak_vertical_slab"
+  }
+}

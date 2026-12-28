@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/template_column_wall_post",
+  "textures": {
+    "end": "minecraft:block/acacia_log_top",
+    "side": "minecraft:block/acacia_log"
+  }
+}

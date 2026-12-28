@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "minecraft:block/end_stone",
+    "side": "reticula:block/thren_sod_side",
+    "top": "reticula:block/thren_sod"
+  }
+}

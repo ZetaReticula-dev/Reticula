@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_dolabra",
+    "X": "#minecraft:diamond_tool_materials"
+  },
+  "pattern": [
+    "XXX",
+    "XSX"
+  ],
+  "result": {
+    "id": "reticula:diamond_dolabra"
+  },
+  "source": "reticula:steel_dolabra"
+}

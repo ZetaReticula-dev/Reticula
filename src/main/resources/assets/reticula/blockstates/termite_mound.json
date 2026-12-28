@@ -1,0 +1,106 @@
+{
+  "variants": {
+    "layer=0,live=false": [
+      {
+        "model": "reticula:block/termite_mound_burrowed"
+      },
+      {
+        "model": "reticula:block/termite_mound_burrowed",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/termite_mound_burrowed",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/termite_mound_burrowed",
+        "y": 270
+      }
+    ],
+    "layer=0,live=true": [
+      {
+        "model": "reticula:block/termite_mound_burrowed_crawling"
+      },
+      {
+        "model": "reticula:block/termite_mound_burrowed_crawling",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/termite_mound_burrowed_crawling",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/termite_mound_burrowed_crawling",
+        "y": 270
+      }
+    ],
+    "layer=1,live=false": [
+      {
+        "model": "reticula:block/termite_mound_pitted"
+      },
+      {
+        "model": "reticula:block/termite_mound_pitted",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/termite_mound_pitted",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/termite_mound_pitted",
+        "y": 270
+      }
+    ],
+    "layer=1,live=true": [
+      {
+        "model": "reticula:block/termite_mound_pitted_crawling"
+      },
+      {
+        "model": "reticula:block/termite_mound_pitted_crawling",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/termite_mound_pitted_crawling",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/termite_mound_pitted_crawling",
+        "y": 270
+      }
+    ],
+    "layer=2,live=false": [
+      {
+        "model": "reticula:block/termite_mound"
+      },
+      {
+        "model": "reticula:block/termite_mound",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/termite_mound",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/termite_mound",
+        "y": 270
+      }
+    ],
+    "layer=2,live=true": [
+      {
+        "model": "reticula:block/termite_mound"
+      },
+      {
+        "model": "reticula:block/termite_mound",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/termite_mound",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/termite_mound",
+        "y": 270
+      }
+    ]
+  }
+}

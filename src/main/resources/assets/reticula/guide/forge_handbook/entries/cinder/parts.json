@@ -1,0 +1,21 @@
+{
+  "name": "guide.reticula.cinder_parts.title",
+  "icon": "reticula:cinder_smelter",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:cinder_smelter",
+      "text": "guide.reticula.cinder_parts.text"
+    },
+    {
+      "type": "recipe",
+      "title": "guide.reticula.cinder_tanks.title",
+      "recipes": [
+        "reticula:cinder_drain",
+        "reticula:cinder_fuel_tank"
+      ],
+      "text": "guide.reticula.cinder_tanks.text"
+    }
+  ]
+}

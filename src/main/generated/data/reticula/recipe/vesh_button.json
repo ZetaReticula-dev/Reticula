@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "reticula:vesh_planks"
+  ],
+  "result": {
+    "id": "reticula:vesh_button"
+  }
+}

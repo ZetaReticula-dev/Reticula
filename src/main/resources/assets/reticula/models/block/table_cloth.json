@@ -1,0 +1,223 @@
+{
+  "textures": {
+    "cloth": "reticula:block/table_cloth",
+    "particle": "reticula:block/table_cloth"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ],
+          "texture": "#cloth"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        -10,
+        -1
+      ],
+      "to": [
+        16,
+        1,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            5.5
+          ],
+          "texture": "#cloth"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            0.5
+          ],
+          "texture": "#cloth"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        -10,
+        16
+      ],
+      "to": [
+        16,
+        1,
+        17
+      ],
+      "faces": {
+        "south": {
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            5.5
+          ],
+          "texture": "#cloth"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            0.0,
+            16.0,
+            0.5
+          ],
+          "texture": "#cloth"
+        }
+      }
+    },
+    {
+      "from": [
+        -1,
+        -10,
+        -1
+      ],
+      "to": [
+        0,
+        1,
+        17
+      ],
+      "faces": {
+        "west": {
+          "uv": [
+            0.0,
+            8.0,
+            9.0,
+            13.5
+          ],
+          "texture": "#cloth"
+        },
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            8.5,
+            5.5
+          ],
+          "texture": "#cloth"
+        },
+        "south": {
+          "uv": [
+            15.5,
+            0.0,
+            16.0,
+            5.5
+          ],
+          "texture": "#cloth"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            8.0,
+            9.0,
+            8.5
+          ],
+          "rotation": 90,
+          "texture": "#cloth"
+        }
+      }
+    },
+    {
+      "from": [
+        16,
+        -10,
+        -1
+      ],
+      "to": [
+        17,
+        1,
+        17
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.0,
+            8.0,
+            9.0,
+            13.5
+          ],
+          "texture": "#cloth"
+        },
+        "north": {
+          "uv": [
+            8.0,
+            0.0,
+            8.5,
+            5.5
+          ],
+          "texture": "#cloth"
+        },
+        "south": {
+          "uv": [
+            15.5,
+            0.0,
+            16.0,
+            5.5
+          ],
+          "texture": "#cloth"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            8.0,
+            9.0,
+            8.5
+          ],
+          "rotation": 90,
+          "texture": "#cloth"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

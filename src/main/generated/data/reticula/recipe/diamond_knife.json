@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_knife",
+    "X": "#minecraft:diamond_tool_materials"
+  },
+  "pattern": [
+    "X",
+    "S"
+  ],
+  "result": {
+    "id": "reticula:diamond_knife"
+  },
+  "source": "reticula:steel_knife"
+}

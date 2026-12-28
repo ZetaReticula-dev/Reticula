@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.bacon_sandwich",
+  "icon": "reticula:bacon_sandwich",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:bacon_sandwich"
+      ],
+      "text": "guide.reticula.cook.bacon_sandwich"
+    }
+  ]
+}

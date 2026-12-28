@@ -1,0 +1,7 @@
+{
+  "break_sound": "reticula:block.lagoon_loam.break",
+  "fall_sound": "reticula:block.lagoon_loam.fall",
+  "hit_sound": "reticula:block.lagoon_loam.hit",
+  "place_sound": "reticula:block.lagoon_loam.place",
+  "step_sound": "reticula:block.lagoon_loam.step"
+}

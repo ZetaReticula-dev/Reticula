@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "reticula:hardwood_door",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "reticula:hardwood_door"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "reticula:block/tomato_crop_stage2_top"
+  }
+}

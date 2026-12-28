@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.codex.fishing.title",
+  "icon": "minecraft:fishing_rod",
+  "sort": 8,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/luck_of_the_sea_3",
+        "reticula:infusing/lure_3"
+      ],
+      "text": "guide.reticula.codex.fishing.text"
+    }
+  ]
+}

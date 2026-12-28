@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:bamboo_planks",
+  "result": {
+    "count": 2,
+    "id": "reticula:bamboo_vertical_slab"
+  }
+}

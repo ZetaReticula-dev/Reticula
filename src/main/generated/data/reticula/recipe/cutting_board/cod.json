@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:cod",
+  "results": [
+    {
+      "id": "reticula:cod_fillet"
+    },
+    {
+      "id": "minecraft:bone"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

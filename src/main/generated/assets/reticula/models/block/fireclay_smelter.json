@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "reticula:block/fireclay_smelter_front",
+    "side": "reticula:block/fireclay_bricks",
+    "top": "reticula:block/fireclay_bricks"
+  }
+}

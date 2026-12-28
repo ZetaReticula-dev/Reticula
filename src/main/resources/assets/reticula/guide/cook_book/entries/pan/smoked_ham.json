@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.smoked_ham",
+  "icon": "reticula:smoked_ham",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:smoked_ham"
+      ],
+      "text": "guide.reticula.cook.smoked_ham"
+    }
+  ]
+}

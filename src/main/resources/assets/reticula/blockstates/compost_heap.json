@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "rot=0": {
+      "model": "reticula:block/compost_heap_0"
+    },
+    "rot=1": {
+      "model": "reticula:block/compost_heap_1"
+    },
+    "rot=2": {
+      "model": "reticula:block/compost_heap_2"
+    },
+    "rot=3": {
+      "model": "reticula:block/compost_heap_3"
+    }
+  }
+}

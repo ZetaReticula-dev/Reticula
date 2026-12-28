@@ -1,0 +1,17 @@
+{
+  "name": "guide.reticula.cook.pie_slices.title",
+  "icon": "reticula:apple_pie_slice",
+  "sort": 8,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/apple_pie",
+        "reticula:cutting_board/chocolate_pie",
+        "reticula:cutting_board/pumpkin_pie",
+        "reticula:cutting_board/sweet_berry_cheesecake"
+      ],
+      "text": "guide.reticula.cook.pie_slices"
+    }
+  ]
+}

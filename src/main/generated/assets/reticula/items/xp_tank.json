@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "component": "reticula:stored_experience",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "reticula:block/xp_tank_0"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "reticula:block/xp_tank_4"
+    },
+    "property": "minecraft:has_component"
+  }
+}

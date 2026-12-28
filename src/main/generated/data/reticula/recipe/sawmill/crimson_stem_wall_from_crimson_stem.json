@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:crimson_stem",
+  "result": {
+    "id": "reticula:crimson_stem_wall"
+  }
+}

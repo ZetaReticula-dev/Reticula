@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:red_snapper",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:mackerel",
+          "weight": 35
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:tuna",
+          "quality": 1,
+          "weight": 17
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:swordfish",
+          "quality": 2,
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:anglerfish",
+          "quality": 2,
+          "weight": 3
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/deep_lukewarm_ocean"
+}

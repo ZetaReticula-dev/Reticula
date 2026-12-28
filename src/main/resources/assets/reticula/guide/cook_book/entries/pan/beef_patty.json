@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.beef_patty",
+  "icon": "reticula:beef_patty",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:beef_patty"
+      ],
+      "text": "guide.reticula.cook.beef_patty"
+    }
+  ]
+}

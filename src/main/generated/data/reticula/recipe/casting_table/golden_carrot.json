@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 20,
+  "cast": "minecraft:carrot",
+  "cooling_time": 27,
+  "metal": "gold",
+  "result": {
+    "id": "minecraft:golden_carrot"
+  }
+}

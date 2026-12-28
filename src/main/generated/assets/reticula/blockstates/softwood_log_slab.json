@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/softwood_log_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/softwood_log"
+    },
+    "type=top": {
+      "model": "reticula:block/softwood_log_slab_top"
+    }
+  }
+}

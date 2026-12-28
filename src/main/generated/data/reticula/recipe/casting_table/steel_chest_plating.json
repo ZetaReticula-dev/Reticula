@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 720,
+  "cast": "reticula:chestplate_plate_iron_cast",
+  "cooling_time": 231,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_chest_plating"
+  }
+}

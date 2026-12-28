@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "snare_ball",
+  "key": {
+    "P": "minecraft:ender_pearl",
+    "S": "reticula:orange_snapnut_shell"
+  },
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "result": {
+    "count": 4,
+    "id": "reticula:orange_snare_ball"
+  }
+}

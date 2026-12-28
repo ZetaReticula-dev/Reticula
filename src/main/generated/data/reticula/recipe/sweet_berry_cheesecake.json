@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "reticula:pie_crust",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:sugar",
+    "reticula:milk_bottle"
+  ],
+  "result": {
+    "id": "reticula:sweet_berry_cheesecake"
+  }
+}

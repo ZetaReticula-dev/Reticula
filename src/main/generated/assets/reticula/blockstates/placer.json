@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "reticula:block/placer_vertical",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "reticula:block/placer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/placer"
+    },
+    "facing=south": {
+      "model": "reticula:block/placer",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "reticula:block/placer_vertical"
+    },
+    "facing=west": {
+      "model": "reticula:block/placer",
+      "y": 270
+    }
+  }
+}

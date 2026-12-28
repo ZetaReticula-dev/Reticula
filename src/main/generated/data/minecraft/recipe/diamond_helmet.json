@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_helmet",
+    "X": "minecraft:diamond"
+  },
+  "pattern": [
+    "XXX",
+    "XSX"
+  ],
+  "result": {
+    "id": "minecraft:diamond_helmet"
+  },
+  "source": "reticula:steel_helmet"
+}

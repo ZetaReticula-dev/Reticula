@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:arctic_char",
+          "weight": 92
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:anglerfish",
+          "quality": 2,
+          "weight": 8
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/deep_frozen_ocean"
+}

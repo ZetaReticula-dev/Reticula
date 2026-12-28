@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.field.wooden_tools.title",
+  "icon": "minecraft:wooden_pickaxe",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.wooden_tools.text"
+    }
+  ]
+}

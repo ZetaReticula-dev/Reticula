@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "reticula:item/bamboo_chest",
+    "model": {
+      "type": "minecraft:chest",
+      "texture": "reticula:bamboo"
+    }
+  }
+}

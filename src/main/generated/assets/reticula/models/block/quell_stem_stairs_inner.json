@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "reticula:block/quell_stem_top",
+    "side": "reticula:block/quell_stem",
+    "top": "reticula:block/quell_stem_top"
+  }
+}

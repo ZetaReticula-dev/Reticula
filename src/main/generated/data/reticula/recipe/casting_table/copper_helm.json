@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 450,
+  "cast": [
+    "reticula:helmet_plate_sand_cast",
+    "reticula:helmet_plate_iron_cast"
+  ],
+  "cooling_time": 134,
+  "metal": "copper",
+  "result": {
+    "id": "reticula:copper_helm"
+  }
+}

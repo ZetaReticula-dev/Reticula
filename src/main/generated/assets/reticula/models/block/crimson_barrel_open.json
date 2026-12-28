@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "reticula:block/crimson_barrel_bottom",
+    "side": "reticula:block/crimson_barrel_side",
+    "top": "reticula:block/crimson_barrel_top_open"
+  }
+}

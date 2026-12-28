@@ -1,0 +1,16 @@
+{
+  "name": "guide.reticula.casting_recipes.title",
+  "icon": "minecraft:copper_ingot",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:casting_table/copper_ingot",
+        "reticula:casting_table/iron_pickaxe_head",
+        "reticula:casting_basin/gold_block"
+      ],
+      "text": "guide.reticula.casting_recipes.text"
+    }
+  ]
+}

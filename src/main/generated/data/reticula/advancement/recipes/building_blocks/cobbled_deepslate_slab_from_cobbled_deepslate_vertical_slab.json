@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cobbled_deepslate_vertical_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:cobbled_deepslate_vertical_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:cobbled_deepslate_slab_from_cobbled_deepslate_vertical_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cobbled_deepslate_vertical_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:cobbled_deepslate_slab_from_cobbled_deepslate_vertical_slab"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "reticula:block/poplar_loom_bottom",
+    "front": "reticula:block/poplar_loom_front",
+    "side": "reticula:block/poplar_loom_side",
+    "top": "reticula:block/poplar_loom_top"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/hardwood_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/hardwood_planks"
+    },
+    "type=top": {
+      "model": "reticula:block/hardwood_slab_top"
+    }
+  }
+}

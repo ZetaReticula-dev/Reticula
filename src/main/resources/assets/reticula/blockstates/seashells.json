@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/seashells",
+        "y": 0
+      },
+      {
+        "model": "reticula:block/seashells",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/seashells",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/seashells",
+        "y": 270
+      }
+    ]
+  }
+}

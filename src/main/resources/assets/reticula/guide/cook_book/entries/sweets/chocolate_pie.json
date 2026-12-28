@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.chocolate_pie",
+  "icon": "reticula:chocolate_pie",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:chocolate_pie"
+      ],
+      "text": "guide.reticula.cook.chocolate_pie"
+    }
+  ]
+}

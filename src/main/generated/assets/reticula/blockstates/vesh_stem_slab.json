@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/vesh_stem_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/vesh_stem"
+    },
+    "type=top": {
+      "model": "reticula:block/vesh_stem_slab_top"
+    }
+  }
+}

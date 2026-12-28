@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:block_blob",
+  "state": "minecraft:cobblestone",
+  "can_place_on": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:stone",
+      "minecraft:gravel",
+      "minecraft:sand"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:hardwood_planks",
+  "result": {
+    "components": {
+      "reticula:handle_wood": "reticula:hardwood"
+    },
+    "count": 2,
+    "id": "reticula:tool_handle"
+  }
+}

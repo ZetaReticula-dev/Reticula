@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/end_portal_frame_filled",
+  "textures": {
+    "eye": "reticula:block/end_portal_frame_infernal_eye"
+  }
+}

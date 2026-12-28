@@ -1,0 +1,18 @@
+{
+  "name": "guide.reticula.field.fire.title",
+  "icon": "reticula:campfire_kindling",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.fire.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:flint_striker",
+        "reticula:campfire_kindling"
+      ]
+    }
+  ]
+}

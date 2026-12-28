@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "reticula:cinder_brick",
+    "G": "minecraft:glass",
+    "S": "reticula:steel_ingot"
+  },
+  "pattern": [
+    "CSC",
+    "SGS",
+    "CSC"
+  ],
+  "result": {
+    "id": "reticula:cinder_fuel_tank"
+  }
+}

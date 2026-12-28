@@ -1,0 +1,50 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "reticula:block/faucet",
+		"all": "reticula:block/faucet"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				6,
+				5
+			],
+			"to": [
+				10,
+				9,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						9,
+						5,
+						12
+					],
+					"texture": "#all"
+				},
+				"south": {
+					"uv": [
+						8,
+						6,
+						12,
+						9
+					],
+					"texture": "#all"
+				},
+				"up": {
+					"uv": [
+						1,
+						9,
+						5,
+						10
+					],
+					"texture": "#all"
+				}
+			}
+		}
+	]
+}

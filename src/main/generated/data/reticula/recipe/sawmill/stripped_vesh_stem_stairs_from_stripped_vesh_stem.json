@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:stripped_vesh_stem",
+  "result": {
+    "id": "reticula:stripped_vesh_stem_stairs"
+  }
+}

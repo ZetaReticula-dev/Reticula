@@ -1,0 +1,34 @@
+{
+  "parent": "reticula:story/bloomery",
+  "criteria": {
+    "fireclay_smelter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:fireclay_smelter"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.fireclay_smelter.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "reticula:fireclay_smelter"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.fireclay_smelter.title"
+    }
+  },
+  "requirements": [
+    [
+      "fireclay_smelter"
+    ]
+  ]
+}

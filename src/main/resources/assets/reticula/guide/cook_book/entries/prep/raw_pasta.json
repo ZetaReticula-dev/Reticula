@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.raw_pasta",
+  "icon": "reticula:raw_pasta",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/wheat_dough"
+      ],
+      "text": "guide.reticula.cook.raw_pasta"
+    }
+  ]
+}

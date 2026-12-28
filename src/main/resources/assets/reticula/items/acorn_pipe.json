@@ -1,0 +1,24 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "component": "reticula:pipe_puffs",
+    "on_false": {
+      "type": "minecraft:condition",
+      "component": "minecraft:container",
+      "on_false": {
+        "type": "minecraft:model",
+        "model": "reticula:item/acorn_pipe"
+      },
+      "on_true": {
+        "type": "minecraft:model",
+        "model": "reticula:item/acorn_pipe_packed"
+      },
+      "property": "minecraft:has_component"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "reticula:item/acorn_pipe_lit"
+    },
+    "property": "minecraft:has_component"
+  }
+}

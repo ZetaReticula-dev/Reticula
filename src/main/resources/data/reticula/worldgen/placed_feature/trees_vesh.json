@@ -1,0 +1,28 @@
+{
+  "feature": "reticula:vesh_tree",
+  "placement": [
+    {
+      "type": "minecraft:noise_based_count",
+      "noise_to_count_ratio": 12,
+      "noise_factor": 60.0,
+      "noise_offset": 0.2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "reticula:clear_of_giants",
+      "spacing": 5,
+      "separation": 2,
+      "salt": 714203,
+      "radius": 20
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

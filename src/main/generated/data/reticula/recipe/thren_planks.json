@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#reticula:thren_stalks"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reticula:thren_planks"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:sword_blade_sand_cast",
+    "reticula:sword_blade_iron_cast"
+  ],
+  "cooling_time": 57,
+  "metal": "gold",
+  "result": {
+    "id": "reticula:golden_sword_blade"
+  }
+}

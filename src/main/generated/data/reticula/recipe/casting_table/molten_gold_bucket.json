@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 1000,
+  "cast": "minecraft:bucket",
+  "cooling_time": 1,
+  "metal": "gold",
+  "result": {
+    "id": "reticula:molten_gold_bucket"
+  }
+}

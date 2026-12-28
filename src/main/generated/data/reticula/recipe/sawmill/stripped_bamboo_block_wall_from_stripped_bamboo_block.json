@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:stripped_bamboo_block",
+  "result": {
+    "id": "reticula:stripped_bamboo_block_wall"
+  }
+}

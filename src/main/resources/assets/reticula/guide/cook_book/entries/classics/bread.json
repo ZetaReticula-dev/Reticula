@@ -1,0 +1,14 @@
+{
+  "name": "item.minecraft.bread",
+  "icon": "minecraft:bread",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "minecraft:bread"
+      ],
+      "text": "guide.reticula.cook.bread"
+    }
+  ]
+}

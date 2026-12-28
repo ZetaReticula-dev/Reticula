@@ -1,0 +1,13 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": [
+    "reticula:jellypalm_log",
+    "reticula:stripped_jellypalm_log",
+    "reticula:jellypalm_wood",
+    "reticula:stripped_jellypalm_wood"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reticula:jellypalm_planks"
+  }
+}

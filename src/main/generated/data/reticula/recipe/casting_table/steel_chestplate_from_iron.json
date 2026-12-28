@@ -1,0 +1,11 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 360,
+  "cast": "minecraft:iron_chestplate",
+  "cooling_time": 163,
+  "keep_components": true,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_chestplate"
+  }
+}

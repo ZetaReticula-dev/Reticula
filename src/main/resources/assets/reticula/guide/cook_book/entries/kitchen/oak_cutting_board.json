@@ -1,0 +1,14 @@
+{
+  "name": "guide.reticula.cook.oak_cutting_board.title",
+  "icon": "reticula:oak_cutting_board",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:oak_cutting_board"
+      ],
+      "text": "guide.reticula.cook.oak_cutting_board"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:glass_bottle",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar",
+    "reticula:milk_bottle"
+  ],
+  "result": {
+    "id": "reticula:hot_cocoa"
+  }
+}

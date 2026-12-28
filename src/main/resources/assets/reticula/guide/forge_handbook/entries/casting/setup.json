@@ -1,0 +1,28 @@
+{
+  "name": "guide.reticula.casting.title",
+  "icon": "reticula:casting_basin",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "multiblock",
+      "text": "guide.reticula.casting.text",
+      "pattern": [
+        [
+          "DCDC",
+          "f f "
+        ],
+        [
+          "CCCC",
+          "t b "
+        ]
+      ],
+      "mapping": {
+        "C": "reticula:fireclay_bricks",
+        "D": "reticula:fireclay_drain",
+        "f": "reticula:faucet[facing=south]",
+        "t": "reticula:casting_table",
+        "b": "reticula:casting_basin"
+      }
+    }
+  ]
+}

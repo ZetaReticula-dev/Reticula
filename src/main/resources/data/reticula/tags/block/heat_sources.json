@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    "minecraft:fire",
+    "minecraft:soul_fire",
+    "minecraft:lava",
+    "minecraft:magma_block",
+    "reticula:stove",
+    "reticula:campfire_kindling"
+  ]
+}

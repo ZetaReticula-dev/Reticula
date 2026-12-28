@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:acacia_trapdoor"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "reticula:acacia_shutter"
+  }
+}

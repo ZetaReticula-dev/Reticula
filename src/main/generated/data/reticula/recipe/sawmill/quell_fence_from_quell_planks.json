@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:quell_planks",
+  "result": {
+    "id": "reticula:quell_fence"
+  }
+}

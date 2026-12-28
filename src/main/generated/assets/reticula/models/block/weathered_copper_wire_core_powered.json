@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/template_copper_wire_core",
+  "textures": {
+    "core": "minecraft:block/redstone_lamp_on",
+    "wire": "minecraft:block/weathered_cut_copper"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "reticula:steeping",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:yellow_tea_leaves",
+    "reticula:yellow_tea_leaves"
+  ],
+  "result": {
+    "id": "reticula:yellow_tea"
+  }
+}

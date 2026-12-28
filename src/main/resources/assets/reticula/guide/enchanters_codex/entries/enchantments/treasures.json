@@ -1,0 +1,14 @@
+{
+  "name": "guide.reticula.codex.treasures.title",
+  "icon": "minecraft:experience_bottle",
+  "sort": 9,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/mending_1"
+      ],
+      "text": "guide.reticula.codex.treasures.text"
+    }
+  ]
+}

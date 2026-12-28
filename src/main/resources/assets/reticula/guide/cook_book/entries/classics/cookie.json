@@ -1,0 +1,14 @@
+{
+  "name": "item.minecraft.cookie",
+  "icon": "minecraft:cookie",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "minecraft:cookie"
+      ],
+      "text": "guide.reticula.cook.cookie"
+    }
+  ]
+}

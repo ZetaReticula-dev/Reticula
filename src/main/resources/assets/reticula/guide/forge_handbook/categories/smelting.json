@@ -1,0 +1,6 @@
+{
+  "name": "guide.reticula.category.smelting",
+  "description": "guide.reticula.category.smelting.description",
+  "icon": "minecraft:lava_bucket",
+  "sort": 3
+}

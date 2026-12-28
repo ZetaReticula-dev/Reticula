@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hardwood_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:hardwood_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:hardwood_composter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hardwood_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:hardwood_composter"
+    ]
+  }
+}

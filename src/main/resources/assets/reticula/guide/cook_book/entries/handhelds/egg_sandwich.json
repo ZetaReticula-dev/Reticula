@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.egg_sandwich",
+  "icon": "reticula:egg_sandwich",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:egg_sandwich"
+      ],
+      "text": "guide.reticula.cook.egg_sandwich"
+    }
+  ]
+}

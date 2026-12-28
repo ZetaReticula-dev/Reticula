@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.sweet_berry_cookie",
+  "icon": "reticula:sweet_berry_cookie",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:sweet_berry_cookie"
+      ],
+      "text": "guide.reticula.cook.sweet_berry_cookie"
+    }
+  ]
+}

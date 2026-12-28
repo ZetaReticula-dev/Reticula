@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:block_interact",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 4
+          },
+          "name": "minecraft:melon_seeds"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:carve/melon"
+}

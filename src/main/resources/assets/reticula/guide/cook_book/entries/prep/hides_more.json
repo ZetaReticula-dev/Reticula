@@ -1,0 +1,18 @@
+{
+  "name": "guide.reticula.cook.hides_more.title",
+  "icon": "reticula:sheep_hide",
+  "sort": 10,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/sheep_hide",
+        "reticula:cutting_board/horse_hide",
+        "reticula:cutting_board/donkey_hide",
+        "reticula:cutting_board/mule_hide",
+        "reticula:cutting_board/llama_hide"
+      ],
+      "text": "guide.reticula.cook.hides_more"
+    }
+  ]
+}

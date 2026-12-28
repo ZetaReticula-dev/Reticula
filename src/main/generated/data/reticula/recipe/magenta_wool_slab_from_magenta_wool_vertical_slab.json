@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "reticula:magenta_wool_vertical_slab"
+  ],
+  "result": {
+    "id": "minecraft:magenta_wool_slab"
+  }
+}

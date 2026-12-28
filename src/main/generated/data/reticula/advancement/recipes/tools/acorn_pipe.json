@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_acorn": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:acorn"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:acorn_pipe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_acorn"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:acorn_pipe"
+    ]
+  }
+}

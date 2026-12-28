@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/column_wall_inventory",
+  "textures": {
+    "end": "reticula:block/stripped_vesh_stem_top",
+    "side": "reticula:block/stripped_vesh_stem"
+  }
+}

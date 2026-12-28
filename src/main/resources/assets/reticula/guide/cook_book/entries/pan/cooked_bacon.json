@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cooked_bacon",
+  "icon": "reticula:cooked_bacon",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooked_bacon"
+      ],
+      "text": "guide.reticula.cook.cooked_bacon"
+    }
+  ]
+}

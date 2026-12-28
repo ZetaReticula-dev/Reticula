@@ -1,0 +1,19 @@
+{
+  "name": "guide.reticula.cook.hides.title",
+  "icon": "reticula:cow_hide",
+  "sort": 9,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/cow_hide",
+        "reticula:cutting_board/mooshroom_hide",
+        "reticula:cutting_board/moobloom_hide",
+        "reticula:cutting_board/moolip_hide",
+        "reticula:cutting_board/pig_hide",
+        "reticula:cutting_board/hoglin_hide"
+      ],
+      "text": "guide.reticula.cook.hides"
+    }
+  ]
+}

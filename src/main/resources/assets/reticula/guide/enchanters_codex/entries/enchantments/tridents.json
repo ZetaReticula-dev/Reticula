@@ -1,0 +1,23 @@
+{
+  "name": "guide.reticula.codex.tridents.title",
+  "icon": "minecraft:trident",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/loyalty_3",
+        "reticula:infusing/riptide_3",
+        "reticula:infusing/channeling_1",
+        "reticula:infusing/impaling_5"
+      ],
+      "text": "guide.reticula.codex.tridents.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/lunge_3"
+      ]
+    }
+  ]
+}

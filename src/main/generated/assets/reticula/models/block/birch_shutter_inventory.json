@@ -1,0 +1,6 @@
+{
+  "parent": "reticula:block/shutter_inventory",
+  "textures": {
+    "texture": "minecraft:block/birch_trapdoor"
+  }
+}

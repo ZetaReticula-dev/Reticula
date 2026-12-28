@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:softwood_planks",
+  "result": {
+    "count": 2,
+    "id": "reticula:softwood_vertical_slab"
+  }
+}

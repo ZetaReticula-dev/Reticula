@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.beef_stew",
+  "icon": "reticula:beef_stew",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/beef_stew"
+      ],
+      "text": "guide.reticula.cook.beef_stew"
+    }
+  ]
+}

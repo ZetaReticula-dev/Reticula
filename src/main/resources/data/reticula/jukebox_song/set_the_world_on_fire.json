@@ -1,0 +1,8 @@
+{
+  "comparator_output": 6,
+  "description": {
+    "translate": "jukebox_song.reticula.set_the_world_on_fire"
+  },
+  "length_in_seconds": 186.4,
+  "sound_event": "reticula:music_disc.set_the_world_on_fire"
+}

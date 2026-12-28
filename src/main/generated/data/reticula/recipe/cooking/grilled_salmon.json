@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:cooked_salmon_fillet",
+    "#reticula:leafy_greens",
+    "reticula:tomato"
+  ],
+  "result": {
+    "id": "reticula:grilled_salmon"
+  }
+}

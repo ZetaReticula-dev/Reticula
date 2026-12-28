@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.chicken_sandwich",
+  "icon": "reticula:chicken_sandwich",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:chicken_sandwich"
+      ],
+      "text": "guide.reticula.cook.chicken_sandwich"
+    }
+  ]
+}

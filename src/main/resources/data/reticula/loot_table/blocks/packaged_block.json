@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "source": "block_entity"
+          },
+          "name": "reticula:packaged_block"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:blocks/packaged_block"
+}

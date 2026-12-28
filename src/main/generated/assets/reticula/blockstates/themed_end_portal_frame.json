@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "eye=delver,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_delver",
+      "y": 270
+    },
+    "eye=delver,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_delver",
+      "y": 180
+    },
+    "eye=delver,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_delver"
+    },
+    "eye=delver,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_delver",
+      "y": 90
+    },
+    "eye=desert,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_desert",
+      "y": 270
+    },
+    "eye=desert,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_desert",
+      "y": 180
+    },
+    "eye=desert,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_desert"
+    },
+    "eye=desert,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_desert",
+      "y": 90
+    },
+    "eye=frost,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_frost",
+      "y": 270
+    },
+    "eye=frost,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_frost",
+      "y": 180
+    },
+    "eye=frost,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_frost"
+    },
+    "eye=frost,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_frost",
+      "y": 90
+    },
+    "eye=infernal,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_infernal",
+      "y": 270
+    },
+    "eye=infernal,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_infernal",
+      "y": 180
+    },
+    "eye=infernal,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_infernal"
+    },
+    "eye=infernal,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_infernal",
+      "y": 90
+    },
+    "eye=jungle,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_jungle",
+      "y": 270
+    },
+    "eye=jungle,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_jungle",
+      "y": 180
+    },
+    "eye=jungle,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_jungle"
+    },
+    "eye=jungle,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_jungle",
+      "y": 90
+    },
+    "eye=mansion,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_mansion",
+      "y": 270
+    },
+    "eye=mansion,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_mansion",
+      "y": 180
+    },
+    "eye=mansion,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_mansion"
+    },
+    "eye=mansion,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_mansion",
+      "y": 90
+    },
+    "eye=mariner,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_mariner",
+      "y": 270
+    },
+    "eye=mariner,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_mariner",
+      "y": 180
+    },
+    "eye=mariner,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_mariner"
+    },
+    "eye=mariner,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_mariner",
+      "y": 90
+    },
+    "eye=piglin,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_piglin",
+      "y": 270
+    },
+    "eye=piglin,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_piglin",
+      "y": 180
+    },
+    "eye=piglin,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_piglin"
+    },
+    "eye=piglin,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_piglin",
+      "y": 90
+    },
+    "eye=raider,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_raider",
+      "y": 270
+    },
+    "eye=raider,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_raider",
+      "y": 180
+    },
+    "eye=raider,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_raider"
+    },
+    "eye=raider,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_raider",
+      "y": 90
+    },
+    "eye=sculk,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_sculk",
+      "y": 270
+    },
+    "eye=sculk,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_sculk",
+      "y": 180
+    },
+    "eye=sculk,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_sculk"
+    },
+    "eye=sculk,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_sculk",
+      "y": 90
+    },
+    "eye=tidal,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_tidal",
+      "y": 270
+    },
+    "eye=tidal,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_tidal",
+      "y": 180
+    },
+    "eye=tidal,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_tidal"
+    },
+    "eye=tidal,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_tidal",
+      "y": 90
+    },
+    "eye=trial,facing=east": {
+      "model": "reticula:block/themed_end_portal_frame_trial",
+      "y": 270
+    },
+    "eye=trial,facing=north": {
+      "model": "reticula:block/themed_end_portal_frame_trial",
+      "y": 180
+    },
+    "eye=trial,facing=south": {
+      "model": "reticula:block/themed_end_portal_frame_trial"
+    },
+    "eye=trial,facing=west": {
+      "model": "reticula:block/themed_end_portal_frame_trial",
+      "y": 90
+    }
+  }
+}

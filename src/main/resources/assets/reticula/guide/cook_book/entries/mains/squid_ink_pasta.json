@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.squid_ink_pasta",
+  "icon": "reticula:squid_ink_pasta",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/squid_ink_pasta"
+      ],
+      "text": "guide.reticula.cook.squid_ink_pasta"
+    }
+  ]
+}

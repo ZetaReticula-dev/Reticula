@@ -1,0 +1,12 @@
+{
+  "values": [
+    "reticula:cut_copper_vertical_slab",
+    "reticula:exposed_cut_copper_vertical_slab",
+    "reticula:weathered_cut_copper_vertical_slab",
+    "reticula:oxidized_cut_copper_vertical_slab",
+    "reticula:waxed_cut_copper_vertical_slab",
+    "reticula:waxed_exposed_cut_copper_vertical_slab",
+    "reticula:waxed_weathered_cut_copper_vertical_slab",
+    "reticula:waxed_oxidized_cut_copper_vertical_slab"
+  ]
+}

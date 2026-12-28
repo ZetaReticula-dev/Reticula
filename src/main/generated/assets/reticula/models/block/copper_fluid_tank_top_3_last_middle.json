@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#inside",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top",
+          "uv": [
+            10.666666666666666,
+            5.333333333333333,
+            16,
+            10.666666666666666
+          ]
+        }
+      },
+      "from": [
+        0,
+        12,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "inside": "minecraft:block/copper_block",
+    "particle": "#inside",
+    "side": "reticula:block/copper_fluid_tank_side",
+    "top": "reticula:block/copper_fluid_tank_top_3x3",
+    "window": "reticula:block/copper_fluid_tank_window"
+  }
+}

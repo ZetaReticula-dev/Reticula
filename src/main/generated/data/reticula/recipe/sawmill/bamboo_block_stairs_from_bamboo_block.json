@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:bamboo_block",
+  "result": {
+    "id": "reticula:bamboo_block_stairs"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "guide.reticula.field.category.wood",
+  "description": "guide.reticula.field.category.wood.description",
+  "icon": "minecraft:oak_planks",
+  "sort": 2
+}

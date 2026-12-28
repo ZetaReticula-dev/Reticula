@@ -1,0 +1,6 @@
+{
+  "parent": "reticula:block/template_copper_wire_side",
+  "textures": {
+    "wire": "minecraft:block/exposed_cut_copper"
+  }
+}

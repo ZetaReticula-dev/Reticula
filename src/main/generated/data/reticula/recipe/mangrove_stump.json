@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "stump",
+  "key": {
+    "#": "minecraft:mangrove_log"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "reticula:mangrove_stump"
+  }
+}

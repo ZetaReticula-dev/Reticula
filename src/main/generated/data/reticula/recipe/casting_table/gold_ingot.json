@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:ingot_sand_cast",
+    "reticula:ingot_iron_cast"
+  ],
+  "cooling_time": 57,
+  "metal": "gold",
+  "result": {
+    "id": "minecraft:gold_ingot"
+  }
+}

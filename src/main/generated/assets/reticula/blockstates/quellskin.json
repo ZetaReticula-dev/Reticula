@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/quellskin"
+      },
+      {
+        "model": "reticula:block/quellskin",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/quellskin",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/quellskin",
+        "y": 270
+      }
+    ]
+  }
+}

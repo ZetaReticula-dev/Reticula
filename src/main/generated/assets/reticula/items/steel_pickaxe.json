@@ -1,0 +1,125 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/oak"
+        },
+        "when": "minecraft:oak"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/spruce"
+        },
+        "when": "minecraft:spruce"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/birch"
+        },
+        "when": "minecraft:birch"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/jungle"
+        },
+        "when": "minecraft:jungle"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/acacia"
+        },
+        "when": "minecraft:acacia"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/dark_oak"
+        },
+        "when": "minecraft:dark_oak"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/cherry"
+        },
+        "when": "minecraft:cherry"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/pale_oak"
+        },
+        "when": "minecraft:pale_oak"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/mangrove"
+        },
+        "when": "minecraft:mangrove"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/poplar"
+        },
+        "when": "minecraft:poplar"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/hardwood"
+        },
+        "when": "reticula:hardwood"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/softwood"
+        },
+        "when": "reticula:softwood"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/maple"
+        },
+        "when": "reticula:maple"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/bamboo"
+        },
+        "when": "minecraft:bamboo"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/crimson"
+        },
+        "when": "minecraft:crimson"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/steel_pickaxe/warped"
+        },
+        "when": "minecraft:warped"
+      }
+    ],
+    "component": "reticula:handle_wood",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "reticula:item/steel_pickaxe"
+    },
+    "property": "minecraft:component"
+  }
+}

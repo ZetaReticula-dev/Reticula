@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "reticula:block/thren_stalk_top",
+    "side": "reticula:block/thren_stalk",
+    "top": "reticula:block/thren_stalk_top"
+  }
+}

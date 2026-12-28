@@ -1,0 +1,15 @@
+{
+  "name": "item.minecraft.rabbit_stew",
+  "icon": "minecraft:rabbit_stew",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "minecraft:rabbit_stew_from_brown_mushroom",
+        "minecraft:rabbit_stew_from_red_mushroom"
+      ],
+      "text": "guide.reticula.cook.rabbit_stew"
+    }
+  ]
+}

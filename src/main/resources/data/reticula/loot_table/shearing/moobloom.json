@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:shearing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:buttercup"
+        }
+      ],
+      "rolls": 5
+    }
+  ],
+  "random_sequence": "reticula:shearing/moobloom"
+}

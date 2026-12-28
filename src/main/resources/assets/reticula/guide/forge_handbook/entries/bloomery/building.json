@@ -1,0 +1,36 @@
+{
+  "name": "guide.reticula.building.title",
+  "icon": "reticula:brick_furnace",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "multiblock",
+      "text": "guide.reticula.building.text",
+      "pattern": [
+        [
+          "  B ",
+          " B B",
+          "  B "
+        ],
+        [
+          "  B ",
+          "fD B",
+          "  F "
+        ],
+        [
+          " BBB",
+          "tBBB",
+          " BHB"
+        ]
+      ],
+      "mapping": {
+        "B": "minecraft:bricks",
+        "D": "reticula:brick_drain[facing=west]",
+        "F": "reticula:brick_furnace[facing=south,lit=true]",
+        "H": "reticula:brick_heater[facing=south,lit=true]",
+        "f": "reticula:faucet[facing=west]",
+        "t": "reticula:casting_table"
+      }
+    }
+  ]
+}

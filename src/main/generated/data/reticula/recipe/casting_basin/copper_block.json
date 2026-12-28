@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 180,
+  "metal": "copper",
+  "result": {
+    "id": "minecraft:copper_block"
+  }
+}

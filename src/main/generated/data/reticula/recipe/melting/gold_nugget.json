@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 10,
+  "ingredient": "minecraft:gold_nugget",
+  "metal": "gold",
+  "time": 64
+}

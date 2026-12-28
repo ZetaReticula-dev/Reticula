@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reticula:block/sawmill",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/sawmill"
+    },
+    "facing=south": {
+      "model": "reticula:block/sawmill",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/sawmill",
+      "y": 270
+    }
+  }
+}

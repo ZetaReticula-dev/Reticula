@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:block_column",
+  "allowed_placement": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:air",
+      "minecraft:water"
+    ]
+  },
+  "direction": "up",
+  "layers": [
+    {
+      "height": 1,
+      "provider": {
+        "id": "reticula:reeds",
+        "properties": {
+          "age": "0",
+          "waterlogged": "true",
+          "top": "false"
+        }
+      }
+    },
+    {
+      "height": 1,
+      "provider": {
+        "id": "reticula:reeds",
+        "properties": {
+          "age": "0",
+          "waterlogged": "false",
+          "top": "false"
+        }
+      }
+    },
+    {
+      "height": 1,
+      "provider": {
+        "id": "reticula:reeds",
+        "properties": {
+          "age": "0",
+          "top": "true",
+          "waterlogged": "false"
+        }
+      }
+    }
+  ],
+  "prioritize_tip": false
+}

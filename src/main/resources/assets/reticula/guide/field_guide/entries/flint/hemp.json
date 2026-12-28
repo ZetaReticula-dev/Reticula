@@ -1,0 +1,19 @@
+{
+  "name": "guide.reticula.field.hemp.title",
+  "icon": "reticula:hemp_string",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.hemp.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:crude_hoe",
+        "reticula:hemp_string"
+      ],
+      "text": "guide.reticula.field.hemp.text.1"
+    }
+  ]
+}

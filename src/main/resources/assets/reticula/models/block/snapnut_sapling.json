@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "reticula:block/snapnut_sapling"
+  }
+}

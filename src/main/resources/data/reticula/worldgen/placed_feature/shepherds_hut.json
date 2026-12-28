@@ -1,0 +1,21 @@
+{
+  "feature": "reticula:shepherds_hut",
+  "placement": [
+    {
+      "type": "reticula:spaced",
+      "spacing": 7,
+      "separation": 3,
+      "salt": 71930413
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

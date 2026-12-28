@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:copper_shovel_head",
+  "metal": "copper",
+  "time": 200
+}

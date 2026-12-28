@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:pumpkin",
+    "reticula:cooked_rice",
+    "minecraft:carrot",
+    "reticula:onion"
+  ],
+  "result": {
+    "id": "reticula:stuffed_pumpkin_feast"
+  }
+}

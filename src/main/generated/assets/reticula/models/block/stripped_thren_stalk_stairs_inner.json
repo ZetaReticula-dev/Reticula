@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "reticula:block/stripped_thren_stalk_top",
+    "side": "reticula:block/stripped_thren_stalk",
+    "top": "reticula:block/stripped_thren_stalk_top"
+  }
+}

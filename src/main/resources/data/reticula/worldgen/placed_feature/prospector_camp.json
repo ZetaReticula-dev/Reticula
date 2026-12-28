@@ -1,0 +1,21 @@
+{
+  "feature": "reticula:prospector_camp",
+  "placement": [
+    {
+      "type": "reticula:spaced",
+      "spacing": 10,
+      "separation": 4,
+      "salt": 71930412
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

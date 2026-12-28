@@ -1,0 +1,32 @@
+{
+  "name": "guide.reticula.codex.tablets.title",
+  "icon": "reticula:tidal_tablet",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": [
+        "reticula:tidal_tablet",
+        "reticula:mariner_tablet",
+        "reticula:infernal_tablet",
+        "reticula:piglin_tablet",
+        "reticula:delver_tablet",
+        "reticula:desert_tablet",
+        "reticula:jungle_tablet",
+        "reticula:raider_tablet",
+        "reticula:mansion_tablet",
+        "reticula:frost_tablet",
+        "reticula:stronghold_tablet",
+        "reticula:sculk_tablet",
+        "reticula:trial_tablet",
+        "reticula:end_tablet"
+      ],
+      "text": "guide.reticula.codex.tablets.text"
+    },
+    {
+      "type": "recipe",
+      "recipe": "reticula:blank_tablet",
+      "text": "guide.reticula.codex.tablets.recipe"
+    }
+  ]
+}

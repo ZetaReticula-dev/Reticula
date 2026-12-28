@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:rice"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "reticula:blocks/rice_crop"
+}

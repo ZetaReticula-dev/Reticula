@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:bottle_sand_cast",
+    "reticula:bottle_iron_cast"
+  ],
+  "cooling_time": 56,
+  "metal": "glass",
+  "result": {
+    "id": "minecraft:glass_bottle"
+  }
+}

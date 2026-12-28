@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:shovel_head_sand_cast",
+    "reticula:shovel_head_iron_cast"
+  ],
+  "cooling_time": 60,
+  "metal": "copper",
+  "result": {
+    "id": "reticula:copper_shovel_head"
+  }
+}

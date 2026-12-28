@@ -1,0 +1,19 @@
+{
+  "name": "guide.reticula.steel.title",
+  "icon": "reticula:steel_ingot",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.steel.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:casting_table/steel_ingot",
+        "reticula:casting_basin/steel_block"
+      ],
+      "text": "guide.reticula.steel.casting"
+    }
+  ]
+}

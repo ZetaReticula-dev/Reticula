@@ -1,0 +1,432 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "reticula:handle_wood",
+    "cases": [
+      {
+        "when": "minecraft:oak",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/oak"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/oak"
+          }
+        }
+      },
+      {
+        "when": "minecraft:spruce",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/spruce"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/spruce"
+          }
+        }
+      },
+      {
+        "when": "minecraft:birch",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/birch"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/birch"
+          }
+        }
+      },
+      {
+        "when": "minecraft:jungle",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/jungle"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/jungle"
+          }
+        }
+      },
+      {
+        "when": "minecraft:acacia",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/acacia"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/acacia"
+          }
+        }
+      },
+      {
+        "when": "minecraft:dark_oak",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/dark_oak"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/dark_oak"
+          }
+        }
+      },
+      {
+        "when": "minecraft:cherry",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/cherry"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/cherry"
+          }
+        }
+      },
+      {
+        "when": "minecraft:pale_oak",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/pale_oak"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/pale_oak"
+          }
+        }
+      },
+      {
+        "when": "minecraft:mangrove",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/mangrove"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/mangrove"
+          }
+        }
+      },
+      {
+        "when": "minecraft:poplar",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/poplar"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/poplar"
+          }
+        }
+      },
+      {
+        "when": "reticula:hardwood",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/hardwood"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/hardwood"
+          }
+        }
+      },
+      {
+        "when": "reticula:softwood",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/softwood"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/softwood"
+          }
+        }
+      },
+      {
+        "when": "reticula:maple",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/maple"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/maple"
+          }
+        }
+      },
+      {
+        "when": "minecraft:bamboo",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/bamboo"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/bamboo"
+          }
+        }
+      },
+      {
+        "when": "minecraft:crimson",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/crimson"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/crimson"
+          }
+        }
+      },
+      {
+        "when": "minecraft:warped",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:display_context",
+          "cases": [
+            {
+              "when": [
+                "gui",
+                "ground",
+                "fixed",
+                "on_shelf"
+              ],
+              "model": {
+                "type": "minecraft:model",
+                "model": "reticula:item/handled_tools/golden_spear/warped"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "reticula:item/handled_tools/golden_spear_in_hand/warped"
+          }
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:select",
+      "property": "minecraft:display_context",
+      "cases": [
+        {
+          "when": [
+            "gui",
+            "ground",
+            "fixed",
+            "on_shelf"
+          ],
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/golden_spear"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "minecraft:item/golden_spear_in_hand"
+      }
+    }
+  },
+  "swap_animation_scale": 1.95
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reticula:block/thren_stalk_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "reticula:block/thren_stalk"
+    },
+    "axis=z": {
+      "model": "reticula:block/thren_stalk_horizontal",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 11,
+  "description": {
+    "translate": "jukebox_song.reticula.lobotomy"
+  },
+  "length_in_seconds": 67.6,
+  "sound_event": "reticula:music_disc.lobotomy"
+}

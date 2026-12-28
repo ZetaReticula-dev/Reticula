@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.tool_bench.title",
+  "icon": "reticula:tool_bench",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:tool_bench",
+      "text": "guide.reticula.tool_bench.text"
+    }
+  ]
+}

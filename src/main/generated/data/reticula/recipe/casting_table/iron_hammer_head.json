@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 540,
+  "cast": "reticula:hammer_head_iron_cast",
+  "cooling_time": 203,
+  "metal": "iron",
+  "result": {
+    "id": "reticula:iron_hammer_head"
+  }
+}

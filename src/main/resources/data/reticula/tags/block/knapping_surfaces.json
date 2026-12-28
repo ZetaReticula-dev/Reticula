@@ -1,0 +1,15 @@
+{
+  "values": [
+    "reticula:loose_rock",
+    "reticula:frosted_loose_rock",
+    "reticula:mossy_loose_rock",
+    "reticula:sandstone_loose_rock",
+    "reticula:red_sandstone_loose_rock",
+    "reticula:deepslate_loose_rock",
+    "reticula:blackstone_loose_rock",
+    "reticula:end_stone_loose_rock",
+    "#minecraft:base_stone_overworld",
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone"
+  ]
+}

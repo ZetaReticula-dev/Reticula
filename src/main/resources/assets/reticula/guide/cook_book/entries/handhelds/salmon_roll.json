@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.salmon_roll",
+  "icon": "reticula:salmon_roll",
+  "sort": 10,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:salmon_roll"
+      ],
+      "text": "guide.reticula.cook.salmon_roll"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.tomato_sauce",
+  "icon": "reticula:tomato_sauce",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/tomato_sauce"
+      ],
+      "text": "guide.reticula.cook.tomato_sauce"
+    }
+  ]
+}

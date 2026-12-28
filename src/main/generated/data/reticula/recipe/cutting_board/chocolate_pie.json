@@ -1,0 +1,11 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:chocolate_pie",
+  "results": [
+    {
+      "count": 4,
+      "id": "reticula:chocolate_pie_slice"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

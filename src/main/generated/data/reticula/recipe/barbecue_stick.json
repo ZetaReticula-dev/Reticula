@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "reticula:cooked_mutton_chops",
+    "reticula:onion",
+    "reticula:tomato"
+  ],
+  "result": {
+    "id": "reticula:barbecue_stick"
+  }
+}

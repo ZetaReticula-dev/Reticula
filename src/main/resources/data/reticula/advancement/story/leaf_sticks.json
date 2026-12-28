@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/getting_wood",
+  "criteria": {
+    "stick": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:stick"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.leaf_sticks.description"
+    },
+    "icon": {
+      "id": "minecraft:stick"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.leaf_sticks.title"
+    }
+  },
+  "requirements": [
+    [
+      "stick"
+    ]
+  ]
+}

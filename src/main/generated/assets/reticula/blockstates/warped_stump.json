@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reticula:block/warped_stump",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/warped_stump"
+    },
+    "facing=south": {
+      "model": "reticula:block/warped_stump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/warped_stump",
+      "y": 270
+    }
+  }
+}

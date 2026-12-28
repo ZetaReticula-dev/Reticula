@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:stripped_quell_stem",
+  "result": {
+    "count": 2,
+    "id": "reticula:stripped_quell_stem_slab"
+  }
+}

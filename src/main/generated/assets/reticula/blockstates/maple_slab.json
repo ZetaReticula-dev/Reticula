@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/maple_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/maple_planks"
+    },
+    "type=top": {
+      "model": "reticula:block/maple_slab_top"
+    }
+  }
+}

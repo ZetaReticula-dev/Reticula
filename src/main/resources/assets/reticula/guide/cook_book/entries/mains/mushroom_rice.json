@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.mushroom_rice",
+  "icon": "reticula:mushroom_rice",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/mushroom_rice"
+      ],
+      "text": "guide.reticula.cook.mushroom_rice"
+    }
+  ]
+}

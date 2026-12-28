@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "reticula:block/hardwood_planks",
+    "east": "reticula:block/hardwood_crafting_table_side",
+    "north": "reticula:block/hardwood_crafting_table_front",
+    "particle": "reticula:block/hardwood_crafting_table_front",
+    "south": "reticula:block/hardwood_crafting_table_side",
+    "up": "reticula:block/hardwood_crafting_table_top",
+    "west": "reticula:block/hardwood_crafting_table_front"
+  }
+}

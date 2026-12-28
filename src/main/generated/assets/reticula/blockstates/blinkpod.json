@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "reticula:block/blinkpod"
+    },
+    "open=true": {
+      "model": "reticula:block/blinkpod_open"
+    }
+  }
+}

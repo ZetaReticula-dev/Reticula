@@ -1,0 +1,381 @@
+{
+  "debug_functions": [
+    {
+      "function": "minecraft:end/islands",
+      "label": "Erosion"
+    }
+  ],
+  "default_fluid": "minecraft:air",
+  "disable_mob_generation": true,
+  "legacy_random_source": true,
+  "material_rule": "minecraft:end",
+  "noise": {
+    "height": 128,
+    "min_y": 0
+  },
+  "noise_router": {
+    "chunk_surface_level": 0.0,
+    "continents": 0.0,
+    "depth": 0.0,
+    "erosion": "minecraft:end/islands",
+    "final_density": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:squeeze",
+        "input": {
+          "type": "minecraft:upscale",
+          "input": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:blend_density",
+              "input": {
+                "type": "minecraft:max",
+                "left": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:lerp",
+                    "alpha": {
+                      "type": "minecraft:gradient",
+                      "axis": "y",
+                      "from_coordinate": 4,
+                      "from_value": 0.0,
+                      "to_coordinate": 32,
+                      "to_value": 1.0
+                    },
+                    "first": -0.234375,
+                    "second": {
+                      "type": "minecraft:lerp",
+                      "alpha": {
+                        "type": "minecraft:gradient",
+                        "axis": "y",
+                        "from_coordinate": 56,
+                        "from_value": 1.0,
+                        "to_coordinate": 312,
+                        "to_value": 0.0
+                      },
+                      "first": -23.4375,
+                      "second": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:add",
+                          "left": "minecraft:end/islands",
+                          "right": {
+                            "type": "minecraft:mul",
+                            "left": "minecraft:end/base_3d_noise",
+                            "right": {
+                              "type": "minecraft:sub",
+                              "left": 1.0,
+                              "right": {
+                                "type": "minecraft:mul",
+                                "left": {
+                                  "type": "minecraft:cache",
+                                  "input": {
+                                    "type": "reticula:end_cell_weight",
+                                    "cell": 0
+                                  }
+                                },
+                                "right": 0.65
+                              }
+                            }
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:cache",
+                            "input": {
+                              "type": "reticula:end_cell_weight",
+                              "cell": 2
+                            }
+                          },
+                          "right": {
+                            "type": "minecraft:sub",
+                            "left": {
+                              "type": "minecraft:mul",
+                              "left": {
+                                "type": "minecraft:mul",
+                                "left": {
+                                  "type": "minecraft:clamp",
+                                  "input": {
+                                    "type": "minecraft:mul",
+                                    "left": {
+                                      "type": "minecraft:sub",
+                                      "left": 0.2,
+                                      "right": {
+                                        "type": "minecraft:abs",
+                                        "input": {
+                                          "type": "minecraft:noise",
+                                          "noise": "minecraft:spaghetti_3d_1",
+                                          "xz_scale": 1.5,
+                                          "y_scale": 0.35
+                                        }
+                                      }
+                                    },
+                                    "right": 9.0
+                                  },
+                                  "min": 0.0,
+                                  "max": 1.0
+                                },
+                                "right": {
+                                  "type": "minecraft:clamp",
+                                  "input": {
+                                    "type": "minecraft:mul",
+                                    "left": {
+                                      "type": "minecraft:add",
+                                      "left": "minecraft:end/islands",
+                                      "right": 0.05
+                                    },
+                                    "right": 4.0
+                                  },
+                                  "min": 0.0,
+                                  "max": 1.0
+                                }
+                              },
+                              "right": {
+                                "type": "minecraft:min",
+                                "left": {
+                                  "type": "minecraft:gradient",
+                                  "axis": "y",
+                                  "from_coordinate": 52,
+                                  "from_value": 0.0,
+                                  "to_coordinate": 94,
+                                  "to_value": 5.0
+                                },
+                                "right": {
+                                  "type": "minecraft:gradient",
+                                  "axis": "y",
+                                  "from_coordinate": 94,
+                                  "from_value": 5.0,
+                                  "to_coordinate": 108,
+                                  "to_value": 0.0
+                                }
+                              }
+                            },
+                            "right": {
+                              "type": "minecraft:mul",
+                              "left": {
+                                "type": "minecraft:clamp",
+                                "input": {
+                                  "type": "minecraft:mul",
+                                  "left": {
+                                    "type": "minecraft:sub",
+                                    "left": {
+                                      "type": "minecraft:noise",
+                                      "noise": "minecraft:spaghetti_3d_2",
+                                      "xz_scale": 3.4,
+                                      "y_scale": 0.8
+                                    },
+                                    "right": -0.08
+                                  },
+                                  "right": 16.0
+                                },
+                                "min": 0.0,
+                                "max": 5.0
+                              },
+                              "right": {
+                                "type": "minecraft:min",
+                                "left": {
+                                  "type": "minecraft:gradient",
+                                  "axis": "y",
+                                  "from_coordinate": 60,
+                                  "from_value": 0.0,
+                                  "to_coordinate": 65,
+                                  "to_value": 1.0
+                                },
+                                "right": {
+                                  "type": "minecraft:gradient",
+                                  "axis": "y",
+                                  "from_coordinate": 70,
+                                  "from_value": 1.0,
+                                  "to_coordinate": 79,
+                                  "to_value": 0.0
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:cache",
+                          "input": {
+                            "type": "reticula:end_cell_weight",
+                            "cell": 0
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:cache",
+                          "input": {
+                            "type": "reticula:end_cell_weight",
+                            "cell": 1
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:cache",
+                        "input": {
+                          "type": "reticula:end_cell_weight",
+                          "cell": 2
+                        }
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:clamp",
+                          "input": {
+                            "type": "minecraft:mul",
+                            "left": {
+                              "type": "minecraft:sub",
+                              "left": {
+                                "type": "minecraft:noise",
+                                "noise": "minecraft:pillar",
+                                "xz_scale": 5.0,
+                                "y_scale": 0.12
+                              },
+                              "right": 0.05
+                            },
+                            "right": 3.5
+                          },
+                          "min": 0.0,
+                          "max": 1.0
+                        },
+                        "right": {
+                          "type": "minecraft:clamp",
+                          "input": {
+                            "type": "minecraft:mul",
+                            "left": {
+                              "type": "minecraft:add",
+                              "left": "minecraft:end/islands",
+                              "right": 0.1
+                            },
+                            "right": 3.0
+                          },
+                          "min": 0.0,
+                          "max": 1.0
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:min",
+                        "left": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": -4,
+                          "from_value": 0.0,
+                          "to_coordinate": 12,
+                          "to_value": 0.55
+                        },
+                        "right": {
+                          "type": "minecraft:gradient",
+                          "axis": "y",
+                          "from_coordinate": 24,
+                          "from_value": 0.55,
+                          "to_coordinate": 38,
+                          "to_value": 0.0
+                        }
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "type": "minecraft:lerp",
+                  "alpha": {
+                    "type": "minecraft:cache",
+                    "input": {
+                      "type": "reticula:end_cell_weight",
+                      "cell": 1
+                    }
+                  },
+                  "first": -1.0,
+                  "second": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:add",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:noise",
+                            "noise": "minecraft:spaghetti_3d_1",
+                            "xz_scale": 3.4,
+                            "y_scale": 4.2
+                          },
+                          "right": 2.6
+                        },
+                        "right": {
+                          "type": "minecraft:min",
+                          "left": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": 74,
+                            "from_value": -1.4,
+                            "to_coordinate": 90,
+                            "to_value": 0.0
+                          },
+                          "right": {
+                            "type": "minecraft:gradient",
+                            "axis": "y",
+                            "from_coordinate": 98,
+                            "from_value": 0.0,
+                            "to_coordinate": 122,
+                            "to_value": -1.8
+                          }
+                        }
+                      },
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:clamp",
+                          "input": {
+                            "type": "minecraft:add",
+                            "left": "minecraft:end/islands",
+                            "right": 0.3
+                          },
+                          "min": -1.0,
+                          "max": 0.0
+                        },
+                        "right": 3.0
+                      }
+                    },
+                    "right": -1.0
+                  }
+                }
+              }
+            },
+            "right": 0.64
+          },
+          "x": {
+            "cell_size": 8,
+            "mode": "interpolate_linear"
+          },
+          "y": {
+            "cell_size": 4,
+            "mode": "interpolate_linear"
+          },
+          "z": {
+            "cell_size": 8,
+            "mode": "interpolate_linear"
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:beardifier"
+      }
+    },
+    "ridges": 0.0,
+    "temperature": 0.0,
+    "vegetation": 0.0
+  },
+  "sea_level": 0,
+  "spawn_target": []
+}

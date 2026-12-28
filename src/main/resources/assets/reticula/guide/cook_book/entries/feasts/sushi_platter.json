@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.sushi_platter",
+  "icon": "reticula:sushi_platter",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/sushi_platter"
+      ],
+      "text": "guide.reticula.cook.sushi_platter"
+    }
+  ]
+}

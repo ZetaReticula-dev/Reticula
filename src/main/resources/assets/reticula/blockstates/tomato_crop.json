@@ -1,0 +1,109 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "age": "0"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage0"
+      }
+    },
+    {
+      "when": {
+        "age": "1"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage1"
+      }
+    },
+    {
+      "when": {
+        "age": "2",
+        "part": "single"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage2"
+      }
+    },
+    {
+      "when": {
+        "age": "2",
+        "part": "bottom"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage2_bottom"
+      }
+    },
+    {
+      "when": {
+        "age": "2",
+        "part": "middle"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage2_middle"
+      }
+    },
+    {
+      "when": {
+        "age": "2",
+        "part": "top"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage2_top"
+      }
+    },
+    {
+      "when": {
+        "age": "3",
+        "part": "single"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage3"
+      }
+    },
+    {
+      "when": {
+        "age": "3",
+        "part": "bottom"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage3_bottom"
+      }
+    },
+    {
+      "when": {
+        "age": "3",
+        "part": "middle"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage3_middle"
+      }
+    },
+    {
+      "when": {
+        "age": "3",
+        "part": "top"
+      },
+      "apply": {
+        "model": "reticula:block/tomato_crop_stage3_top"
+      }
+    },
+    {
+      "when": {
+        "trellis": "x"
+      },
+      "apply": {
+        "model": "reticula:block/trellis"
+      }
+    },
+    {
+      "when": {
+        "trellis": "z"
+      },
+      "apply": {
+        "model": "reticula:block/trellis",
+        "y": 90
+      }
+    }
+  ]
+}

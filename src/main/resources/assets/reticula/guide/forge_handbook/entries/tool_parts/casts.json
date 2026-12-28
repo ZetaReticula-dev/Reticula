@@ -1,0 +1,30 @@
+{
+  "name": "guide.reticula.blank_casts.title",
+  "icon": "reticula:blank_sand_cast",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:blank_sand_cast",
+        "reticula:blank_sand_cast_from_red_sand"
+      ],
+      "text": "guide.reticula.blank_casts.text"
+    },
+    {
+      "type": "bench",
+      "title": "guide.reticula.sand_casts.title",
+      "text": "guide.reticula.sand_casts.text",
+      "rows": [
+        {
+          "pattern": "reticula:blank_sand_cast",
+          "result": "reticula:ingot_sand_cast"
+        },
+        {
+          "pattern": "reticula:blank_sand_cast",
+          "result": "reticula:pickaxe_head_sand_cast"
+        }
+      ]
+    }
+  ]
+}

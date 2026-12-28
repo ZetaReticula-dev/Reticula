@@ -1,0 +1,17 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_leggings",
+    "X": "minecraft:diamond"
+  },
+  "pattern": [
+    "XXX",
+    "XSX",
+    "X X"
+  ],
+  "result": {
+    "id": "minecraft:diamond_leggings"
+  },
+  "source": "reticula:steel_leggings"
+}

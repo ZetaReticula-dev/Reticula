@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 360,
+  "cooling_time": 112,
+  "metal": "glass",
+  "result": {
+    "id": "minecraft:glass"
+  }
+}

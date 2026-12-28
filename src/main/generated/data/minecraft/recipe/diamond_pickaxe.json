@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_pickaxe",
+    "X": "#minecraft:diamond_tool_materials"
+  },
+  "pattern": [
+    "XXX",
+    " S "
+  ],
+  "result": {
+    "id": "minecraft:diamond_pickaxe"
+  },
+  "source": "reticula:steel_pickaxe"
+}

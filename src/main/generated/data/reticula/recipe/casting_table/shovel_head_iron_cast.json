@@ -1,0 +1,16 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": [
+    "reticula:copper_shovel_head",
+    "reticula:iron_shovel_head",
+    "reticula:golden_shovel_head",
+    "reticula:netherite_shovel_head",
+    "reticula:steel_shovel_head"
+  ],
+  "cooling_time": 117,
+  "metal": "iron",
+  "result": {
+    "id": "reticula:shovel_head_iron_cast"
+  }
+}

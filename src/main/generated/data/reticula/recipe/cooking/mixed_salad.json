@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "#reticula:leafy_greens",
+    "#reticula:leafy_greens",
+    "reticula:tomato",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "reticula:mixed_salad"
+  }
+}

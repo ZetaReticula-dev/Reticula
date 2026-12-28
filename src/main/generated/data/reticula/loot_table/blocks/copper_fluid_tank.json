@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "reticula:fluid_tank_contents"
+            ],
+            "source": "block_entity"
+          },
+          "name": "reticula:copper_fluid_tank"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

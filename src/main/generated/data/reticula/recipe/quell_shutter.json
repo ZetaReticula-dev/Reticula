@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "reticula:quell_trapdoor"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "reticula:quell_shutter"
+  }
+}

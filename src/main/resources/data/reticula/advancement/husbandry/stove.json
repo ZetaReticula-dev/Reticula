@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "stove": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:stove"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.husbandry.stove.description"
+    },
+    "icon": {
+      "id": "reticula:stove"
+    },
+    "title": {
+      "translate": "advancements.reticula.husbandry.stove.title"
+    }
+  },
+  "requirements": [
+    [
+      "stove"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reticula:block/softwood_lectern",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/softwood_lectern"
+    },
+    "facing=south": {
+      "model": "reticula:block/softwood_lectern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/softwood_lectern",
+      "y": 270
+    }
+  }
+}

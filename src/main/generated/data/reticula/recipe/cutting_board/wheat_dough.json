@@ -1,0 +1,10 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:wheat_dough",
+  "results": [
+    {
+      "id": "reticula:raw_pasta"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

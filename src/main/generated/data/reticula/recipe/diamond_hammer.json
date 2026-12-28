@@ -1,0 +1,17 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_hammer",
+    "X": "#minecraft:diamond_tool_materials"
+  },
+  "pattern": [
+    "XXX",
+    "XXX",
+    " S "
+  ],
+  "result": {
+    "id": "reticula:diamond_hammer"
+  },
+  "source": "reticula:steel_hammer"
+}

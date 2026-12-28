@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.apple_pie",
+  "icon": "reticula:apple_pie",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:apple_pie"
+      ],
+      "text": "guide.reticula.cook.apple_pie"
+    }
+  ]
+}

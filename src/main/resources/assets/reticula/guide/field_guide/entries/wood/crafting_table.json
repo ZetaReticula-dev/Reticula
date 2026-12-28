@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.crafting_table.title",
+  "icon": "minecraft:crafting_table",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "minecraft:crafting_table",
+      "text": "guide.reticula.field.crafting_table.text"
+    }
+  ]
+}

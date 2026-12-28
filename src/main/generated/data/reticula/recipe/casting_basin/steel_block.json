@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 245,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_block"
+  }
+}

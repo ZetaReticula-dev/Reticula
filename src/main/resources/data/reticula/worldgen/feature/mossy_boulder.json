@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:block_blob",
+  "state": "minecraft:mossy_cobblestone",
+  "can_place_on": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:grass_block",
+      "minecraft:dirt",
+      "minecraft:coarse_dirt",
+      "minecraft:podzol"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.cooking_pot",
+  "icon": "reticula:cooking_pot",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking_pot"
+      ],
+      "text": "guide.reticula.cook.cooking_pot"
+    }
+  ]
+}

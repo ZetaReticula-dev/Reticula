@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.glow_salad_feast",
+  "icon": "reticula:glow_salad_feast",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/glow_salad_feast"
+      ],
+      "text": "guide.reticula.cook.glow_salad_feast"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:dirt",
+    "minecraft:bone_meal",
+    "minecraft:bone_meal",
+    "reticula:straw",
+    "reticula:straw"
+  ],
+  "result": {
+    "id": "reticula:compost_heap"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "textures": {
+    "bottom": "reticula:block/pumpkin_pie_bottom",
+    "inside": "reticula:block/pumpkin_pie_inner",
+    "particle": "reticula:block/pumpkin_pie_side",
+    "side": "reticula:block/pumpkin_pie_side",
+    "top": "reticula:block/pumpkin_pie_top"
+  },
+  "elements": [
+    {
+      "from": [2, 0, 2],
+      "to": [14, 4, 8],
+      "faces": {
+        "north": {"texture": "#side"},
+        "east": {"texture": "#side"},
+        "south": {"texture": "#inside"},
+        "west": {"texture": "#side"},
+        "up": {"texture": "#top"},
+        "down": {"texture": "#bottom", "cullface": "down"}
+      }
+    }
+  ]
+}

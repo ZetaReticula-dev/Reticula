@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#reticula:vesh_stems",
+  "result": {
+    "id": "reticula:vesh_fence_gate"
+  }
+}

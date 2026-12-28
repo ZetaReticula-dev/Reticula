@@ -1,0 +1,217 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "reticula:block/crank_record_player_side",
+    "front": "reticula:block/crank_record_player_front",
+    "side": "reticula:block/crank_record_player_side",
+    "top": "reticula:block/crank_record_player_top",
+    "metal": "minecraft:block/iron_block"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        11,
+        8,
+        11
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            11,
+            6,
+            13,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            11,
+            6,
+            13,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            11,
+            6,
+            13,
+            8
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            11,
+            6,
+            13,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            11,
+            11,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            11,
+            11,
+            13,
+            13
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        11.5,
+        9,
+        5
+      ],
+      "to": [
+        12.5,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#metal",
+          "uv": [
+            11.5,
+            6,
+            12.5,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#metal",
+          "uv": [
+            11.5,
+            6,
+            12.5,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#metal",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#metal",
+          "uv": [
+            11.5,
+            5,
+            12.5,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#metal",
+          "uv": [
+            11.5,
+            5,
+            12.5,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}

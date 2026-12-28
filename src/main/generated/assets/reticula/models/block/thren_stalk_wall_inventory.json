@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/column_wall_inventory",
+  "textures": {
+    "end": "reticula:block/thren_stalk_top",
+    "side": "reticula:block/thren_stalk"
+  }
+}

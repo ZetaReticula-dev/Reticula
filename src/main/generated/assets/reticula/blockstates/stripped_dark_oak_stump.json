@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reticula:block/stripped_dark_oak_stump",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/stripped_dark_oak_stump"
+    },
+    "facing=south": {
+      "model": "reticula:block/stripped_dark_oak_stump",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/stripped_dark_oak_stump",
+      "y": 270
+    }
+  }
+}

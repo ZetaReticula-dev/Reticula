@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:honey_ham_feast"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "reticula:honey_ham_feast",
+        "state": {
+          "servings": "4"
+        }
+      }
+    }
+  ],
+  "random_sequence": "reticula:blocks/honey_ham_feast"
+}

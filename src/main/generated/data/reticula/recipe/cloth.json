@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      "minecraft:string",
+      "reticula:hemp_string"
+    ],
+    [
+      "minecraft:string",
+      "reticula:hemp_string"
+    ],
+    [
+      "minecraft:string",
+      "reticula:hemp_string"
+    ]
+  ],
+  "result": {
+    "id": "reticula:cloth"
+  }
+}

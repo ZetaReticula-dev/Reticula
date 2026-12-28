@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.roast_chicken_feast",
+  "icon": "reticula:roast_chicken_feast",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/roast_chicken_feast"
+      ],
+      "text": "guide.reticula.cook.roast_chicken_feast"
+    }
+  ]
+}

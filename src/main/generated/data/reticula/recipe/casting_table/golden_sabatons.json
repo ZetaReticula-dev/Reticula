@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 360,
+  "cast": [
+    "reticula:boots_plate_sand_cast",
+    "reticula:boots_plate_iron_cast"
+  ],
+  "cooling_time": 115,
+  "metal": "gold",
+  "result": {
+    "id": "reticula:golden_sabatons"
+  }
+}

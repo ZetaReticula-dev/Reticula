@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.flint_knife",
+  "icon": "reticula:flint_knife",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:flint_knife"
+      ],
+      "text": "guide.reticula.cook.flint_knife"
+    }
+  ]
+}

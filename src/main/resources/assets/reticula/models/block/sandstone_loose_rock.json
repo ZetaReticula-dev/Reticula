@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/loose_rock",
+  "textures": {
+    "particle": "minecraft:block/sandstone",
+    "stone": "minecraft:block/sandstone"
+  }
+}

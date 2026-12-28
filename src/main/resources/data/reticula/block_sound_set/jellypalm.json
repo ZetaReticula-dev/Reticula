@@ -1,0 +1,7 @@
+{
+  "break_sound": "reticula:block.jellypalm.break",
+  "fall_sound": "reticula:block.jellypalm.fall",
+  "hit_sound": "reticula:block.jellypalm.hit",
+  "place_sound": "reticula:block.jellypalm.place",
+  "step_sound": "reticula:block.jellypalm.step"
+}

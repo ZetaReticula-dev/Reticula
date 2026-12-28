@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.black_tea",
+  "icon": "reticula:black_tea",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:steeping/black_tea"
+      ],
+      "text": "guide.reticula.cook.black_tea"
+    }
+  ]
+}

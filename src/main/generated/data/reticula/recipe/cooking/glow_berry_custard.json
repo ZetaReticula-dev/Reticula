@@ -1,0 +1,15 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:glow_berries",
+    "minecraft:glow_berries",
+    "minecraft:egg",
+    "reticula:milk_bottle",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "reticula:glow_berry_custard"
+  }
+}

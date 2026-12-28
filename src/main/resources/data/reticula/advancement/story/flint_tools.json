@@ -1,0 +1,59 @@
+{
+  "parent": "reticula:story/hemp_string",
+  "criteria": {
+    "flint_hatchet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:flint_hatchet"
+            ]
+          }
+        ]
+      }
+    },
+    "flint_knife": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:flint_knife"
+            ]
+          }
+        ]
+      }
+    },
+    "flint_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:flint_shovel"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.flint_tools.description"
+    },
+    "icon": {
+      "id": "reticula:flint_hatchet"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.flint_tools.title"
+    }
+  },
+  "requirements": [
+    [
+      "flint_hatchet",
+      "flint_knife",
+      "flint_shovel"
+    ]
+  ]
+}

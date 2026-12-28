@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "minecraft:deepslate_iron_ore",
+  "metal": "iron",
+  "ore": true,
+  "time": 277
+}

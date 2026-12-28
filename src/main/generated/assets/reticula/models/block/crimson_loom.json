@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "reticula:block/crimson_loom_bottom",
+    "front": "reticula:block/crimson_loom_front",
+    "side": "reticula:block/crimson_loom_side",
+    "top": "reticula:block/crimson_loom_top"
+  }
+}

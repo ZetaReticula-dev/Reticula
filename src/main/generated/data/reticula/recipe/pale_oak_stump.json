@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "stump",
+  "key": {
+    "#": "minecraft:pale_oak_log"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "reticula:pale_oak_stump"
+  }
+}

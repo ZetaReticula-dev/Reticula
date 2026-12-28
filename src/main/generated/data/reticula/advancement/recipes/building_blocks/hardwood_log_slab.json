@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hardwood_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:hardwood_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:hardwood_log_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hardwood_log"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:hardwood_log_slab"
+    ]
+  }
+}

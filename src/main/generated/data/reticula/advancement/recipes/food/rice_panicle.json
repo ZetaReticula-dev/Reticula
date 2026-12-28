@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rice_bale": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:rice_bale"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:rice_panicle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rice_bale"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:rice_panicle"
+    ]
+  }
+}

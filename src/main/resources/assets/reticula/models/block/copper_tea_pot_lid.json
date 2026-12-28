@@ -1,0 +1,127 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"parts": "reticula:block/copper_tea_pot_parts",
+		"particle": "reticula:block/copper_tea_pot"
+	},
+	"elements": [
+		{
+			"from": [
+				5,
+				7,
+				5
+			],
+			"to": [
+				11,
+				8,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						0,
+						13,
+						1
+					]
+				},
+				"south": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						0,
+						13,
+						1
+					]
+				},
+				"east": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						0,
+						13,
+						1
+					]
+				},
+				"west": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						0,
+						13,
+						1
+					]
+				},
+				"up": {
+					"texture": "#parts",
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				8,
+				7
+			],
+			"to": [
+				9,
+				9,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						2,
+						9,
+						3
+					]
+				},
+				"south": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						2,
+						9,
+						3
+					]
+				},
+				"east": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						2,
+						9,
+						3
+					]
+				},
+				"west": {
+					"texture": "#parts",
+					"uv": [
+						7,
+						2,
+						9,
+						3
+					]
+				},
+				"up": {
+					"texture": "#parts",
+					"uv": [
+						10,
+						2,
+						12,
+						4
+					]
+				}
+			}
+		}
+	]
+}

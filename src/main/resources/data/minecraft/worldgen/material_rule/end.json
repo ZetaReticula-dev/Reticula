@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:condition",
+      "if_true": "minecraft:on_floor",
+      "then_run": {
+        "type": "minecraft:sequence",
+        "sequence": [
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "reticula:quellmire"
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "reticula:quellskin"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "reticula:halo_expanse"
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "reticula:thren_sod"
+            }
+          },
+          {
+            "type": "minecraft:condition",
+            "if_true": {
+              "type": "minecraft:biome",
+              "biome_is": "reticula:vesh_coils"
+            },
+            "then_run": {
+              "type": "minecraft:block",
+              "result_state": "reticula:vesh_crust"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "minecraft:block",
+      "result_state": "minecraft:end_stone"
+    }
+  ]
+}

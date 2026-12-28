@@ -1,0 +1,20 @@
+{
+  "name": "guide.reticula.codex.infusing.title",
+  "icon": "minecraft:enchanted_book",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.codex.infusing.text"
+    },
+    {
+      "type": "recipe",
+      "title": "guide.reticula.codex.infusing.example",
+      "recipes": [
+        "reticula:infusing/efficiency_1",
+        "reticula:infusing/efficiency_5"
+      ],
+      "text": "guide.reticula.codex.infusing.example.text"
+    }
+  ]
+}

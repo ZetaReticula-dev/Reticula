@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "reticula:music_disc_sunday_clothes",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_set_the_world_on_fire",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_meet_again",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_time_go_fishing",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_no_time_for_caution",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_libets_delay",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_at_dooms_gate",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_complex",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_lavender_town",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_burning_memory",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_lobotomy",
+      "required": false
+    },
+    {
+      "id": "reticula:music_disc_halo",
+      "required": false
+    }
+  ]
+}

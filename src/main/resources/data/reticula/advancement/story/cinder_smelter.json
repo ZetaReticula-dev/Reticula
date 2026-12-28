@@ -1,0 +1,34 @@
+{
+  "parent": "reticula:story/fireclay_smelter",
+  "criteria": {
+    "cinder_smelter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:cinder_smelter"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.cinder_smelter.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "reticula:cinder_smelter"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.cinder_smelter.title"
+    }
+  },
+  "requirements": [
+    [
+      "cinder_smelter"
+    ]
+  ]
+}

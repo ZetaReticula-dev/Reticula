@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "reticula:block/softwood_door_bottom",
+    "top": "reticula:block/softwood_door_top"
+  }
+}

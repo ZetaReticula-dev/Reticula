@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "reticula:largemouth_bass_bucket",
+    "reticula:bluegill_bucket",
+    "reticula:rainbow_trout_bucket",
+    "reticula:yellow_perch_bucket",
+    "reticula:northern_pike_bucket",
+    "reticula:catfish_bucket",
+    "reticula:carp_bucket",
+    "reticula:sturgeon_bucket",
+    "reticula:mackerel_bucket",
+    "reticula:tuna_bucket",
+    "reticula:herring_bucket",
+    "reticula:red_snapper_bucket",
+    "reticula:flounder_bucket",
+    "reticula:swordfish_bucket",
+    "reticula:piranha_bucket",
+    "reticula:alligator_gar_bucket",
+    "reticula:koi_bucket",
+    "reticula:lionfish_bucket",
+    "reticula:anglerfish_bucket",
+    "reticula:arctic_char_bucket",
+    "reticula:eel_bucket",
+    "reticula:cavefish_bucket"
+  ]
+}

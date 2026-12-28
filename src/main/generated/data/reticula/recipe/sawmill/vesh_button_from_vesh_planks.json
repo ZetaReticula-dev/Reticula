@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:vesh_planks",
+  "result": {
+    "id": "reticula:vesh_button"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cooked_chicken_cuts",
+  "icon": "reticula:cooked_chicken_cuts",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooked_chicken_cuts"
+      ],
+      "text": "guide.reticula.cook.cooked_chicken_cuts"
+    }
+  ]
+}

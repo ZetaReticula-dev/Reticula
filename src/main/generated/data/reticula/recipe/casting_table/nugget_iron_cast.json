@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": "#c:nuggets",
+  "cooling_time": 117,
+  "metal": "iron",
+  "result": {
+    "id": "reticula:nugget_iron_cast"
+  }
+}

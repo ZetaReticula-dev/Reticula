@@ -1,0 +1,19 @@
+{
+  "name": "guide.reticula.field.flint_tools.title",
+  "icon": "reticula:flint_hatchet",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.flint_tools.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:flint_hatchet",
+        "reticula:flint_shovel",
+        "reticula:flint_knife"
+      ]
+    }
+  ]
+}

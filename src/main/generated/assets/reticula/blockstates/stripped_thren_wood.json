@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reticula:block/stripped_thren_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "reticula:block/stripped_thren_wood"
+    },
+    "axis=z": {
+      "model": "reticula:block/stripped_thren_wood",
+      "x": 90
+    }
+  }
+}

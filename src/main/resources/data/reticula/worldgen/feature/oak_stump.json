@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "reticula:oak_stump",
+          "properties": {
+            "facing": "north", "natural": "true"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "reticula:oak_stump",
+          "properties": {
+            "facing": "east", "natural": "true"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "reticula:oak_stump",
+          "properties": {
+            "facing": "south", "natural": "true"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "reticula:oak_stump",
+          "properties": {
+            "facing": "west", "natural": "true"
+          }
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

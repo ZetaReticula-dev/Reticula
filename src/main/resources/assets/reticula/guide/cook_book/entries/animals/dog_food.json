@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.dog_food",
+  "icon": "reticula:dog_food",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/dog_food"
+      ],
+      "text": "guide.reticula.cook.dog_food"
+    }
+  ]
+}

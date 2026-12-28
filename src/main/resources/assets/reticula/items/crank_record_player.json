@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "reticula:block/crank_record_player_inventory"
+  }
+}

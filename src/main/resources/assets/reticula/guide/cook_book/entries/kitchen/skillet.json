@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.skillet",
+  "icon": "reticula:skillet",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:skillet"
+      ],
+      "text": "guide.reticula.cook.skillet"
+    }
+  ]
+}

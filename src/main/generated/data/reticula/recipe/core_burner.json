@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "H": "minecraft:heavy_core",
+    "N": "minecraft:netherite_block",
+    "S": "minecraft:nether_star",
+    "T": "minecraft:tnt"
+  },
+  "pattern": [
+    "NSN",
+    "THT",
+    "NSN"
+  ],
+  "result": {
+    "id": "reticula:core_burner"
+  }
+}

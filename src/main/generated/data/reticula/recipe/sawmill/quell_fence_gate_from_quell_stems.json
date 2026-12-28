@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#reticula:quell_stems",
+  "result": {
+    "id": "reticula:quell_fence_gate"
+  }
+}

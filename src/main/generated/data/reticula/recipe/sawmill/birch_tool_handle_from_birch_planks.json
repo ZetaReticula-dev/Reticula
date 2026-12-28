@@ -1,0 +1,11 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:birch_planks",
+  "result": {
+    "components": {
+      "reticula:handle_wood": "minecraft:birch"
+    },
+    "count": 2,
+    "id": "reticula:tool_handle"
+  }
+}

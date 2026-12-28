@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/template_column_wall_side",
+  "textures": {
+    "end": "minecraft:block/warped_stem_top",
+    "side": "minecraft:block/warped_stem"
+  }
+}

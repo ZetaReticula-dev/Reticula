@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:custom_name",
+              "reticula:stored_experience"
+            ],
+            "source": "block_entity"
+          },
+          "name": "reticula:xp_tank"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

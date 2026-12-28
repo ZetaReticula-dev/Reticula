@@ -1,0 +1,275 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"side": "reticula:block/cooking_pot",
+		"top": "reticula:block/cooking_pot_top",
+		"bottom": "reticula:block/cooking_pot_bottom",
+		"parts": "reticula:block/cooking_pot_parts",
+		"particle": "reticula:block/cooking_pot"
+	},
+	"elements": [
+		{
+			"from": [
+				2,
+				0,
+				2
+			],
+			"to": [
+				14,
+				10,
+				14
+			],
+			"faces": {
+				"north": {
+					"texture": "#side",
+					"uv": [
+						2,
+						6,
+						14,
+						16
+					]
+				},
+				"south": {
+					"texture": "#side",
+					"uv": [
+						2,
+						6,
+						14,
+						16
+					]
+				},
+				"east": {
+					"texture": "#side",
+					"uv": [
+						2,
+						6,
+						14,
+						16
+					]
+				},
+				"west": {
+					"texture": "#side",
+					"uv": [
+						2,
+						6,
+						14,
+						16
+					]
+				},
+				"up": {
+					"texture": "#top",
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					]
+				},
+				"down": {
+					"texture": "#bottom",
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				3,
+				7
+			],
+			"to": [
+				9,
+				15,
+				9
+			],
+			"faces": {
+				"north": {
+					"texture": "#parts",
+					"uv": [
+						0,
+						2,
+						2,
+						14
+					]
+				},
+				"south": {
+					"texture": "#parts",
+					"uv": [
+						0,
+						2,
+						2,
+						14
+					]
+				},
+				"east": {
+					"texture": "#parts",
+					"uv": [
+						0,
+						2,
+						2,
+						14
+					]
+				},
+				"west": {
+					"texture": "#parts",
+					"uv": [
+						0,
+						2,
+						2,
+						14
+					]
+				},
+				"up": {
+					"texture": "#parts",
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					]
+				},
+				"down": {
+					"texture": "#parts",
+					"uv": [
+						0,
+						0,
+						2,
+						2
+					]
+				}
+			},
+			"rotation": {
+				"angle": -22.5,
+				"axis": "z",
+				"origin": [
+					8,
+					3,
+					8
+				]
+			}
+		},
+		{
+			"from": [
+				14,
+				7,
+				5
+			],
+			"to": [
+				16,
+				9,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#parts",
+					"uv": [
+						4,
+						0,
+						6,
+						2
+					]
+				},
+				"south": {
+					"texture": "#parts",
+					"uv": [
+						4,
+						0,
+						6,
+						2
+					]
+				},
+				"up": {
+					"texture": "#parts",
+					"uv": [
+						6,
+						4,
+						8,
+						10
+					]
+				},
+				"down": {
+					"texture": "#parts",
+					"uv": [
+						10,
+						4,
+						12,
+						10
+					]
+				},
+				"east": {
+					"texture": "#parts",
+					"uv": [
+						8,
+						0,
+						14,
+						2
+					]
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				7,
+				5
+			],
+			"to": [
+				2,
+				9,
+				11
+			],
+			"faces": {
+				"north": {
+					"texture": "#parts",
+					"uv": [
+						4,
+						0,
+						6,
+						2
+					]
+				},
+				"south": {
+					"texture": "#parts",
+					"uv": [
+						4,
+						0,
+						6,
+						2
+					]
+				},
+				"up": {
+					"texture": "#parts",
+					"uv": [
+						8,
+						4,
+						6,
+						10
+					]
+				},
+				"down": {
+					"texture": "#parts",
+					"uv": [
+						12,
+						4,
+						10,
+						10
+					]
+				},
+				"west": {
+					"texture": "#parts",
+					"uv": [
+						8,
+						0,
+						14,
+						2
+					]
+				}
+			}
+		}
+	]
+}

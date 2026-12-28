@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "reticula:block/chewed_log",
+    "end": "reticula:block/chewed_log_top"
+  }
+}

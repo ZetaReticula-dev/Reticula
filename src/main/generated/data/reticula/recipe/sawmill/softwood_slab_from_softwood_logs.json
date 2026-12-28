@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#reticula:softwood_logs",
+  "result": {
+    "count": 8,
+    "id": "reticula:softwood_slab"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "reticula:cooked_bacon",
+    "reticula:tomato",
+    "#reticula:leafy_greens"
+  ],
+  "result": {
+    "id": "reticula:bacon_sandwich"
+  }
+}

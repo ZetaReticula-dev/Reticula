@@ -1,0 +1,8 @@
+{
+  "comparator_output": 3,
+  "description": {
+    "translate": "jukebox_song.reticula.meet_again"
+  },
+  "length_in_seconds": 181.6,
+  "sound_event": "reticula:music_disc.meet_again"
+}

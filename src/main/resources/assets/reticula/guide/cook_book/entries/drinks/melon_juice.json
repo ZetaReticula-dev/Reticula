@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.melon_juice",
+  "icon": "reticula:melon_juice",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/melon_juice"
+      ],
+      "text": "guide.reticula.cook.melon_juice"
+    }
+  ]
+}

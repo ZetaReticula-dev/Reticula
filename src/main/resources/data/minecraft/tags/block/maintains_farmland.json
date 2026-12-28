@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "reticula:hemp_crop",
+    "reticula:cabbage_crop",
+    "reticula:lettuce_crop",
+    "reticula:onion_crop",
+    "reticula:tomato_crop",
+    "reticula:trellis"
+  ]
+}

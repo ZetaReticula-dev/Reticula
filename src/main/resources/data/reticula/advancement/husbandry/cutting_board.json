@@ -1,0 +1,51 @@
+{
+  "parent": "reticula:husbandry/cow_tipper",
+  "criteria": {
+    "cutting_board": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:oak_cutting_board",
+              "reticula:spruce_cutting_board",
+              "reticula:birch_cutting_board",
+              "reticula:jungle_cutting_board",
+              "reticula:acacia_cutting_board",
+              "reticula:cherry_cutting_board",
+              "reticula:dark_oak_cutting_board",
+              "reticula:pale_oak_cutting_board",
+              "reticula:mangrove_cutting_board",
+              "reticula:poplar_cutting_board",
+              "reticula:bamboo_cutting_board",
+              "reticula:crimson_cutting_board",
+              "reticula:warped_cutting_board",
+              "reticula:hardwood_cutting_board",
+              "reticula:softwood_cutting_board",
+              "reticula:quell_cutting_board",
+              "reticula:thren_cutting_board",
+              "reticula:vesh_cutting_board",
+              "reticula:maple_cutting_board"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.husbandry.cutting_board.description"
+    },
+    "icon": {
+      "id": "reticula:oak_cutting_board"
+    },
+    "title": {
+      "translate": "advancements.reticula.husbandry.cutting_board.title"
+    }
+  },
+  "requirements": [
+    [
+      "cutting_board"
+    ]
+  ]
+}

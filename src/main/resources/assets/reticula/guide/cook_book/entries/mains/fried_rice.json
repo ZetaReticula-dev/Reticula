@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.fried_rice",
+  "icon": "reticula:fried_rice",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/fried_rice"
+      ],
+      "text": "guide.reticula.cook.fried_rice"
+    }
+  ]
+}

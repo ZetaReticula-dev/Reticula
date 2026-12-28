@@ -1,0 +1,17 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_chestplate",
+    "X": "minecraft:diamond"
+  },
+  "pattern": [
+    "XSX",
+    "XXX",
+    "XXX"
+  ],
+  "result": {
+    "id": "minecraft:diamond_chestplate"
+  },
+  "source": "reticula:steel_chestplate"
+}

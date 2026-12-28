@@ -1,0 +1,11 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:cake",
+  "results": [
+    {
+      "count": 7,
+      "id": "reticula:cake_slice"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

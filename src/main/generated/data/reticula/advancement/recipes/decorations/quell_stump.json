@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_quell_stem": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:quell_stem"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:quell_stump"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_quell_stem"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:quell_stump"
+    ]
+  }
+}

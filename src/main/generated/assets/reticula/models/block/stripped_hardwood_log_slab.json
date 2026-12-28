@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "reticula:block/stripped_hardwood_log_top",
+    "side": "reticula:block/stripped_hardwood_log",
+    "top": "reticula:block/stripped_hardwood_log_top"
+  }
+}

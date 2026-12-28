@@ -1,0 +1,14 @@
+{
+  "name": "item.minecraft.pumpkin_pie",
+  "icon": "minecraft:pumpkin_pie",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "minecraft:pumpkin_pie"
+      ],
+      "text": "guide.reticula.cook.pumpkin_pie"
+    }
+  ]
+}

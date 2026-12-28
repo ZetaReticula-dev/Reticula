@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/loam"
+      },
+      {
+        "model": "reticula:block/loam",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/loam",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/loam",
+        "y": 270
+      }
+    ]
+  }
+}

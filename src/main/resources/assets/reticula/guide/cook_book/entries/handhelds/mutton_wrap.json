@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.mutton_wrap",
+  "icon": "reticula:mutton_wrap",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:mutton_wrap"
+      ],
+      "text": "guide.reticula.cook.mutton_wrap"
+    }
+  ]
+}

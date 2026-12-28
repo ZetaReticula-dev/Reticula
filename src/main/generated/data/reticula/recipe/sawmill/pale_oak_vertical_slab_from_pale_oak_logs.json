@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#minecraft:pale_oak_logs",
+  "result": {
+    "count": 8,
+    "id": "reticula:pale_oak_vertical_slab"
+  }
+}

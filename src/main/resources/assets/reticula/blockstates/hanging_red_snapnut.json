@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,open=false": {
+      "model": "reticula:block/hanging_snapnut_stage0"
+    },
+    "age=0,open=true": {
+      "model": "reticula:block/hanging_snapnut_stage0"
+    },
+    "age=1,open=false": {
+      "model": "reticula:block/hanging_snapnut_stage1"
+    },
+    "age=1,open=true": {
+      "model": "reticula:block/hanging_snapnut_stage1"
+    },
+    "age=2,open=false": {
+      "model": "reticula:block/hanging_snapnut_stage2"
+    },
+    "age=2,open=true": {
+      "model": "reticula:block/hanging_snapnut_stage2"
+    },
+    "age=3,open=false": {
+      "model": "reticula:block/hanging_red_snapnut"
+    },
+    "age=3,open=true": {
+      "model": "reticula:block/hanging_red_snapnut_open"
+    }
+  }
+}

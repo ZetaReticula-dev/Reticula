@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "reticula:fried_egg",
+    "reticula:tomato"
+  ],
+  "result": {
+    "id": "reticula:egg_sandwich"
+  }
+}

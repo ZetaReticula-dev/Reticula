@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block_blob",
+  "state": "minecraft:andesite",
+  "can_place_on": {
+    "type": "minecraft:matching_blocks",
+    "blocks": [
+      "minecraft:grass_block",
+      "minecraft:stone",
+      "minecraft:gravel",
+      "minecraft:coarse_dirt",
+      "minecraft:dirt"
+    ]
+  }
+}

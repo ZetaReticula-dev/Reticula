@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:sand",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "count": 8,
+    "id": "reticula:fireclay_ball"
+  }
+}

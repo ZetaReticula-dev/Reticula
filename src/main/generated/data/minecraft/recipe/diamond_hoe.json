@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_hoe",
+    "X": "#minecraft:diamond_tool_materials"
+  },
+  "pattern": [
+    "XX",
+    " S"
+  ],
+  "result": {
+    "id": "minecraft:diamond_hoe"
+  },
+  "source": "reticula:steel_hoe"
+}

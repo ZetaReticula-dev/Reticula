@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "reticula:block/vesh_planks",
+    "side": "reticula:block/vesh_planks",
+    "top": "reticula:block/vesh_planks"
+  }
+}

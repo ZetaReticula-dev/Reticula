@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.codex.costs.title",
+  "icon": "minecraft:experience_bottle",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.codex.costs.text"
+    }
+  ]
+}

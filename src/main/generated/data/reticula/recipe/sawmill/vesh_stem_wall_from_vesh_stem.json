@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:vesh_stem",
+  "result": {
+    "id": "reticula:vesh_stem_wall"
+  }
+}

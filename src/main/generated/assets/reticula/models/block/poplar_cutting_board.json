@@ -1,0 +1,6 @@
+{
+  "parent": "reticula:block/template_cutting_board",
+  "textures": {
+    "texture": "reticula:block/poplar_cutting_board"
+  }
+}

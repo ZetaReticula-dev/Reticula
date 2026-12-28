@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 810,
+  "ingredient": "minecraft:raw_iron_block",
+  "metal": "iron",
+  "ore": true,
+  "time": 830
+}

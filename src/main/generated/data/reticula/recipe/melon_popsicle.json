@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "reticula:melon_juice",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "reticula:melon_popsicle"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "reticula:block/vesh_stem_top",
+    "side": "reticula:block/vesh_stem"
+  }
+}

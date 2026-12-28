@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:copper_block",
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "III",
+    " B "
+  ],
+  "result": {
+    "id": "reticula:assembly_anvil"
+  }
+}

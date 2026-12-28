@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_salmon_fillet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:salmon_fillet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:cooked_salmon_fillet_from_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_salmon_fillet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:cooked_salmon_fillet_from_smoking"
+    ]
+  }
+}

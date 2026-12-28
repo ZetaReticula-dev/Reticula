@@ -1,0 +1,6 @@
+{
+	"parent": "reticula:block/cooking_pot",
+	"textures": {
+		"top": "reticula:block/cooking_pot_top_boiling"
+	}
+}

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:arctic_char",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:rainbow_trout",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:yellow_perch",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:northern_pike",
+          "quality": 1,
+          "weight": 15
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/frozen_river"
+}

@@ -1,0 +1,46 @@
+{
+  "parent": "reticula:husbandry/cutting_board",
+  "criteria": {
+    "cooked_cod_fillet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:cooked_cod_fillet"
+            ]
+          }
+        ]
+      }
+    },
+    "cooked_salmon_fillet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:cooked_salmon_fillet"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.husbandry.cooked_fillet.description"
+    },
+    "icon": {
+      "id": "reticula:cooked_salmon_fillet"
+    },
+    "title": {
+      "translate": "advancements.reticula.husbandry.cooked_fillet.title"
+    }
+  },
+  "requirements": [
+    [
+      "cooked_cod_fillet",
+      "cooked_salmon_fillet"
+    ]
+  ]
+}

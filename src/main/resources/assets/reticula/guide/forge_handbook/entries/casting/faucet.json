@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.faucet.title",
+  "icon": "reticula:faucet",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:faucet",
+      "text": "guide.reticula.faucet.text"
+    }
+  ]
+}

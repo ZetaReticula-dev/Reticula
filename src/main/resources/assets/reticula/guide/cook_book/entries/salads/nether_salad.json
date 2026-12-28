@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.nether_salad",
+  "icon": "reticula:nether_salad",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/nether_salad"
+      ],
+      "text": "guide.reticula.cook.nether_salad"
+    }
+  ]
+}

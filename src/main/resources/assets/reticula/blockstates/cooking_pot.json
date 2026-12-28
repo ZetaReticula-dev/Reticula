@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "contents=empty,facing=north,lit=false": {
+      "model": "reticula:block/cooking_pot"
+    },
+    "contents=empty,facing=east,lit=false": {
+      "model": "reticula:block/cooking_pot",
+      "y": 90
+    },
+    "contents=empty,facing=south,lit=false": {
+      "model": "reticula:block/cooking_pot",
+      "y": 180
+    },
+    "contents=empty,facing=west,lit=false": {
+      "model": "reticula:block/cooking_pot",
+      "y": 270
+    },
+    "contents=empty,facing=north,lit=true": {
+      "model": "reticula:block/cooking_pot"
+    },
+    "contents=empty,facing=east,lit=true": {
+      "model": "reticula:block/cooking_pot",
+      "y": 90
+    },
+    "contents=empty,facing=south,lit=true": {
+      "model": "reticula:block/cooking_pot",
+      "y": 180
+    },
+    "contents=empty,facing=west,lit=true": {
+      "model": "reticula:block/cooking_pot",
+      "y": 270
+    },
+    "contents=water,facing=north,lit=false": {
+      "model": "reticula:block/cooking_pot_water"
+    },
+    "contents=water,facing=east,lit=false": {
+      "model": "reticula:block/cooking_pot_water",
+      "y": 90
+    },
+    "contents=water,facing=south,lit=false": {
+      "model": "reticula:block/cooking_pot_water",
+      "y": 180
+    },
+    "contents=water,facing=west,lit=false": {
+      "model": "reticula:block/cooking_pot_water",
+      "y": 270
+    },
+    "contents=water,facing=north,lit=true": {
+      "model": "reticula:block/cooking_pot_boiling"
+    },
+    "contents=water,facing=east,lit=true": {
+      "model": "reticula:block/cooking_pot_boiling",
+      "y": 90
+    },
+    "contents=water,facing=south,lit=true": {
+      "model": "reticula:block/cooking_pot_boiling",
+      "y": 180
+    },
+    "contents=water,facing=west,lit=true": {
+      "model": "reticula:block/cooking_pot_boiling",
+      "y": 270
+    },
+    "contents=broth,facing=north,lit=false": {
+      "model": "reticula:block/cooking_pot_broth"
+    },
+    "contents=broth,facing=east,lit=false": {
+      "model": "reticula:block/cooking_pot_broth",
+      "y": 90
+    },
+    "contents=broth,facing=south,lit=false": {
+      "model": "reticula:block/cooking_pot_broth",
+      "y": 180
+    },
+    "contents=broth,facing=west,lit=false": {
+      "model": "reticula:block/cooking_pot_broth",
+      "y": 270
+    },
+    "contents=broth,facing=north,lit=true": {
+      "model": "reticula:block/cooking_pot_simmer"
+    },
+    "contents=broth,facing=east,lit=true": {
+      "model": "reticula:block/cooking_pot_simmer",
+      "y": 90
+    },
+    "contents=broth,facing=south,lit=true": {
+      "model": "reticula:block/cooking_pot_simmer",
+      "y": 180
+    },
+    "contents=broth,facing=west,lit=true": {
+      "model": "reticula:block/cooking_pot_simmer",
+      "y": 270
+    }
+  }
+}

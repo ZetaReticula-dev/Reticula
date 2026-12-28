@@ -1,0 +1,6 @@
+{
+  "parent": "reticula:block/shutter_right_closed",
+  "textures": {
+    "texture": "reticula:block/acacia_shutter"
+  }
+}

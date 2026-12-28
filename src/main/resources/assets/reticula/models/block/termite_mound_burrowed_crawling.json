@@ -1,0 +1,8 @@
+{
+  "parent": "reticula:block/template_termite_mound",
+  "textures": {
+    "side": "reticula:block/termite_mound_burrowed_side_crawl_a",
+    "side_mirrored": "reticula:block/termite_mound_burrowed_side_crawl_b",
+    "top": "reticula:block/termite_mound_burrowed_top_crawl"
+  }
+}

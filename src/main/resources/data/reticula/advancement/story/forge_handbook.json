@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/bloomery",
+  "criteria": {
+    "forge_handbook": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:forge_handbook"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.forge_handbook.description"
+    },
+    "icon": {
+      "id": "reticula:forge_handbook"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.forge_handbook.title"
+    }
+  },
+  "requirements": [
+    [
+      "forge_handbook"
+    ]
+  ]
+}

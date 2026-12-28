@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.bacon_and_eggs",
+  "icon": "reticula:bacon_and_eggs",
+  "sort": 10,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/bacon_and_eggs"
+      ],
+      "text": "guide.reticula.cook.bacon_and_eggs"
+    }
+  ]
+}

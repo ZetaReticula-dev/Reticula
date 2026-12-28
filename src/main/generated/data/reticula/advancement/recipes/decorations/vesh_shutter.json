@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:vesh_shutter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vesh_trapdoor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:vesh_trapdoor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vesh_trapdoor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:vesh_shutter"
+    ]
+  }
+}

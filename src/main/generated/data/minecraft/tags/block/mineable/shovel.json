@@ -1,0 +1,17 @@
+{
+  "values": [
+    "reticula:loam",
+    "reticula:loam_farmland",
+    "reticula:compost_heap",
+    "reticula:molehill",
+    "reticula:termite_mound",
+    "reticula:termite_nest",
+    "reticula:snowman_head",
+    "reticula:raw_cob",
+    "reticula:cob",
+    "reticula:clay_gravel",
+    "reticula:clay_furnace",
+    "reticula:lagoon_turf",
+    "reticula:lagoon_loam"
+  ]
+}

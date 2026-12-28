@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/bloomery",
+  "criteria": {
+    "casting_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:casting_table"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.casting_table.description"
+    },
+    "icon": {
+      "id": "reticula:casting_table"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.casting_table.title"
+    }
+  },
+  "requirements": [
+    [
+      "casting_table"
+    ]
+  ]
+}

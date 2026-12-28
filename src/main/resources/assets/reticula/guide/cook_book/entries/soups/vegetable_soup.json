@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.vegetable_soup",
+  "icon": "reticula:vegetable_soup",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/vegetable_soup"
+      ],
+      "text": "guide.reticula.cook.vegetable_soup"
+    }
+  ]
+}

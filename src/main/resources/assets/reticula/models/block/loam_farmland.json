@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_farmland",
+  "textures": {
+    "dirt": "reticula:block/loam",
+    "top": "reticula:block/loam_farmland"
+  }
+}

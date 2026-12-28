@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "reticula:block/maple_log_top",
+    "side": "reticula:block/maple_log",
+    "top": "reticula:block/maple_log_top"
+  }
+}

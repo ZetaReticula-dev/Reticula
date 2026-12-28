@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "base": "reticula:block/hardwood_lectern_base",
+    "bottom": "reticula:block/hardwood_planks",
+    "front": "reticula:block/hardwood_lectern_front",
+    "particle": "reticula:block/hardwood_lectern_sides",
+    "sides": "reticula:block/hardwood_lectern_sides",
+    "top": "reticula:block/hardwood_lectern_top"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "reticula:softwood_trapdoor"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "reticula:softwood_shutter"
+  }
+}

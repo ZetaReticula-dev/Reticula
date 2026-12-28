@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:brick",
+    "C": [
+      "minecraft:campfire",
+      "reticula:campfire_kindling"
+    ]
+  },
+  "pattern": [
+    "BBB",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "reticula:brick_heater"
+  }
+}

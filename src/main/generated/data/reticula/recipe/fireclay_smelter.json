@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "reticula:fireclay_brick",
+    "F": "minecraft:blast_furnace",
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "BIB",
+    "IFI",
+    "BIB"
+  ],
+  "result": {
+    "id": "reticula:fireclay_smelter"
+  }
+}

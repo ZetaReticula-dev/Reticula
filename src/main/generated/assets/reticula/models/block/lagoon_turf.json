@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "reticula:block/lagoon_loam",
+    "side": "reticula:block/lagoon_turf_side",
+    "top": "reticula:block/lagoon_turf"
+  }
+}

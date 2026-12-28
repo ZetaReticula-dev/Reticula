@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "reticula:softwood_vertical_slab"
+  ],
+  "result": {
+    "id": "reticula:softwood_slab"
+  }
+}

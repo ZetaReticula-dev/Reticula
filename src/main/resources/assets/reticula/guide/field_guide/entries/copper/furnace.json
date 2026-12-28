@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.furnace.title",
+  "icon": "minecraft:furnace",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "minecraft:furnace",
+      "text": "guide.reticula.field.furnace.text"
+    }
+  ]
+}

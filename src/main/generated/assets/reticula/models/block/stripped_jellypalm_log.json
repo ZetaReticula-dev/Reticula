@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "reticula:block/stripped_jellypalm_log_top",
+    "side": "reticula:block/stripped_jellypalm_log"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.stuffed_pumpkin_feast",
+  "icon": "reticula:stuffed_pumpkin_feast",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/stuffed_pumpkin_feast"
+      ],
+      "text": "guide.reticula.cook.stuffed_pumpkin_feast"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 360,
+  "ingredient": "minecraft:glass",
+  "metal": "glass",
+  "time": 374
+}

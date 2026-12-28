@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.pie_crust",
+  "icon": "reticula:pie_crust",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:pie_crust"
+      ],
+      "text": "guide.reticula.cook.pie_crust"
+    }
+  ]
+}

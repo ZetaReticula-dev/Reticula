@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:husbandry/cutting_board",
+  "criteria": {
+    "bark_basket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:bark_basket"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.husbandry.bark_basket.description"
+    },
+    "icon": {
+      "id": "reticula:bark_basket"
+    },
+    "title": {
+      "translate": "advancements.reticula.husbandry.bark_basket.title"
+    }
+  },
+  "requirements": [
+    [
+      "bark_basket"
+    ]
+  ]
+}

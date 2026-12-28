@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cabbage_rolls",
+  "icon": "reticula:cabbage_rolls",
+  "sort": 8,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cabbage_rolls"
+      ],
+      "text": "guide.reticula.cook.cabbage_rolls"
+    }
+  ]
+}

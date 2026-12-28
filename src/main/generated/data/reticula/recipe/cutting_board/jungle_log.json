@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:jungle_log",
+  "results": [
+    {
+      "id": "minecraft:stripped_jungle_log"
+    },
+    {
+      "id": "reticula:bark"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

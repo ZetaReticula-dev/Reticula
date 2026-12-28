@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "reticula:block/hemp_crop_bottom_stage0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/template_column_wall_side_tall",
+  "textures": {
+    "end": "reticula:block/vesh_stem_top",
+    "side": "reticula:block/vesh_stem"
+  }
+}

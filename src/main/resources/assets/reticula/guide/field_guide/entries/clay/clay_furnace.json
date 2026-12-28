@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.field.clay_furnace.title",
+  "icon": "reticula:clay_furnace",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.clay_furnace.text"
+    },
+    {
+      "type": "recipe",
+      "recipe": "reticula:clay_gravel"
+    }
+  ]
+}

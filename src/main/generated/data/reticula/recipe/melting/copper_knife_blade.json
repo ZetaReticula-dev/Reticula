@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:copper_knife_blade",
+  "metal": "copper",
+  "time": 200
+}

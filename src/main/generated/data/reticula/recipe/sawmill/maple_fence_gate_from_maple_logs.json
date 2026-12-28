@@ -1,0 +1,12 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": [
+    "reticula:maple_log",
+    "reticula:stripped_maple_log",
+    "reticula:maple_wood",
+    "reticula:stripped_maple_wood"
+  ],
+  "result": {
+    "id": "reticula:maple_fence_gate"
+  }
+}

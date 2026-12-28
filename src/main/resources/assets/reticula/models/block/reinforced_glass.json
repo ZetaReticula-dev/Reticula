@@ -1,0 +1,86 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/glass",
+    "glass": "minecraft:block/glass",
+    "bars": "minecraft:block/iron_bars"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#glass",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#glass",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#glass",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#glass",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#glass",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "to": [
+        15.99,
+        15.99,
+        15.99
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bars",
+          "cullface": "north"
+        },
+        "east": {
+          "texture": "#bars",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#bars",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#bars",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#bars",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bars",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

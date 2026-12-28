@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.ratatouille",
+  "icon": "reticula:ratatouille",
+  "sort": 11,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/ratatouille"
+      ],
+      "text": "guide.reticula.cook.ratatouille"
+    }
+  ]
+}

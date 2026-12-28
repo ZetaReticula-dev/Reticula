@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_shovel",
+    "X": "#minecraft:diamond_tool_materials"
+  },
+  "pattern": [
+    "X",
+    "S"
+  ],
+  "result": {
+    "id": "minecraft:diamond_shovel"
+  },
+  "source": "reticula:steel_shovel"
+}

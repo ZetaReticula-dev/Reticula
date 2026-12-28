@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cracked_egg",
+  "icon": "reticula:cracked_egg",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/egg"
+      ],
+      "text": "guide.reticula.cook.cracked_egg"
+    }
+  ]
+}

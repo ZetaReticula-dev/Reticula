@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.green_tea",
+  "icon": "reticula:green_tea",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:steeping/green_tea"
+      ],
+      "text": "guide.reticula.cook.green_tea"
+    }
+  ]
+}

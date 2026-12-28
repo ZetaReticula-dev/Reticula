@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_softwood_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:softwood_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:softwood_wall"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_softwood_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:softwood_wall"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.melting.title",
+  "icon": "minecraft:raw_copper",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.melting.text"
+    }
+  ]
+}

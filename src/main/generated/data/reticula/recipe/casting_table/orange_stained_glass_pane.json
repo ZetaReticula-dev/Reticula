@@ -1,0 +1,11 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 720,
+  "cast": "minecraft:orange_dye",
+  "cooling_time": 159,
+  "metal": "glass",
+  "result": {
+    "count": 8,
+    "id": "minecraft:orange_stained_glass_pane"
+  }
+}

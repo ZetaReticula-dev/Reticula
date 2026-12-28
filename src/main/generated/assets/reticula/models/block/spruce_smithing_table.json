@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "reticula:block/spruce_smithing_table_bottom",
+    "east": "reticula:block/spruce_smithing_table_side",
+    "north": "reticula:block/spruce_smithing_table_front",
+    "particle": "reticula:block/spruce_smithing_table_front",
+    "south": "reticula:block/spruce_smithing_table_front",
+    "up": "reticula:block/spruce_smithing_table_top",
+    "west": "reticula:block/spruce_smithing_table_side"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:smoked_ham",
+    "minecraft:honey_bottle",
+    "minecraft:carrot",
+    "minecraft:potato"
+  ],
+  "result": {
+    "id": "reticula:honey_ham_feast"
+  }
+}

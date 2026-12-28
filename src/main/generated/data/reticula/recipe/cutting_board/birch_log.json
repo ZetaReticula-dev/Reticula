@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:birch_log",
+  "results": [
+    {
+      "id": "minecraft:stripped_birch_log"
+    },
+    {
+      "id": "reticula:bark"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

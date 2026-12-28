@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/bamboo_planks",
+    "east": "reticula:block/bamboo_cartography_table_side3",
+    "north": "reticula:block/bamboo_cartography_table_side3",
+    "particle": "reticula:block/bamboo_cartography_table_side3",
+    "south": "reticula:block/bamboo_cartography_table_side1",
+    "up": "reticula:block/bamboo_cartography_table_top",
+    "west": "reticula:block/bamboo_cartography_table_side2"
+  }
+}

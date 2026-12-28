@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "minecraft:netherite_scrap",
+  "metal": "debris",
+  "time": 298
+}

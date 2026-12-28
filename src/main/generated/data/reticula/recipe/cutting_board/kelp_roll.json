@@ -1,0 +1,11 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:kelp_roll",
+  "results": [
+    {
+      "count": 3,
+      "id": "reticula:kelp_roll_slice"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

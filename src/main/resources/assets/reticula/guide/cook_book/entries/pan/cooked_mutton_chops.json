@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cooked_mutton_chops",
+  "icon": "reticula:cooked_mutton_chops",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooked_mutton_chops"
+      ],
+      "text": "guide.reticula.cook.cooked_mutton_chops"
+    }
+  ]
+}

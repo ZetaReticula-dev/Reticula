@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.vegetable_noodles",
+  "icon": "reticula:vegetable_noodles",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/vegetable_noodles"
+      ],
+      "text": "guide.reticula.cook.vegetable_noodles"
+    }
+  ]
+}

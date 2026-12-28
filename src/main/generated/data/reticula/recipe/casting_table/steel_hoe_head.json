@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": "reticula:hoe_head_iron_cast",
+  "cooling_time": 116,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_hoe_head"
+  }
+}

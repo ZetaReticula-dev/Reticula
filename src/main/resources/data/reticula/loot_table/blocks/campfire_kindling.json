@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:survives_explosion"
+          },
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "minecraft:damage"
+            ],
+            "source": "block_entity"
+          },
+          "name": "reticula:campfire_kindling"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:blocks/campfire_kindling"
+}

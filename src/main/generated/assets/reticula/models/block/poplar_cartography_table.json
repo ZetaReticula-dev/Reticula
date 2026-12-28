@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/poplar_planks",
+    "east": "reticula:block/poplar_cartography_table_side3",
+    "north": "reticula:block/poplar_cartography_table_side3",
+    "particle": "reticula:block/poplar_cartography_table_side3",
+    "south": "reticula:block/poplar_cartography_table_side1",
+    "up": "reticula:block/poplar_cartography_table_top",
+    "west": "reticula:block/poplar_cartography_table_side2"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "reticula:block/potato_crate_top",
+    "bottom": "reticula:block/crate_bottom",
+    "side": "reticula:block/potato_crate_side"
+  }
+}

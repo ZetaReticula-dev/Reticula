@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "reticula:salmon_fillet",
+    "reticula:cooked_rice",
+    "minecraft:dried_kelp"
+  ],
+  "result": {
+    "id": "reticula:salmon_roll"
+  }
+}

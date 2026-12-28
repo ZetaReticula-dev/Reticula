@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.mixed_salad",
+  "icon": "reticula:mixed_salad",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/mixed_salad"
+      ],
+      "text": "guide.reticula.cook.mixed_salad"
+    }
+  ]
+}

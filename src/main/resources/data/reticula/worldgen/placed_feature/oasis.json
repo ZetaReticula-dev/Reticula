@@ -1,0 +1,21 @@
+{
+  "feature": "reticula:oasis",
+  "placement": [
+    {
+      "type": "reticula:spaced",
+      "spacing": 8,
+      "separation": 3,
+      "salt": 71930415
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

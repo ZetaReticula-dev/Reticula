@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:iron_spear_head",
+  "metal": "iron",
+  "time": 277
+}

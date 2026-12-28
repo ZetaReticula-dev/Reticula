@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 283,
+  "metal": "netherite",
+  "result": {
+    "id": "minecraft:netherite_block"
+  }
+}

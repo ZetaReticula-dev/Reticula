@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:steel_knife_blade",
+  "metal": "steel",
+  "time": 272
+}

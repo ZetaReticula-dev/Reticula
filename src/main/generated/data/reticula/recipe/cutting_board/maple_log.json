@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:maple_log",
+  "results": [
+    {
+      "id": "reticula:stripped_maple_log"
+    },
+    {
+      "id": "reticula:bark"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

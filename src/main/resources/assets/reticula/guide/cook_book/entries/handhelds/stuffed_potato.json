@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.stuffed_potato",
+  "icon": "reticula:stuffed_potato",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:stuffed_potato"
+      ],
+      "text": "guide.reticula.cook.stuffed_potato"
+    }
+  ]
+}

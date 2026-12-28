@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "cutting_board",
+  "key": {
+    "P": "minecraft:cherry_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SP"
+  ],
+  "result": {
+    "id": "reticula:cherry_cutting_board"
+  }
+}

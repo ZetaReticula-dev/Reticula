@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reticula:block/bark_basket",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/bark_basket"
+    },
+    "facing=south": {
+      "model": "reticula:block/bark_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/bark_basket",
+      "y": 270
+    }
+  }
+}

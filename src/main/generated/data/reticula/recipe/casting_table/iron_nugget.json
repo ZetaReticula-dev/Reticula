@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 10,
+  "cast": "reticula:nugget_iron_cast",
+  "cooling_time": 28,
+  "metal": "iron",
+  "result": {
+    "id": "minecraft:iron_nugget"
+  }
+}

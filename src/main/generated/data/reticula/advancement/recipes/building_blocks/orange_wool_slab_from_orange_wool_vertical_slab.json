@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orange_wool_vertical_slab": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:orange_wool_vertical_slab"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:orange_wool_slab_from_orange_wool_vertical_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orange_wool_vertical_slab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:orange_wool_slab_from_orange_wool_vertical_slab"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#reticula:leafy_greens",
+    "reticula:cooked_rice",
+    "reticula:minced_beef"
+  ],
+  "result": {
+    "id": "reticula:cabbage_rolls"
+  }
+}

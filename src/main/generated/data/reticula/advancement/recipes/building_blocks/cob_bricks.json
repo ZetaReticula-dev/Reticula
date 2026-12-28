@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cob": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:cob"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:cob_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cob"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:cob_bricks"
+    ]
+  }
+}

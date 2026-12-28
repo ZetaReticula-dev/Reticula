@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "stump",
+  "key": {
+    "#": "reticula:thren_stalk"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "reticula:thren_stump"
+  }
+}

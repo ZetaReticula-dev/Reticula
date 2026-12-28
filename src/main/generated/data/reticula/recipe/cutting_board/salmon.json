@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:salmon",
+  "results": [
+    {
+      "id": "reticula:salmon_fillet"
+    },
+    {
+      "id": "minecraft:bone"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

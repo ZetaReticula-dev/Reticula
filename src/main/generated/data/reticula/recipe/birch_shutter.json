@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:birch_trapdoor"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "reticula:birch_shutter"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:thren_stalk_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_thren_stalk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:thren_stalk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_thren_stalk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:thren_stalk_slab"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "cutting_board",
+  "key": {
+    "P": "minecraft:pale_oak_planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "SP"
+  ],
+  "result": {
+    "id": "reticula:pale_oak_cutting_board"
+  }
+}

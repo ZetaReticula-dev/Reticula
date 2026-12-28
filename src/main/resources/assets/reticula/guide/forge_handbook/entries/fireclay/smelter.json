@@ -1,0 +1,46 @@
+{
+  "name": "guide.reticula.fireclay_smelter.title",
+  "icon": "reticula:fireclay_smelter",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "multiblock",
+      "pattern": [
+        [
+          "CCCCC",
+          "C   C",
+          "C   C",
+          "C   C",
+          "CCCGC",
+          "     "
+        ],
+        [
+          "CCCCC",
+          "C   C",
+          "C   T",
+          "C   C",
+          "CDSCC",
+          " f   "
+        ],
+        [
+          "CCCCC",
+          "CCCCC",
+          "CCCCC",
+          "CCCCC",
+          "CCCCC",
+          " t   "
+        ]
+      ],
+      "mapping": {
+        "C": "reticula:fireclay_bricks",
+        "S": "reticula:fireclay_smelter[facing=south,lit=true]",
+        "D": "reticula:fireclay_drain",
+        "T": "reticula:fireclay_fuel_tank",
+        "G": "minecraft:glass",
+        "f": "reticula:faucet[facing=south]",
+        "t": "reticula:casting_table"
+      },
+      "text": "guide.reticula.fireclay_smelter.text"
+    }
+  ]
+}

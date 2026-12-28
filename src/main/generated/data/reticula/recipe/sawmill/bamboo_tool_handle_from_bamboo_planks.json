@@ -1,0 +1,11 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:bamboo_planks",
+  "result": {
+    "components": {
+      "reticula:handle_wood": "minecraft:bamboo"
+    },
+    "count": 2,
+    "id": "reticula:tool_handle"
+  }
+}

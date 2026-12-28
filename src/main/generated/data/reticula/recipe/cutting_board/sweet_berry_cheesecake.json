@@ -1,0 +1,11 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:sweet_berry_cheesecake",
+  "results": [
+    {
+      "count": 7,
+      "id": "reticula:sweet_berry_cheesecake_slice"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

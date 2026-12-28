@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.fried_egg",
+  "icon": "reticula:fried_egg",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:fried_egg"
+      ],
+      "text": "guide.reticula.cook.fried_egg"
+    }
+  ]
+}

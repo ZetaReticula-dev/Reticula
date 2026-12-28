@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "reticula:netherite_sword_guard",
+  "metal": "netherite",
+  "time": 315
+}

@@ -1,0 +1,11 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:porkchop",
+  "results": [
+    {
+      "count": 2,
+      "id": "reticula:bacon"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

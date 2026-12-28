@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "reticula:block/stripped_thren_stalk_top",
+    "side": "reticula:block/stripped_thren_stalk"
+  }
+}

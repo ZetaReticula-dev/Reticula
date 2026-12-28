@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.glow_berry_custard",
+  "icon": "reticula:glow_berry_custard",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/glow_berry_custard"
+      ],
+      "text": "guide.reticula.cook.glow_berry_custard"
+    }
+  ]
+}

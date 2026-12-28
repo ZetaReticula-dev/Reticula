@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "reticula:cooked_mutton_chops",
+    "reticula:onion",
+    "#reticula:leafy_greens"
+  ],
+  "result": {
+    "id": "reticula:mutton_wrap"
+  }
+}

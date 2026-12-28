@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "reticula:block/cinder_drain_front",
+    "east": "reticula:block/cinder_drain_front",
+    "north": "reticula:block/cinder_drain_front",
+    "particle": "reticula:block/cinder_bricks",
+    "south": "reticula:block/cinder_drain_back",
+    "up": "reticula:block/cinder_drain_front",
+    "west": "reticula:block/cinder_drain_front"
+  }
+}

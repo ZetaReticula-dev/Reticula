@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/quell_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/quell_planks"
+    },
+    "type=top": {
+      "model": "reticula:block/quell_slab_top"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "reticula:beef_patty",
+    "#reticula:leafy_greens",
+    "reticula:tomato",
+    "reticula:onion"
+  ],
+  "result": {
+    "id": "reticula:hamburger"
+  }
+}

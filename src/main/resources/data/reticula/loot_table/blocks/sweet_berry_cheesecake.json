@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:sweet_berry_cheesecake"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "reticula:sweet_berry_cheesecake",
+        "state": {
+          "bites": "0"
+        }
+      }
+    }
+  ],
+  "random_sequence": "reticula:blocks/sweet_berry_cheesecake"
+}

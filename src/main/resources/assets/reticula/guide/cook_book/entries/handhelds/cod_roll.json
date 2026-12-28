@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cod_roll",
+  "icon": "reticula:cod_roll",
+  "sort": 11,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cod_roll"
+      ],
+      "text": "guide.reticula.cook.cod_roll"
+    }
+  ]
+}

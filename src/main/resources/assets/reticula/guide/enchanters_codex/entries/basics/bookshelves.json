@@ -1,0 +1,31 @@
+{
+  "name": "guide.reticula.codex.bookshelves.title",
+  "icon": "minecraft:bookshelf",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "multiblock",
+      "text": "guide.reticula.codex.bookshelves.text",
+      "pattern": [
+        [
+          "BBBBB",
+          "B   B",
+          "B   B",
+          "B   B",
+          "BBBBB"
+        ],
+        [
+          "BBBBB",
+          "B   B",
+          "B I B",
+          "B   B",
+          "BBBBB"
+        ]
+      ],
+      "mapping": {
+        "B": "minecraft:bookshelf",
+        "I": "reticula:enchanting_infuser"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.alloying.title",
+  "icon": "minecraft:netherite_ingot",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.alloying.text"
+    }
+  ]
+}

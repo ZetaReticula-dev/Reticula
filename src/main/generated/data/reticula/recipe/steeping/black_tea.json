@@ -1,0 +1,11 @@
+{
+  "type": "reticula:steeping",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:black_tea_leaves",
+    "reticula:black_tea_leaves"
+  ],
+  "result": {
+    "id": "reticula:black_tea"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "reticula:block/template_small_tea_bush",
+  "textures": {
+    "side": "reticula:block/tea_bush_side_0",
+    "top": "reticula:block/tea_bush_top_0",
+    "plant": "reticula:block/tea_bush_plant_0"
+  }
+}

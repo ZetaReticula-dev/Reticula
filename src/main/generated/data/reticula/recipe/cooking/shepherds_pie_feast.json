@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:minced_beef",
+    "minecraft:potato",
+    "minecraft:potato",
+    "minecraft:carrot",
+    "reticula:onion"
+  ],
+  "result": {
+    "id": "reticula:shepherds_pie_feast"
+  }
+}

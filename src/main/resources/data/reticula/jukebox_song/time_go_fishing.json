@@ -1,0 +1,8 @@
+{
+  "comparator_output": 5,
+  "description": {
+    "translate": "jukebox_song.reticula.time_go_fishing"
+  },
+  "length_in_seconds": 430.0,
+  "sound_event": "reticula:music_disc.time_go_fishing"
+}

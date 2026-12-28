@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.cook.pantry_cuts.title",
+  "icon": "reticula:rice",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/rice_panicle",
+        "reticula:cutting_board/pumpkin"
+      ],
+      "text": "guide.reticula.cook.pantry_cuts"
+    }
+  ]
+}

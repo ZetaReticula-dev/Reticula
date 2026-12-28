@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:book",
+    "C": "minecraft:crying_obsidian",
+    "E": "minecraft:enchanting_table",
+    "L": "minecraft:lapis_block"
+  },
+  "pattern": [
+    "LBL",
+    "CEC",
+    "CCC"
+  ],
+  "result": {
+    "id": "reticula:enchanting_infuser"
+  }
+}

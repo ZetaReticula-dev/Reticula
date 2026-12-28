@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "stripped_stump",
+  "key": {
+    "#": "minecraft:stripped_birch_log"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "reticula:stripped_birch_stump"
+  }
+}

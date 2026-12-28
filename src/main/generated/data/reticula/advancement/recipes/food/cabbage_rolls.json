@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_leafy_greens": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reticula:leafy_greens"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:cabbage_rolls"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_leafy_greens"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:cabbage_rolls"
+    ]
+  }
+}

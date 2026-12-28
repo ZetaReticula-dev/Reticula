@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cooked_salmon_fillet",
+  "icon": "reticula:cooked_salmon_fillet",
+  "sort": 8,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooked_salmon_fillet"
+      ],
+      "text": "guide.reticula.cook.cooked_salmon_fillet"
+    }
+  ]
+}

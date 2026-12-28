@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "reticula:block/softwood_log_top",
+    "side": "reticula:block/softwood_log",
+    "top": "reticula:block/softwood_log_top"
+  }
+}

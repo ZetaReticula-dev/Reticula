@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "reticula:pie_crust",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar",
+    "reticula:milk_bottle"
+  ],
+  "result": {
+    "id": "reticula:chocolate_pie"
+  }
+}

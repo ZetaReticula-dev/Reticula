@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.rocks.title",
+  "icon": "reticula:rock",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:cobblestone",
+      "text": "guide.reticula.field.rocks.text"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "top=false": {
+      "model": "reticula:block/reeds"
+    },
+    "top=true": {
+      "model": "reticula:block/reeds_top"
+    }
+  }
+}

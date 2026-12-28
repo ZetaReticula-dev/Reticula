@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cooling_time": 56,
+  "metal": "glass",
+  "result": {
+    "id": "minecraft:glass_pane"
+  }
+}

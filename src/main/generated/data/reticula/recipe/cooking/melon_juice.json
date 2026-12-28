@@ -1,0 +1,15 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:glass_bottle",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:melon_slice",
+    "minecraft:melon_slice",
+    "minecraft:melon_slice",
+    "minecraft:melon_slice",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "reticula:melon_juice"
+  }
+}

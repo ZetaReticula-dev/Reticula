@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "reticula:block/softwood_loom_bottom",
+    "front": "reticula:block/softwood_loom_front",
+    "side": "reticula:block/softwood_loom_side",
+    "top": "reticula:block/softwood_loom_top"
+  }
+}

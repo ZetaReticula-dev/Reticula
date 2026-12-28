@@ -1,0 +1,48 @@
+{
+  "parent": "reticula:story/getting_wood",
+  "criteria": {
+    "lit_campfire": {
+      "trigger": "minecraft:item_used_on_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "#minecraft:campfires",
+                  "state": {
+                    "lit": "true"
+                  }
+                }
+              }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "reticula:flint_striker"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.light_campfire.description"
+    },
+    "icon": {
+      "id": "reticula:campfire_kindling"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.light_campfire.title"
+    }
+  },
+  "requirements": [
+    [
+      "lit_campfire"
+    ]
+  ]
+}

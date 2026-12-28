@@ -1,0 +1,58 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "reticula:lettuce",
+              "condition": {
+                "type": "minecraft:match_block",
+                "blocks": "reticula:lettuce_crop",
+                "state": {
+                  "age": "3"
+                }
+              }
+            },
+            {
+              "type": "minecraft:item",
+              "name": "reticula:lettuce_seeds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:lettuce_seeds",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 0,
+              "max": 2
+            }
+          }
+        }
+      ],
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "reticula:lettuce_crop",
+        "state": {
+          "age": "3"
+        }
+      }
+    }
+  ],
+  "random_sequence": "reticula:blocks/lettuce_crop"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/template_copper_wire_inventory",
+  "textures": {
+    "core": "minecraft:block/redstone_lamp",
+    "wire": "minecraft:block/exposed_cut_copper"
+  }
+}

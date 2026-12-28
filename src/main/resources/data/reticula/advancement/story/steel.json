@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/fireclay_smelter",
+  "criteria": {
+    "steel_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:steel_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.steel.description"
+    },
+    "icon": {
+      "id": "reticula:steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.steel.title"
+    }
+  },
+  "requirements": [
+    [
+      "steel_ingot"
+    ]
+  ]
+}

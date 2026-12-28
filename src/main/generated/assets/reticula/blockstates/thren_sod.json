@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/thren_sod"
+      },
+      {
+        "model": "reticula:block/thren_sod",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/thren_sod",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/thren_sod",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 360,
+  "ingredient": "reticula:copper_sabatons",
+  "metal": "copper",
+  "time": 400
+}

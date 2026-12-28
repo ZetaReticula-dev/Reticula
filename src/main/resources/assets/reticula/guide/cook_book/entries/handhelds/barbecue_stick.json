@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.barbecue_stick",
+  "icon": "reticula:barbecue_stick",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:barbecue_stick"
+      ],
+      "text": "guide.reticula.cook.barbecue_stick"
+    }
+  ]
+}

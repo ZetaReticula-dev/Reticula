@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,fired=false,lit=false": {
+      "model": "reticula:block/clay_furnace",
+      "y": 90
+    },
+    "facing=east,fired=false,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on",
+      "y": 90
+    },
+    "facing=east,fired=true,lit=false": {
+      "model": "reticula:block/clay_furnace_fired",
+      "y": 90
+    },
+    "facing=east,fired=true,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on",
+      "y": 90
+    },
+    "facing=north,fired=false,lit=false": {
+      "model": "reticula:block/clay_furnace"
+    },
+    "facing=north,fired=false,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on"
+    },
+    "facing=north,fired=true,lit=false": {
+      "model": "reticula:block/clay_furnace_fired"
+    },
+    "facing=north,fired=true,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on"
+    },
+    "facing=south,fired=false,lit=false": {
+      "model": "reticula:block/clay_furnace",
+      "y": 180
+    },
+    "facing=south,fired=false,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on",
+      "y": 180
+    },
+    "facing=south,fired=true,lit=false": {
+      "model": "reticula:block/clay_furnace_fired",
+      "y": 180
+    },
+    "facing=south,fired=true,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on",
+      "y": 180
+    },
+    "facing=west,fired=false,lit=false": {
+      "model": "reticula:block/clay_furnace",
+      "y": 270
+    },
+    "facing=west,fired=false,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on",
+      "y": 270
+    },
+    "facing=west,fired=true,lit=false": {
+      "model": "reticula:block/clay_furnace_fired",
+      "y": 270
+    },
+    "facing=west,fired=true,lit=true": {
+      "model": "reticula:block/clay_furnace_fired_on",
+      "y": 270
+    }
+  }
+}

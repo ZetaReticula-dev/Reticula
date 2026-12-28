@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "hide": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:cow_hide",
+              "reticula:mooshroom_hide",
+              "reticula:moobloom_hide",
+              "reticula:moolip_hide",
+              "reticula:pig_hide",
+              "reticula:hoglin_hide",
+              "reticula:sheep_hide",
+              "reticula:horse_hide",
+              "reticula:donkey_hide",
+              "reticula:mule_hide",
+              "reticula:llama_hide"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.husbandry.cow_tipper.description"
+    },
+    "icon": {
+      "id": "reticula:cow_hide"
+    },
+    "title": {
+      "translate": "advancements.reticula.husbandry.cow_tipper.title"
+    }
+  },
+  "requirements": [
+    [
+      "hide"
+    ]
+  ]
+}

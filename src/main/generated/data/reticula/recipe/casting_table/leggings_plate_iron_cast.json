@@ -1,0 +1,15 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": [
+    "reticula:copper_greaves",
+    "reticula:iron_greaves",
+    "reticula:golden_greaves",
+    "reticula:steel_greaves"
+  ],
+  "cooling_time": 117,
+  "metal": "iron",
+  "result": {
+    "id": "reticula:leggings_plate_iron_cast"
+  }
+}

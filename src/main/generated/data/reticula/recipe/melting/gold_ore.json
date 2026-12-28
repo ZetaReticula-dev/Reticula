@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 90,
+  "ingredient": "minecraft:gold_ore",
+  "metal": "gold",
+  "ore": true,
+  "time": 191
+}

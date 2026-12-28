@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:softwood_planks",
+  "result": {
+    "id": "reticula:softwood_stairs"
+  }
+}

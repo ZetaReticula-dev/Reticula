@@ -1,0 +1,8 @@
+{
+  "comparator_output": 1,
+  "description": {
+    "translate": "jukebox_song.reticula.at_dooms_gate"
+  },
+  "length_in_seconds": 99.6,
+  "sound_event": "reticula:music_disc.at_dooms_gate"
+}

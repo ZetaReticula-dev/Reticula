@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.fireclay_parts.title",
+  "icon": "reticula:fireclay_smelter",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:fireclay_smelter",
+        "reticula:fireclay_bricks"
+      ],
+      "text": "guide.reticula.fireclay_parts.text"
+    }
+  ]
+}

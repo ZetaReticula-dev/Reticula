@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.steak_and_potatoes",
+  "icon": "reticula:steak_and_potatoes",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/steak_and_potatoes"
+      ],
+      "text": "guide.reticula.cook.steak_and_potatoes"
+    }
+  ]
+}

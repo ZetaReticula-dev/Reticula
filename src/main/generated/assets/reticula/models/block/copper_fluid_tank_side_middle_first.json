@@ -1,0 +1,45 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#side",
+          "uv": [
+            8,
+            4,
+            12,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            12,
+            4,
+            8,
+            8
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        1
+      ]
+    }
+  ],
+  "textures": {
+    "inside": "minecraft:block/copper_block",
+    "particle": "#inside",
+    "side": "reticula:block/copper_fluid_tank_side",
+    "top": "minecraft:block/chiseled_copper",
+    "window": "reticula:block/copper_fluid_tank_window"
+  }
+}

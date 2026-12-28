@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.pumpkin_soup",
+  "icon": "reticula:pumpkin_soup",
+  "sort": 8,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/pumpkin_soup"
+      ],
+      "text": "guide.reticula.cook.pumpkin_soup"
+    }
+  ]
+}

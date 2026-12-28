@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 540,
+  "cast": "reticula:dolabra_head_iron_cast",
+  "cooling_time": 231,
+  "metal": "netherite",
+  "result": {
+    "id": "reticula:netherite_dolabra_head"
+  }
+}

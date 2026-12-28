@@ -1,0 +1,10 @@
+{
+  "type": "reticula:melting",
+  "amount": 360,
+  "ingredient": [
+    "minecraft:sand",
+    "minecraft:red_sand"
+  ],
+  "metal": "glass",
+  "time": 374
+}

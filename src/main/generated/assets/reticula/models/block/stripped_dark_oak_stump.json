@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/stump",
+  "textures": {
+    "particle": "minecraft:block/stripped_dark_oak_log",
+    "texture": "reticula:block/stripped_dark_oak_stump"
+  }
+}

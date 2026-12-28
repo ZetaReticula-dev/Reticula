@@ -1,0 +1,23 @@
+{
+  "name": "guide.reticula.codex.armor.title",
+  "icon": "minecraft:diamond_chestplate",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/protection_4",
+        "reticula:infusing/fire_protection_4",
+        "reticula:infusing/blast_protection_4",
+        "reticula:infusing/projectile_protection_4"
+      ],
+      "text": "guide.reticula.codex.armor.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/thorns_3"
+      ]
+    }
+  ]
+}

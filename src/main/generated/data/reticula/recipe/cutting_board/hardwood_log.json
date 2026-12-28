@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:hardwood_log",
+  "results": [
+    {
+      "id": "reticula:stripped_hardwood_log"
+    },
+    {
+      "id": "reticula:bark"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

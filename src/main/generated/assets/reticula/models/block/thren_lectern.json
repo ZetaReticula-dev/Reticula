@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/lectern",
+  "textures": {
+    "base": "reticula:block/thren_lectern_base",
+    "bottom": "reticula:block/thren_planks",
+    "front": "reticula:block/thren_lectern_front",
+    "particle": "reticula:block/thren_lectern_sides",
+    "sides": "reticula:block/thren_lectern_sides",
+    "top": "reticula:block/thren_lectern_top"
+  }
+}

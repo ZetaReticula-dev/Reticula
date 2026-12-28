@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.field.casting.title",
+  "icon": "reticula:casting_table",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.casting.text"
+    },
+    {
+      "type": "recipe",
+      "recipe": "reticula:casting_table"
+    }
+  ]
+}

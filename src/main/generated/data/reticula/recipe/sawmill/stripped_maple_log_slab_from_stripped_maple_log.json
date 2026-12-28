@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:stripped_maple_log",
+  "result": {
+    "count": 2,
+    "id": "reticula:stripped_maple_log_slab"
+  }
+}

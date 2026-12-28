@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.melting_list.title",
+  "icon": "minecraft:blaze_powder",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.melting_list.text"
+    }
+  ]
+}

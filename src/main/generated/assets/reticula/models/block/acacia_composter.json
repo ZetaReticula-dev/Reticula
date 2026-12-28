@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/composter",
+  "textures": {
+    "bottom": "reticula:block/acacia_composter_bottom",
+    "inside": "reticula:block/acacia_composter_bottom",
+    "particle": "reticula:block/acacia_composter_side",
+    "side": "reticula:block/acacia_composter_side",
+    "top": "reticula:block/acacia_composter_top"
+  }
+}

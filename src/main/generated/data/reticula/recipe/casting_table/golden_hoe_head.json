@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": [
+    "reticula:hoe_head_sand_cast",
+    "reticula:hoe_head_iron_cast"
+  ],
+  "cooling_time": 81,
+  "metal": "gold",
+  "result": {
+    "id": "reticula:golden_hoe_head"
+  }
+}

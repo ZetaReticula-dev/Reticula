@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.sweet_berry_cheesecake",
+  "icon": "reticula:sweet_berry_cheesecake",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:sweet_berry_cheesecake"
+      ],
+      "text": "guide.reticula.cook.sweet_berry_cheesecake"
+    }
+  ]
+}

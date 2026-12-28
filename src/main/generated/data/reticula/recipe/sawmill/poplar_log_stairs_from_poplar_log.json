@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:poplar_log",
+  "result": {
+    "id": "reticula:poplar_log_stairs"
+  }
+}

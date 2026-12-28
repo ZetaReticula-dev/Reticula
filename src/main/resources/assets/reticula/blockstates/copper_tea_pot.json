@@ -1,0 +1,242 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_lid"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_lid",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_lid",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lid": "true"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_lid",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lid": "false",
+        "contents": "water"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_water"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lid": "false",
+        "contents": "water"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_water",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lid": "false",
+        "contents": "water"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_water",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lid": "false",
+        "contents": "water"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_water",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "lid": "false",
+        "contents": "tea"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_tea"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "lid": "false",
+        "contents": "tea"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_tea",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "lid": "false",
+        "contents": "tea"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_tea",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "lid": "false",
+        "contents": "tea"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_tea",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "support": "stand"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_stand"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "support": "stand"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_stand",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "support": "stand"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_stand",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "support": "stand"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_stand",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "support": "hanging"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_hook"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "support": "hanging"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_hook",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "support": "hanging"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_hook",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "support": "hanging"
+      },
+      "apply": {
+        "model": "reticula:block/copper_tea_pot_hook",
+        "y": 270
+      }
+    }
+  ]
+}

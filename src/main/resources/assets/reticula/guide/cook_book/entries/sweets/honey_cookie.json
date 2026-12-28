@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.honey_cookie",
+  "icon": "reticula:honey_cookie",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:honey_cookie"
+      ],
+      "text": "guide.reticula.cook.honey_cookie"
+    }
+  ]
+}

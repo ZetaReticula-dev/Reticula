@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "/": "minecraft:stick",
+    "S": [
+      "minecraft:string",
+      "reticula:hemp_string"
+    ]
+  },
+  "pattern": [
+    "/ /",
+    " S ",
+    "/ /"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reticula:trellis"
+  }
+}

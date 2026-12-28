@@ -1,0 +1,54 @@
+{
+  "name": "guide.reticula.cinder_smelter.title",
+  "icon": "reticula:cinder_smelter",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "multiblock",
+      "pattern": [
+        [
+          "CCCCC",
+          "C   C",
+          "C   C",
+          "C   C",
+          "CCCGC",
+          "     "
+        ],
+        [
+          "CCCCC",
+          "C   C",
+          "C   C",
+          "C   C",
+          "CCCCC",
+          "     "
+        ],
+        [
+          "CCCCC",
+          "C   C",
+          "C   T",
+          "C   C",
+          "CDSCC",
+          " f   "
+        ],
+        [
+          "CCCCC",
+          "CCCCC",
+          "CCCCC",
+          "CCCCC",
+          "CCCCC",
+          " t   "
+        ]
+      ],
+      "mapping": {
+        "C": "reticula:cinder_bricks",
+        "S": "reticula:cinder_smelter[facing=south,lit=true]",
+        "D": "reticula:cinder_drain",
+        "T": "reticula:cinder_fuel_tank",
+        "G": "minecraft:glass",
+        "f": "reticula:faucet[facing=south]",
+        "t": "reticula:casting_table"
+      },
+      "text": "guide.reticula.cinder_smelter.text"
+    }
+  ]
+}

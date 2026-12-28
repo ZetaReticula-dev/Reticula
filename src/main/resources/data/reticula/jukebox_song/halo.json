@@ -1,0 +1,8 @@
+{
+  "comparator_output": 12,
+  "description": {
+    "translate": "jukebox_song.reticula.halo"
+  },
+  "length_in_seconds": 262.2,
+  "sound_event": "reticula:music_disc.halo"
+}

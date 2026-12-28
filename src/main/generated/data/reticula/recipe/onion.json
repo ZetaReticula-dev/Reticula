@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "reticula:onion_crate"
+  ],
+  "result": {
+    "count": 9,
+    "id": "reticula:onion"
+  }
+}

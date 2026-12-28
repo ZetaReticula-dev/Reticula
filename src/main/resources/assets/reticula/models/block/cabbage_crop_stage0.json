@@ -1,0 +1,6 @@
+{
+  "parent": "reticula:block/template_crop_cross",
+  "textures": {
+    "cross": "reticula:block/cabbage_crop_stage0"
+  }
+}

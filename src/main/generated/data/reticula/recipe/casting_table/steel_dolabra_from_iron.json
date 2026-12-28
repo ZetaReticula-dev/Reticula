@@ -1,0 +1,11 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": "reticula:iron_dolabra",
+  "cooling_time": 116,
+  "keep_components": true,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_dolabra"
+  }
+}

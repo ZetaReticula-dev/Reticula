@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "reticula:vesh_trapdoor"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "reticula:vesh_shutter"
+  }
+}

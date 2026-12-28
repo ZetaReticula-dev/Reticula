@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:warped_stem",
+  "result": {
+    "id": "reticula:warped_stem_stairs"
+  }
+}

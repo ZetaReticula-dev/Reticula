@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "reticula:bark",
+    "S": [
+      "minecraft:string",
+      "reticula:hemp_string"
+    ]
+  },
+  "pattern": [
+    "BS",
+    "BB"
+  ],
+  "result": {
+    "id": "reticula:bark_basket"
+  }
+}

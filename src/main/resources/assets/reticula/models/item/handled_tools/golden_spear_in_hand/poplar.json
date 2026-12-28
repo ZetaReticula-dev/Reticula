@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/spear_in_hand",
+  "textures": {
+    "layer0": "reticula:item/handled_tools/golden_spear_in_hand/poplar"
+  }
+}

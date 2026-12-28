@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stronghold_tablet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:stronghold_tablet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:stronghold_tablet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stronghold_tablet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:stronghold_tablet"
+    ]
+  }
+}

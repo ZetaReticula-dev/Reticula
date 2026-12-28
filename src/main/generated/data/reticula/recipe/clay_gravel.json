@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "reticula:clay_gravel"
+  }
+}

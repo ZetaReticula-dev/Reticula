@@ -1,0 +1,9 @@
+{
+  "parent": "reticula:block/template_wild_tea_bush",
+  "textures": {
+    "side": "reticula:block/wild_tea_bush_side",
+    "top": "reticula:block/wild_tea_bush_top",
+    "plant": "reticula:block/tea_bush_plant_0",
+    "particle": "reticula:block/tea_bush_plant_0"
+  }
+}

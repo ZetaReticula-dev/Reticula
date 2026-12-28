@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/lagoon_turf"
+      },
+      {
+        "model": "reticula:block/lagoon_turf",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/lagoon_turf",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/lagoon_turf",
+        "y": 270
+      }
+    ]
+  }
+}

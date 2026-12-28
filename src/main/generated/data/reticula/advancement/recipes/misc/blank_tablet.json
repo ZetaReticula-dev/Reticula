@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_enchanting_tablet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#reticula:enchanting_tablets"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:blank_tablet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_enchanting_tablet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:blank_tablet"
+    ]
+  }
+}

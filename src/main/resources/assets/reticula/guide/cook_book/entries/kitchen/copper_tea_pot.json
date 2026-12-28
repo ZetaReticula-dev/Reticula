@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.copper_tea_pot",
+  "icon": "reticula:copper_tea_pot",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:copper_tea_pot"
+      ],
+      "text": "guide.reticula.cook.copper_tea_pot"
+    }
+  ]
+}

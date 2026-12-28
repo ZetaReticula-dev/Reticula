@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "minecraft:tripwire_hook",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " IH",
+    " SI",
+    "S  "
+  ],
+  "result": {
+    "id": "reticula:grappling_hook"
+  }
+}

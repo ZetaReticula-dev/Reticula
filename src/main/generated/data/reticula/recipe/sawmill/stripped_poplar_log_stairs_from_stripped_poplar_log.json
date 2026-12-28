@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:stripped_poplar_log",
+  "result": {
+    "id": "reticula:stripped_poplar_log_stairs"
+  }
+}

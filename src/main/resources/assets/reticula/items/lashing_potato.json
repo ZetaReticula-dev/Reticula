@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "reticula:lashing_potato/extended",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "reticula:item/lashing_potato"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "reticula:item/lashing_potato_extended"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    "reticula:softwood_planks"
+  ],
+  "result": {
+    "id": "reticula:softwood_button"
+  }
+}

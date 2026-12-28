@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#reticula:hardwood_logs",
+  "result": {
+    "count": 4,
+    "id": "reticula:hardwood_button"
+  }
+}

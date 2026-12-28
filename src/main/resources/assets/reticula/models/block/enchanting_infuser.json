@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/enchanting_table",
+  "textures": {
+    "particle": "minecraft:block/crying_obsidian",
+    "bottom": "minecraft:block/crying_obsidian",
+    "top": "reticula:block/enchanting_infuser_top",
+    "side": "reticula:block/enchanting_infuser_side"
+  }
+}

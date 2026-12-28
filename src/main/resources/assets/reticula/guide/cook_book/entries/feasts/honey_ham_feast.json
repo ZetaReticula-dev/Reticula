@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.honey_ham_feast",
+  "icon": "reticula:honey_ham_feast",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/honey_ham_feast"
+      ],
+      "text": "guide.reticula.cook.honey_ham_feast"
+    }
+  ]
+}

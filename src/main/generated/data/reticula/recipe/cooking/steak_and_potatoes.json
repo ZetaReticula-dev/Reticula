@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:cooked_beef",
+    "minecraft:baked_potato",
+    "reticula:onion"
+  ],
+  "result": {
+    "id": "reticula:steak_and_potatoes"
+  }
+}

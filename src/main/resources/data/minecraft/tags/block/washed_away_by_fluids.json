@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "reticula:wild_hemp",
+    "reticula:wild_cabbages",
+    "reticula:wild_lettuce",
+    "reticula:wild_onions",
+    "reticula:wild_wheat",
+    "reticula:wild_coffee",
+    "reticula:wild_tea_bush",
+    "reticula:wild_peppers",
+    "reticula:wild_blueberries",
+    "reticula:wild_tomatoes",
+    "reticula:wild_carrots",
+    "reticula:wild_potatoes",
+    "reticula:wild_beetroots",
+    "reticula:sandy_shrub",
+    "reticula:loose_rock",
+    "reticula:loose_flint",
+    "reticula:mossy_loose_rock",
+    "reticula:sandstone_loose_rock",
+    "reticula:red_sandstone_loose_rock",
+    "reticula:deepslate_loose_rock",
+    "reticula:blackstone_loose_rock",
+    "reticula:end_stone_loose_rock",
+    "reticula:frosted_loose_rock",
+    "reticula:twigs",
+    "reticula:bone_pile",
+    "reticula:molehill",
+    "reticula:seashells",
+    "reticula:pinecones"
+  ]
+}

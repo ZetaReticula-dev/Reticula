@@ -1,0 +1,59 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:bluegill",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:yellow_perch",
+          "weight": 18
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:largemouth_bass",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:rainbow_trout",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:carp",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:catfish",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:northern_pike",
+          "quality": 1,
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:eel",
+          "quality": 1,
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:sturgeon",
+          "quality": 2,
+          "weight": 2
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/river"
+}

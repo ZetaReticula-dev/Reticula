@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:knife_blade_sand_cast",
+    "reticula:knife_blade_iron_cast"
+  ],
+  "cooling_time": 60,
+  "metal": "copper",
+  "result": {
+    "id": "reticula:copper_knife_blade"
+  }
+}

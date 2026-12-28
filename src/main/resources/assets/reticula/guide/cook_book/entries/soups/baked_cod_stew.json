@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.baked_cod_stew",
+  "icon": "reticula:baked_cod_stew",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/baked_cod_stew"
+      ],
+      "text": "guide.reticula.cook.baked_cod_stew"
+    }
+  ]
+}

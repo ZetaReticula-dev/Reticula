@@ -1,0 +1,12 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:tomato",
+    "reticula:tomato"
+  ],
+  "result": {
+    "id": "reticula:tomato_sauce"
+  }
+}

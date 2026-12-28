@@ -1,0 +1,46 @@
+{
+  "parent": "reticula:story/hot_topic",
+  "criteria": {
+    "brick_furnace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:brick_furnace"
+            ]
+          }
+        ]
+      }
+    },
+    "mud_brick_furnace": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:mud_brick_furnace"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.bloomery.description"
+    },
+    "icon": {
+      "id": "reticula:brick_furnace"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.bloomery.title"
+    }
+  },
+  "requirements": [
+    [
+      "brick_furnace",
+      "mud_brick_furnace"
+    ]
+  ]
+}

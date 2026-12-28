@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:husbandry/cutting_board",
+  "criteria": {
+    "fat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:fat"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.husbandry.fat.description"
+    },
+    "icon": {
+      "id": "reticula:fat"
+    },
+    "title": {
+      "translate": "advancements.reticula.husbandry.fat.title"
+    }
+  },
+  "requirements": [
+    [
+      "fat"
+    ]
+  ]
+}

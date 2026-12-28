@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:jungle_log",
+  "result": {
+    "id": "reticula:jungle_log_stairs"
+  }
+}

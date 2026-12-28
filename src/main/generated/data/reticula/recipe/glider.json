@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "reticula:cloth",
+    "L": "minecraft:leather",
+    "R": "reticula:rope",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "CCC",
+    "SRS",
+    "L L"
+  ],
+  "result": {
+    "id": "reticula:glider"
+  }
+}

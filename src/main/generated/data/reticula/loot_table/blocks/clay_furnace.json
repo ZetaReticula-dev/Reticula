@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:copy_state",
+    "block": "reticula:clay_furnace",
+    "properties": [
+      "fired"
+    ]
+  },
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:clay_furnace"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

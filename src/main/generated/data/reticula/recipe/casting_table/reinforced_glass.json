@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 360,
+  "cast": "minecraft:iron_bars",
+  "cooling_time": 112,
+  "metal": "glass",
+  "result": {
+    "id": "reticula:reinforced_glass"
+  }
+}

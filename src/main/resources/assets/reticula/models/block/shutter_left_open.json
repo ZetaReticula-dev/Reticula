@@ -1,0 +1,80 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "#texture"
+  },
+  "elements": [
+    {
+      "from": [
+        13,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            16
+          ],
+          "texture": "#texture",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            0,
+            16
+          ],
+          "texture": "#texture"
+        },
+        "north": {
+          "uv": [
+            13,
+            0,
+            16,
+            16
+          ],
+          "texture": "#texture"
+        },
+        "south": {
+          "uv": [
+            13,
+            0,
+            16,
+            16
+          ],
+          "texture": "#texture",
+          "cullface": "south"
+        },
+        "up": {
+          "uv": [
+            13,
+            8,
+            16,
+            16
+          ],
+          "texture": "#texture",
+          "cullface": "up"
+        },
+        "down": {
+          "uv": [
+            13,
+            8,
+            16,
+            16
+          ],
+          "texture": "#texture",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

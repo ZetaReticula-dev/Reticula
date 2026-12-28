@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.grilled_salmon",
+  "icon": "reticula:grilled_salmon",
+  "sort": 9,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/grilled_salmon"
+      ],
+      "text": "guide.reticula.cook.grilled_salmon"
+    }
+  ]
+}

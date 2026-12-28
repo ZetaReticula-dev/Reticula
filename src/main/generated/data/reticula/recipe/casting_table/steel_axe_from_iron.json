@@ -1,0 +1,11 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": "minecraft:iron_axe",
+  "cooling_time": 82,
+  "keep_components": true,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_axe"
+  }
+}

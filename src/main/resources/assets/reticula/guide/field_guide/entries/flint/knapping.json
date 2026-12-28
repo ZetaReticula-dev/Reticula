@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.knapping.title",
+  "icon": "reticula:flint_shard",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "reticula:flint_shard",
+      "text": "guide.reticula.field.knapping.text"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:herring",
+          "weight": 39
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:mackerel",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:flounder",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:arctic_char",
+          "weight": 18
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:anglerfish",
+          "quality": 2,
+          "weight": 4
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/deep_cold_ocean"
+}

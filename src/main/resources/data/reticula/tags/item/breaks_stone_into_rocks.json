@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:wooden_pickaxe",
+    "minecraft:golden_pickaxe",
+    {
+      "id": "reticula:golden_hammer",
+      "required": false
+    },
+    {
+      "id": "reticula:golden_dolabra",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/stump",
+  "textures": {
+    "particle": "reticula:block/stripped_vesh_stem",
+    "texture": "reticula:block/stripped_vesh_stump"
+  }
+}

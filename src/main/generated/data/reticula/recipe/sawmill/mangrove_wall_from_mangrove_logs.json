@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#minecraft:mangrove_logs",
+  "result": {
+    "count": 4,
+    "id": "reticula:mangrove_wall"
+  }
+}

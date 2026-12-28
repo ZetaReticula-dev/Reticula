@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.apple_cider",
+  "icon": "reticula:apple_cider",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/apple_cider"
+      ],
+      "text": "guide.reticula.cook.apple_cider"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_tallow": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:tallow"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:candle_from_tallow"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tallow"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:candle_from_tallow"
+    ]
+  }
+}

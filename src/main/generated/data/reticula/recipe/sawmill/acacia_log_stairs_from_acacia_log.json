@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:acacia_log",
+  "result": {
+    "id": "reticula:acacia_log_stairs"
+  }
+}

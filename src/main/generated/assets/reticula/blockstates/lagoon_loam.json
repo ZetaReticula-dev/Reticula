@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/lagoon_loam"
+      },
+      {
+        "model": "reticula:block/lagoon_loam",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/lagoon_loam",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/lagoon_loam",
+        "y": 270
+      }
+    ]
+  }
+}

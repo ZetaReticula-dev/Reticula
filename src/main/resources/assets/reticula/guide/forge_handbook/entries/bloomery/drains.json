@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.brick_drain.title",
+  "icon": "reticula:brick_drain",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:brick_drain",
+        "reticula:mud_brick_drain"
+      ],
+      "text": "guide.reticula.brick_drain.text"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/crude_hoe",
+  "criteria": {
+    "hemp_seeds": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:hemp_seeds"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.hemp_seeds.description"
+    },
+    "icon": {
+      "id": "reticula:hemp_seeds"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.hemp_seeds.title"
+    }
+  },
+  "requirements": [
+    [
+      "hemp_seeds"
+    ]
+  ]
+}

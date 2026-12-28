@@ -1,0 +1,11 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 270,
+  "cast": "minecraft:iron_leggings",
+  "cooling_time": 142,
+  "keep_components": true,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_leggings"
+  }
+}

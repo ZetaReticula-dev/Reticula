@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raider_tablet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:raider_tablet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:raider_tablet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raider_tablet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:raider_tablet"
+    ]
+  }
+}

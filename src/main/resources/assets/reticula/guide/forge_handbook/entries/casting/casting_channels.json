@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.casting_channels.title",
+  "icon": "reticula:casting_channel",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:casting_channel",
+      "text": "guide.reticula.casting_channels.text"
+    }
+  ]
+}

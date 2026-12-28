@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.brick_control_block.title",
+  "icon": "reticula:brick_furnace",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:brick_furnace",
+        "reticula:mud_brick_furnace"
+      ],
+      "text": "guide.reticula.brick_control_block.text"
+    }
+  ]
+}

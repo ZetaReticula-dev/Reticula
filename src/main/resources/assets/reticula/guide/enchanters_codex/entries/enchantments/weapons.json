@@ -1,0 +1,25 @@
+{
+  "name": "guide.reticula.codex.weapons.title",
+  "icon": "minecraft:diamond_sword",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/sharpness_5",
+        "reticula:infusing/smite_5",
+        "reticula:infusing/bane_of_arthropods_5",
+        "reticula:infusing/fire_aspect_2"
+      ],
+      "text": "guide.reticula.codex.weapons.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/knockback_2",
+        "reticula:infusing/looting_3",
+        "reticula:infusing/sweeping_edge_3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 810,
+  "ingredient": "minecraft:raw_copper_block",
+  "metal": "copper",
+  "ore": true,
+  "time": 600
+}

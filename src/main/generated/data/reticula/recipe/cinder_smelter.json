@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "reticula:cinder_brick",
+    "F": "minecraft:blast_furnace",
+    "R": "minecraft:blaze_rod",
+    "S": "reticula:steel_ingot"
+  },
+  "pattern": [
+    "CRC",
+    "SFS",
+    "CSC"
+  ],
+  "result": {
+    "id": "reticula:cinder_smelter"
+  }
+}

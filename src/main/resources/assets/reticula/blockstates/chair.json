@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "reticula:block/chair",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "reticula:block/chair",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "reticula:block/chair",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "reticula:block/chair"
+    }
+  }
+}

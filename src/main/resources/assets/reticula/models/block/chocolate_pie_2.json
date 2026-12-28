@@ -1,0 +1,10 @@
+{
+  "parent": "reticula:block/pumpkin_pie_slice2",
+  "textures": {
+    "particle": "reticula:block/chocolate_pie_side",
+    "bottom": "reticula:block/chocolate_pie_bottom",
+    "top": "reticula:block/chocolate_pie_top",
+    "side": "reticula:block/chocolate_pie_side",
+    "inside": "reticula:block/chocolate_pie_inner"
+  }
+}

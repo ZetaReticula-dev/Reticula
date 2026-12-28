@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.chicken_soup",
+  "icon": "reticula:chicken_soup",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/chicken_soup"
+      ],
+      "text": "guide.reticula.cook.chicken_soup"
+    }
+  ]
+}

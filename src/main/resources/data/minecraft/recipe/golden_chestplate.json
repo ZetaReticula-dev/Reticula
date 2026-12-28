@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"#": "#reticula:removed_recipe_ingredient"
+	},
+	"pattern": [
+		"#"
+	],
+	"result": {
+		"id": "minecraft:golden_chestplate"
+	}
+}

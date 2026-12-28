@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:chicken",
+    "minecraft:carrot",
+    "reticula:onion",
+    "#reticula:leafy_greens"
+  ],
+  "result": {
+    "id": "reticula:chicken_soup"
+  }
+}

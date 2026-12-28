@@ -1,0 +1,31 @@
+{
+  "parent": "reticula:story/flint_tools",
+  "criteria": {
+    "planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:planks"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.planks.description"
+    },
+    "icon": {
+      "id": "minecraft:oak_planks"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.planks.title"
+    }
+  },
+  "requirements": [
+    [
+      "planks"
+    ]
+  ]
+}

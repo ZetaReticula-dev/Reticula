@@ -1,0 +1,386 @@
+{
+  "block.stove.place_item": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.extinguish_fire",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.reticula.block.stove.place_item"
+  },
+  "block.packaged_block.pack": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "minecraft:item.bundle.insert",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.reticula.block.packaged_block.pack"
+  },
+  "block.packaged_block.unpack": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "minecraft:item.bundle.remove_one",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.reticula.block.packaged_block.unpack"
+  },
+  "block.cooking_pot.boil": {
+    "category": "block",
+    "sounds": [
+      "reticula:block/cooking_pot/boil1",
+      "reticula:block/cooking_pot/boil2",
+      "reticula:block/cooking_pot/boil3",
+      "reticula:block/cooking_pot/boil4"
+    ],
+    "subtitle": "subtitles.reticula.block.cooking_pot.boil"
+  },
+  "block.cooking_pot.simmer": {
+    "category": "block",
+    "sounds": [
+      "reticula:block/cooking_pot/simmer1",
+      "reticula:block/cooking_pot/simmer2",
+      "reticula:block/cooking_pot/simmer3",
+      "reticula:block/cooking_pot/simmer4"
+    ],
+    "subtitle": "subtitles.reticula.block.cooking_pot.simmer"
+  },
+  "entity.crab.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/ambient1",
+      "reticula:mob/crab/ambient2",
+      "reticula:mob/crab/ambient3"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.ambient"
+  },
+  "entity.crab.bubble": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/bubble1",
+      "reticula:mob/crab/bubble2"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.bubble"
+  },
+  "entity.crab.wave": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/wave1",
+      "reticula:mob/crab/wave2",
+      "reticula:mob/crab/wave3"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.wave"
+  },
+  "entity.crab.angry": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/angry1",
+      "reticula:mob/crab/angry2"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.angry"
+  },
+  "entity.crab.scuttle": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/scuttle1",
+      "reticula:mob/crab/scuttle2",
+      "reticula:mob/crab/scuttle3",
+      "reticula:mob/crab/scuttle4"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.scuttle"
+  },
+  "entity.crab.pinch": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/pinch1",
+      "reticula:mob/crab/pinch2",
+      "reticula:mob/crab/pinch3"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.pinch"
+  },
+  "entity.crab.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/hurt1",
+      "reticula:mob/crab/hurt2",
+      "reticula:mob/crab/hurt3"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.hurt"
+  },
+  "entity.crab.death": {
+    "category": "neutral",
+    "sounds": [
+      "reticula:mob/crab/death1",
+      "reticula:mob/crab/death2"
+    ],
+    "subtitle": "subtitles.reticula.entity.crab.death"
+  },
+  "music_disc.sunday_clothes": {
+    "sounds": [
+      {
+        "name": "reticula:records/sunday_clothes",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.set_the_world_on_fire": {
+    "sounds": [
+      {
+        "name": "reticula:records/set_the_world_on_fire",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.meet_again": {
+    "sounds": [
+      {
+        "name": "reticula:records/meet_again",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.time_go_fishing": {
+    "sounds": [
+      {
+        "name": "reticula:records/time_go_fishing",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.no_time_for_caution": {
+    "sounds": [
+      {
+        "name": "reticula:records/no_time_for_caution",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.libets_delay": {
+    "sounds": [
+      {
+        "name": "reticula:records/libets_delay",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.at_dooms_gate": {
+    "sounds": [
+      {
+        "name": "reticula:records/at_dooms_gate",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.complex": {
+    "sounds": [
+      {
+        "name": "reticula:records/complex",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.lavender_town": {
+    "sounds": [
+      {
+        "name": "reticula:records/lavender_town",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.burning_memory": {
+    "sounds": [
+      {
+        "name": "reticula:records/burning_memory",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.lobotomy": {
+    "sounds": [
+      {
+        "name": "reticula:records/lobotomy",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.halo": {
+    "sounds": [
+      {
+        "name": "reticula:records/halo",
+        "stream": true
+      }
+    ]
+  },
+  "entity.butterfly.ambient": {
+    "category": "ambient",
+    "sounds": [
+      {
+        "name": "reticula:mob/butterfly/ambient1",
+        "volume": 0.3
+      },
+      {
+        "name": "reticula:mob/butterfly/ambient2",
+        "volume": 0.3
+      },
+      {
+        "name": "reticula:mob/butterfly/ambient3",
+        "volume": 0.3
+      }
+    ],
+    "subtitle": "subtitles.reticula.entity.butterfly.ambient"
+  },
+  "entity.butterfly.hurt": {
+    "category": "ambient",
+    "sounds": [
+      "reticula:mob/butterfly/hurt1",
+      "reticula:mob/butterfly/hurt2"
+    ],
+    "subtitle": "subtitles.reticula.entity.butterfly.hurt"
+  },
+  "entity.butterfly.death": {
+    "category": "ambient",
+    "sounds": [
+      "reticula:mob/butterfly/death1"
+    ],
+    "subtitle": "subtitles.reticula.entity.butterfly.death"
+  },
+  "block.lagoon_turf.break": {
+    "sounds": [
+      {
+        "name": "minecraft:block.grass.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.lagoon_turf.step": {
+    "sounds": [
+      {
+        "name": "minecraft:block.grass.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.lagoon_turf.place": {
+    "sounds": [
+      {
+        "name": "minecraft:block.grass.place",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.lagoon_turf.hit": {
+    "sounds": [
+      {
+        "name": "minecraft:block.grass.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.lagoon_turf.fall": {
+    "sounds": [
+      {
+        "name": "minecraft:block.grass.fall",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.lagoon_loam.break": {
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.lagoon_loam.step": {
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.lagoon_loam.place": {
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.place",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.lagoon_loam.hit": {
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.lagoon_loam.fall": {
+    "sounds": [
+      {
+        "name": "minecraft:block.gravel.fall",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  },
+  "block.jellypalm.break": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.break",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.jellypalm.step": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.step",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.jellypalm.place": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.place",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.jellypalm.hit": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.hit",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.hit"
+  },
+  "block.jellypalm.fall": {
+    "sounds": [
+      {
+        "name": "minecraft:block.wood.fall",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.block.generic.fall"
+  }
+}

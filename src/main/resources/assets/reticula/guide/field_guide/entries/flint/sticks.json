@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.field.sticks.title",
+  "icon": "minecraft:stick",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.sticks.text"
+    }
+  ]
+}

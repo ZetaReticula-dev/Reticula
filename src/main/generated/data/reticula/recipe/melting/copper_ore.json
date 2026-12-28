@@ -1,0 +1,8 @@
+{
+  "type": "reticula:melting",
+  "amount": 180,
+  "ingredient": "minecraft:copper_ore",
+  "metal": "copper",
+  "ore": true,
+  "time": 283
+}

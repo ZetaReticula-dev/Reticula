@@ -1,0 +1,17 @@
+{
+  "name": "guide.reticula.codex.infuser.title",
+  "icon": "reticula:enchanting_infuser",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "reticula:enchanting_infuser",
+      "text": "guide.reticula.codex.infuser.text"
+    },
+    {
+      "type": "recipe",
+      "recipe": "reticula:enchanting_infuser",
+      "text": "guide.reticula.codex.infuser.recipe"
+    }
+  ]
+}

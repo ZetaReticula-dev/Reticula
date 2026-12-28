@@ -1,0 +1,16 @@
+{
+  "name": "guide.reticula.gold_dipping.title",
+  "icon": "minecraft:golden_carrot",
+  "sort": 9,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:casting_table/golden_carrot",
+        "reticula:casting_table/glistering_melon_slice",
+        "reticula:casting_table/golden_apple"
+      ],
+      "text": "guide.reticula.gold_dipping.text"
+    }
+  ]
+}

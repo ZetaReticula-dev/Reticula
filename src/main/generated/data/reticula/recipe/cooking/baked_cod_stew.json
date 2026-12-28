@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:cod_fillet",
+    "minecraft:potato",
+    "reticula:tomato",
+    "reticula:onion"
+  ],
+  "result": {
+    "id": "reticula:baked_cod_stew"
+  }
+}

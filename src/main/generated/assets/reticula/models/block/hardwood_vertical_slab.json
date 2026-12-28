@@ -1,0 +1,8 @@
+{
+  "parent": "reticula:block/vertical_slab",
+  "textures": {
+    "bottom": "reticula:block/hardwood_planks",
+    "side": "reticula:block/hardwood_planks",
+    "top": "reticula:block/hardwood_planks"
+  }
+}

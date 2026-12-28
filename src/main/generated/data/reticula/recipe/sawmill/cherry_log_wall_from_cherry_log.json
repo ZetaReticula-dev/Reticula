@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:cherry_log",
+  "result": {
+    "id": "reticula:cherry_log_wall"
+  }
+}

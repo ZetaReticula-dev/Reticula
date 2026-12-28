@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:pale_oak_planks",
+  "result": {
+    "id": "reticula:pale_oak_wall"
+  }
+}

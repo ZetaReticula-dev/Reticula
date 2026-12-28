@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    "#reticula:quell_stems"
+  ],
+  "result": {
+    "count": 4,
+    "id": "reticula:quell_planks"
+  }
+}

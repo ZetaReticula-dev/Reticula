@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "reticula:block/vesh_stem_top",
+    "side": "reticula:block/vesh_stem",
+    "top": "reticula:block/vesh_stem_top"
+  }
+}

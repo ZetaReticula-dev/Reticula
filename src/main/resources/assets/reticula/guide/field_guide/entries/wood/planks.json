@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.field.planks.title",
+  "icon": "minecraft:oak_planks",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.planks.text"
+    },
+    {
+      "type": "recipe",
+      "recipe": "minecraft:oak_planks"
+    }
+  ]
+}

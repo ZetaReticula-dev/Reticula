@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.noodle_soup",
+  "icon": "reticula:noodle_soup",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/noodle_soup"
+      ],
+      "text": "guide.reticula.cook.noodle_soup"
+    }
+  ]
+}

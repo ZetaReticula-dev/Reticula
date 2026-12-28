@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:raw_pasta",
+    "reticula:chicken_cuts",
+    "reticula:onion"
+  ],
+  "result": {
+    "id": "reticula:noodle_soup"
+  }
+}

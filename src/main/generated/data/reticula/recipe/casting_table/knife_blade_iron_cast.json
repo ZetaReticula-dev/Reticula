@@ -1,0 +1,16 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": [
+    "reticula:copper_knife_blade",
+    "reticula:iron_knife_blade",
+    "reticula:golden_knife_blade",
+    "reticula:netherite_knife_blade",
+    "reticula:steel_knife_blade"
+  ],
+  "cooling_time": 117,
+  "metal": "iron",
+  "result": {
+    "id": "reticula:knife_blade_iron_cast"
+  }
+}

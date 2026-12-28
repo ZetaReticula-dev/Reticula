@@ -1,0 +1,10 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "reticula:item/dark_oak_chest",
+    "model": {
+      "type": "minecraft:chest",
+      "texture": "reticula:dark_oak"
+    }
+  }
+}

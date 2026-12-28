@@ -1,0 +1,25 @@
+{
+  "name": "guide.reticula.codex.headgear.title",
+  "icon": "minecraft:turtle_helmet",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/respiration_3",
+        "reticula:infusing/aqua_affinity_1",
+        "reticula:infusing/swift_sneak_3",
+        "reticula:infusing/feather_falling_4"
+      ],
+      "text": "guide.reticula.codex.headgear.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/depth_strider_3",
+        "reticula:infusing/frost_walker_2",
+        "reticula:infusing/soul_speed_3"
+      ]
+    }
+  ]
+}

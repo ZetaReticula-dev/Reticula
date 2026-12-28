@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:jellypalm_log",
+  "results": [
+    {
+      "id": "reticula:stripped_jellypalm_log"
+    },
+    {
+      "id": "reticula:bark"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "guide.reticula.codex.spell_book.title",
+  "icon": "reticula:spell_book",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "spotlight",
+      "item": "reticula:spell_book",
+      "text": "guide.reticula.codex.spell_book.text"
+    },
+    {
+      "type": "recipe",
+      "recipe": "reticula:spell_book",
+      "text": "guide.reticula.codex.spell_book.recipe"
+    }
+  ]
+}

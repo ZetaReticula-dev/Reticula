@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/jungle_planks",
+    "east": "reticula:block/jungle_cartography_table_side3",
+    "north": "reticula:block/jungle_cartography_table_side3",
+    "particle": "reticula:block/jungle_cartography_table_side3",
+    "south": "reticula:block/jungle_cartography_table_side1",
+    "up": "reticula:block/jungle_cartography_table_top",
+    "west": "reticula:block/jungle_cartography_table_side2"
+  }
+}

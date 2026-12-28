@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.field.upgrading.title",
+  "icon": "reticula:steel_pickaxe",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.upgrading.text"
+    }
+  ]
+}

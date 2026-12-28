@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": [
+      "minecraft:barrel",
+      "reticula:oak_barrel",
+      "reticula:birch_barrel",
+      "reticula:jungle_barrel",
+      "reticula:acacia_barrel",
+      "reticula:dark_oak_barrel",
+      "reticula:pale_oak_barrel",
+      "reticula:mangrove_barrel",
+      "reticula:bamboo_barrel",
+      "reticula:cherry_barrel",
+      "reticula:poplar_barrel",
+      "reticula:crimson_barrel",
+      "reticula:warped_barrel"
+    ],
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "I",
+    "B",
+    "I"
+  ],
+  "result": {
+    "id": "reticula:copper_fluid_tank"
+  }
+}

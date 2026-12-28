@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:melon_slice"
+  ],
+  "result": {
+    "id": "reticula:fruit_salad"
+  }
+}

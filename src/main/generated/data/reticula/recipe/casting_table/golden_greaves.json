@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 630,
+  "cast": [
+    "reticula:leggings_plate_sand_cast",
+    "reticula:leggings_plate_iron_cast"
+  ],
+  "cooling_time": 152,
+  "metal": "gold",
+  "result": {
+    "id": "reticula:golden_greaves"
+  }
+}

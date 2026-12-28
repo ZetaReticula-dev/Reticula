@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "waxed_exposed_copper_wire",
+  "ingredients": [
+    "reticula:exposed_copper_wire",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "reticula:waxed_exposed_copper_wire"
+  }
+}

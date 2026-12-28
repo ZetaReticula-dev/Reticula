@@ -1,0 +1,16 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 180,
+  "cast": [
+    "reticula:copper_hoe_head",
+    "reticula:iron_hoe_head",
+    "reticula:golden_hoe_head",
+    "reticula:netherite_hoe_head",
+    "reticula:steel_hoe_head"
+  ],
+  "cooling_time": 117,
+  "metal": "iron",
+  "result": {
+    "id": "reticula:hoe_head_iron_cast"
+  }
+}

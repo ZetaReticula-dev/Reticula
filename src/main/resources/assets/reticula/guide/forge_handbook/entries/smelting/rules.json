@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.building_rules.title",
+  "icon": "reticula:fireclay_bricks",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.building_rules.text"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:logs"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.getting_wood.description"
+    },
+    "icon": {
+      "id": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.getting_wood.title"
+    }
+  },
+  "requirements": [
+    [
+      "log"
+    ]
+  ]
+}

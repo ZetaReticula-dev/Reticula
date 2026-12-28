@@ -1,0 +1,16 @@
+{
+  "name": "guide.reticula.codex.maces.title",
+  "icon": "minecraft:mace",
+  "sort": 7,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/density_5",
+        "reticula:infusing/breach_4",
+        "reticula:infusing/wind_burst_3"
+      ],
+      "text": "guide.reticula.codex.maces.text"
+    }
+  ]
+}

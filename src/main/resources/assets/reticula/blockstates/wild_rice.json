@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "reticula:block/wild_rice_bottom"
+    },
+    "half=upper": {
+      "model": "reticula:block/wild_rice_top"
+    }
+  }
+}

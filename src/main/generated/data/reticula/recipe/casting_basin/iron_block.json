@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 249,
+  "metal": "iron",
+  "result": {
+    "id": "minecraft:iron_block"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "reticula:cinder_brick",
+    "S": "reticula:steel_ingot"
+  },
+  "pattern": [
+    "C C",
+    "S S",
+    "C C"
+  ],
+  "result": {
+    "id": "reticula:cinder_drain"
+  }
+}

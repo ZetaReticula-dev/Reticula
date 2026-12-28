@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_carved_melon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:carved_melon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:jack_o_melon"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_carved_melon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:jack_o_melon"
+    ]
+  }
+}

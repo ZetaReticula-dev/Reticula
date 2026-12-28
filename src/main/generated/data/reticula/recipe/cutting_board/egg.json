@@ -1,0 +1,10 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:egg",
+  "results": [
+    {
+      "id": "reticula:cracked_egg"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

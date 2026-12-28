@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:iron_pickaxe",
+    "minecraft:iron_axe",
+    "minecraft:iron_shovel",
+    "minecraft:iron_hoe",
+    "minecraft:iron_sword",
+    "minecraft:iron_spear",
+    "minecraft:iron_helmet",
+    "minecraft:iron_chestplate",
+    "minecraft:iron_leggings",
+    "minecraft:iron_boots",
+    "reticula:iron_hammer",
+    "reticula:iron_dolabra",
+    "reticula:iron_knife",
+    "minecraft:carrot",
+    "minecraft:melon_slice",
+    "minecraft:apple",
+    "minecraft:iron_bars",
+    "#minecraft:dyes"
+  ]
+}

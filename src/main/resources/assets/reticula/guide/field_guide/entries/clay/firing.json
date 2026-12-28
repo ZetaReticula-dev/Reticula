@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.field.firing.title",
+  "icon": "minecraft:charcoal",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.firing.text"
+    }
+  ]
+}

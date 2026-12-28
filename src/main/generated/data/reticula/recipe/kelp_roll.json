@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:dried_kelp",
+    "reticula:cooked_rice",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "reticula:kelp_roll"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "reticula:item/handled_tools/diamond_axe/pale_oak"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "block.minecraft.cake",
+  "icon": "minecraft:cake",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "minecraft:cake"
+      ],
+      "text": "guide.reticula.cook.cake"
+    }
+  ]
+}

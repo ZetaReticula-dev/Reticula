@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "bites=0": {
+      "model": "reticula:block/sweet_berry_cheesecake_0"
+    },
+    "bites=1": {
+      "model": "reticula:block/sweet_berry_cheesecake_1"
+    },
+    "bites=2": {
+      "model": "reticula:block/sweet_berry_cheesecake_2"
+    },
+    "bites=3": {
+      "model": "reticula:block/sweet_berry_cheesecake_3"
+    },
+    "bites=4": {
+      "model": "reticula:block/sweet_berry_cheesecake_4"
+    },
+    "bites=5": {
+      "model": "reticula:block/sweet_berry_cheesecake_5"
+    },
+    "bites=6": {
+      "model": "reticula:block/sweet_berry_cheesecake_6"
+    }
+  }
+}

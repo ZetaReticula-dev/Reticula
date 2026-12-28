@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:maple_log",
+  "result": {
+    "id": "reticula:maple_log_wall"
+  }
+}

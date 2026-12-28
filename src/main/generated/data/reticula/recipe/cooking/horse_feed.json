@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:carrot",
+    "minecraft:apple"
+  ],
+  "result": {
+    "id": "reticula:horse_feed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#reticula:thren_stalks",
+  "result": {
+    "count": 2,
+    "id": "reticula:thren_trapdoor"
+  }
+}

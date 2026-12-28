@@ -1,0 +1,125 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "reticula:handle_wood",
+    "cases": [
+      {
+        "when": "minecraft:oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/oak"
+        }
+      },
+      {
+        "when": "minecraft:spruce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/spruce"
+        }
+      },
+      {
+        "when": "minecraft:birch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/birch"
+        }
+      },
+      {
+        "when": "minecraft:jungle",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/jungle"
+        }
+      },
+      {
+        "when": "minecraft:acacia",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/acacia"
+        }
+      },
+      {
+        "when": "minecraft:dark_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/dark_oak"
+        }
+      },
+      {
+        "when": "minecraft:cherry",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/cherry"
+        }
+      },
+      {
+        "when": "minecraft:pale_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/pale_oak"
+        }
+      },
+      {
+        "when": "minecraft:mangrove",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/mangrove"
+        }
+      },
+      {
+        "when": "minecraft:poplar",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/poplar"
+        }
+      },
+      {
+        "when": "reticula:hardwood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/hardwood"
+        }
+      },
+      {
+        "when": "reticula:softwood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/softwood"
+        }
+      },
+      {
+        "when": "reticula:maple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/maple"
+        }
+      },
+      {
+        "when": "minecraft:bamboo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/bamboo"
+        }
+      },
+      {
+        "when": "minecraft:crimson",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/crimson"
+        }
+      },
+      {
+        "when": "minecraft:warped",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/netherite_axe/warped"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_axe"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_salmon_fillet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:salmon_fillet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:salmon_roll"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_salmon_fillet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:salmon_roll"
+    ]
+  }
+}

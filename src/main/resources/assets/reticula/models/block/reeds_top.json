@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/tinted_cross_overlay",
+  "textures": {
+    "cross": "reticula:block/reeds_top",
+    "overlay": "reticula:block/reeds_top_overlay"
+  }
+}

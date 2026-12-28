@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/vesh_crust"
+      },
+      {
+        "model": "reticula:block/vesh_crust",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/vesh_crust",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/vesh_crust",
+        "y": 270
+      }
+    ]
+  }
+}

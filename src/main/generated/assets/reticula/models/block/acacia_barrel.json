@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "reticula:block/acacia_barrel_bottom",
+    "side": "reticula:block/acacia_barrel_side",
+    "top": "reticula:block/acacia_barrel_top"
+  }
+}

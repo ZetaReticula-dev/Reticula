@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.casting_blocks.title",
+  "icon": "reticula:casting_table",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:casting_table",
+        "reticula:casting_basin"
+      ],
+      "text": "guide.reticula.casting_blocks.text"
+    }
+  ]
+}

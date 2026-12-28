@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.field.copper.title",
+  "icon": "minecraft:raw_copper",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.copper.text"
+    },
+    {
+      "type": "recipe",
+      "recipe": "minecraft:copper_ingot_from_nuggets"
+    }
+  ]
+}

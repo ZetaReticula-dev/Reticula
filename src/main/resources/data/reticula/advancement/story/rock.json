@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/wooden_tools",
+  "criteria": {
+    "rock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:rock"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.rock.description"
+    },
+    "icon": {
+      "id": "reticula:rock"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.rock.title"
+    }
+  },
+  "requirements": [
+    [
+      "rock"
+    ]
+  ]
+}

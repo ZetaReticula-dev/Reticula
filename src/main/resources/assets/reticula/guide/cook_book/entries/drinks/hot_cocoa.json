@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.hot_cocoa",
+  "icon": "reticula:hot_cocoa",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/hot_cocoa"
+      ],
+      "text": "guide.reticula.cook.hot_cocoa"
+    }
+  ]
+}

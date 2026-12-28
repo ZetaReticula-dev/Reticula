@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:block",
+  "modifier": {
+    "type": "minecraft:explosion_decay"
+  },
+  "pools": [],
+  "random_sequence": "reticula:blocks/sandy_shrub"
+}

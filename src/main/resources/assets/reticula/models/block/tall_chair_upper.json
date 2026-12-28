@@ -1,0 +1,28 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"textures": {
+		"texture": "minecraft:block/oak_planks",
+		"particle": "minecraft:block/oak_planks"
+	},
+	"elements": [
+		{
+			"from": [14, 0, 0],
+			"to": [16, 12, 16],
+			"rotation": {
+				"angle": 0,
+				"axis": "y",
+				"origin": [14, 0, 7]
+			},
+			"color": 9,
+			"faces": {
+				"north": {"uv": [0, 0, 2, 12], "texture": "#texture"},
+				"east": {"uv": [0, 0, 16, 12], "texture": "#texture"},
+				"south": {"uv": [0, 0, 2, 12], "texture": "#texture"},
+				"west": {"uv": [0, 0, 16, 12], "texture": "#texture"},
+				"up": {"uv": [0, 0, 2, 16], "texture": "#texture"}
+			}
+		}
+	]
+}

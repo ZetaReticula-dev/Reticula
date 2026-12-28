@@ -1,0 +1,11 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "minecraft:pumpkin",
+  "results": [
+    {
+      "count": 4,
+      "id": "reticula:pumpkin_slice"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:red_snapper",
+          "weight": 45
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:mackerel",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:tuna",
+          "quality": 1,
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:swordfish",
+          "quality": 2,
+          "weight": 3
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/lukewarm_ocean"
+}

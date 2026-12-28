@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "reticula:block/stripped_thren_stalk_slab"
+    },
+    "type=double": {
+      "model": "reticula:block/stripped_thren_stalk"
+    },
+    "type=top": {
+      "model": "reticula:block/stripped_thren_stalk_slab_top"
+    }
+  }
+}

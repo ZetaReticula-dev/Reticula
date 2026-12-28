@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "reticula:flint_shard",
+    "H": "reticula:hemp_string",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "HS",
+    "F "
+  ],
+  "result": {
+    "id": "reticula:flint_shovel"
+  }
+}

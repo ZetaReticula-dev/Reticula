@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "reticula:block/quell_door_bottom",
+    "top": "reticula:block/quell_door_top"
+  }
+}

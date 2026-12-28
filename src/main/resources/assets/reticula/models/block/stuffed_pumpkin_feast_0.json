@@ -1,0 +1,42 @@
+{
+  "textures": {
+    "plate": "reticula:block/stuffed_pumpkin_feast_plate",
+    "top": "reticula:block/stuffed_pumpkin_feast_top",
+    "side": "reticula:block/stuffed_pumpkin_feast_side",
+    "particle": "reticula:block/stuffed_pumpkin_feast_plate"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plate"
+        },
+        "south": {
+          "texture": "#plate"
+        },
+        "east": {
+          "texture": "#plate"
+        },
+        "west": {
+          "texture": "#plate"
+        },
+        "up": {
+          "texture": "#plate"
+        },
+        "down": {
+          "texture": "#plate"
+        }
+      }
+    }
+  ]
+}

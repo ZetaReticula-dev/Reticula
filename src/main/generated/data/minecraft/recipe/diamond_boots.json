@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_boots",
+    "X": "minecraft:diamond"
+  },
+  "pattern": [
+    "XSX",
+    "X X"
+  ],
+  "result": {
+    "id": "minecraft:diamond_boots"
+  },
+  "source": "reticula:steel_boots"
+}

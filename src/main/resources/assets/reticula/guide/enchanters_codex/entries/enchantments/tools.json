@@ -1,0 +1,17 @@
+{
+  "name": "guide.reticula.codex.tools.title",
+  "icon": "minecraft:diamond_pickaxe",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/efficiency_5",
+        "reticula:infusing/fortune_3",
+        "reticula:infusing/silk_touch_1",
+        "reticula:infusing/unbreaking_3"
+      ],
+      "text": "guide.reticula.codex.tools.text"
+    }
+  ]
+}

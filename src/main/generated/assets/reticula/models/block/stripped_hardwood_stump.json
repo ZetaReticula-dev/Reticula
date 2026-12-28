@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/stump",
+  "textures": {
+    "particle": "reticula:block/stripped_hardwood_log",
+    "texture": "reticula:block/stripped_hardwood_stump"
+  }
+}

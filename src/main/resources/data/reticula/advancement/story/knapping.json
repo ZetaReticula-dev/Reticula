@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "flint_shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:flint_shard"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "reticula:flint_shard"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.knapping.title"
+    },
+    "description": {
+      "translate": "advancements.reticula.story.knapping.description"
+    }
+  },
+  "requirements": [
+    [
+      "flint_shard"
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reticula:block/brown_mushroom_colony_3"
+  }
+}

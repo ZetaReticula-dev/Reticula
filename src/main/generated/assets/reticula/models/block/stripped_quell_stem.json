@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "reticula:block/stripped_quell_stem_top",
+    "side": "reticula:block/stripped_quell_stem"
+  }
+}

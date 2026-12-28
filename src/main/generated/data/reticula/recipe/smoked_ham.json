@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "reticula:ham",
+  "result": {
+    "id": "reticula:smoked_ham"
+  }
+}

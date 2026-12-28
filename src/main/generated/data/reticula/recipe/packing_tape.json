@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    [
+      "minecraft:string",
+      "reticula:hemp_string"
+    ],
+    "minecraft:paper",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "reticula:packing_tape"
+  }
+}

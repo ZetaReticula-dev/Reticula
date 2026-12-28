@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.bone_broth",
+  "icon": "reticula:bone_broth",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/bone_broth"
+      ],
+      "text": "guide.reticula.cook.bone_broth"
+    }
+  ]
+}

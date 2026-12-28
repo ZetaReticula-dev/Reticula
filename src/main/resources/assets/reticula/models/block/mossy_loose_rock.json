@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/loose_rock",
+  "textures": {
+    "particle": "minecraft:block/mossy_cobblestone",
+    "stone": "minecraft:block/mossy_cobblestone"
+  }
+}

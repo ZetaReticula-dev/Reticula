@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/mud_bricks",
+    "east": "minecraft:block/mud_bricks",
+    "north": "reticula:block/mud_brick_drain_front",
+    "particle": "minecraft:block/mud_bricks",
+    "south": "reticula:block/mud_brick_drain_back",
+    "up": "minecraft:block/mud_bricks",
+    "west": "minecraft:block/mud_bricks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#minecraft:bamboo_blocks",
+  "result": {
+    "id": "minecraft:bamboo_fence_gate"
+  }
+}

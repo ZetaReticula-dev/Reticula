@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.stove",
+  "icon": "reticula:stove",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:stove"
+      ],
+      "text": "guide.reticula.cook.stove"
+    }
+  ]
+}

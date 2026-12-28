@@ -1,0 +1,14 @@
+{
+  "name": "block.reticula.shepherds_pie_feast",
+  "icon": "reticula:shepherds_pie_feast",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/shepherds_pie_feast"
+      ],
+      "text": "guide.reticula.cook.shepherds_pie_feast"
+    }
+  ]
+}

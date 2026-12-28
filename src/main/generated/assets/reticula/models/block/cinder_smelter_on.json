@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "reticula:block/cinder_smelter_front_on",
+    "side": "reticula:block/cinder_bricks",
+    "top": "reticula:block/cinder_bricks"
+  }
+}

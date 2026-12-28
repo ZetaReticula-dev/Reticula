@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.fruit_salad",
+  "icon": "reticula:fruit_salad",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/fruit_salad"
+      ],
+      "text": "guide.reticula.cook.fruit_salad"
+    }
+  ]
+}

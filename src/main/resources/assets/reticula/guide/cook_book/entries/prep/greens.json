@@ -1,0 +1,15 @@
+{
+  "name": "guide.reticula.cook.greens.title",
+  "icon": "reticula:cabbage_leaf",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cutting_board/cabbage",
+        "reticula:cutting_board/lettuce"
+      ],
+      "text": "guide.reticula.cook.greens"
+    }
+  ]
+}

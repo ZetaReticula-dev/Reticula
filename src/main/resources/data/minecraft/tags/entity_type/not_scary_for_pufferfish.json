@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "reticula:largemouth_bass",
+    "reticula:bluegill",
+    "reticula:rainbow_trout",
+    "reticula:yellow_perch",
+    "reticula:northern_pike",
+    "reticula:catfish",
+    "reticula:carp",
+    "reticula:sturgeon",
+    "reticula:mackerel",
+    "reticula:tuna",
+    "reticula:herring",
+    "reticula:red_snapper",
+    "reticula:flounder",
+    "reticula:swordfish",
+    "reticula:piranha",
+    "reticula:alligator_gar",
+    "reticula:koi",
+    "reticula:lionfish",
+    "reticula:anglerfish",
+    "reticula:arctic_char",
+    "reticula:eel",
+    "reticula:cavefish"
+  ]
+}

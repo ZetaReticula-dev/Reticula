@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:cooked_rice",
+    "minecraft:carrot",
+    "reticula:onion",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "reticula:fried_rice"
+  }
+}

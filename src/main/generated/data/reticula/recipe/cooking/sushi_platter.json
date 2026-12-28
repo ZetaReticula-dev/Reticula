@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:salmon_roll",
+    "reticula:salmon_roll",
+    "reticula:cod_roll",
+    "reticula:cod_roll"
+  ],
+  "result": {
+    "id": "reticula:sushi_platter"
+  }
+}

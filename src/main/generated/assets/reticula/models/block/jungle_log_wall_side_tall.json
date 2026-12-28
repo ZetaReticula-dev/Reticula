@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/template_column_wall_side_tall",
+  "textures": {
+    "end": "minecraft:block/jungle_log_top",
+    "side": "minecraft:block/jungle_log"
+  }
+}

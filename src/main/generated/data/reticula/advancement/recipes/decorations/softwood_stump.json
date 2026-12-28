@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_softwood_log": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:softwood_log"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:softwood_stump"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_softwood_log"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:softwood_stump"
+    ]
+  }
+}

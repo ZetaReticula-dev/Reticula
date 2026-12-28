@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:mackerel",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:herring",
+          "weight": 40
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:flounder",
+          "weight": 20
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/ocean"
+}

@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "reticula",
+	"version": "${version}",
+	"name": "Reticula",
+	"description": "Adds Reticula content to the game.",
+	"authors": [],
+	"license": "CC0-1.0",
+	"icon": "assets/reticula/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"usa.reticula.Reticula"
+		],
+		"client": [
+			"usa.reticula.ReticulaClient"
+		],
+		"fabric-datagen": [
+			"usa.reticula.ReticulaDataGenerator"
+		],
+		"jei_mod_plugin": [
+			"usa.reticula.compat.jei.ReticulaJeiPlugin"
+		]
+	},
+	"accessWidener": "reticula.classtweaker",
+	"mixins": [
+		"reticula.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"jei": "*"
+	}
+}

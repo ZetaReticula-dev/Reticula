@@ -1,0 +1,6 @@
+{
+  "name": "guide.reticula.category.tool_parts",
+  "description": "guide.reticula.category.tool_parts.description",
+  "icon": "reticula:tool_bench",
+  "sort": 1
+}

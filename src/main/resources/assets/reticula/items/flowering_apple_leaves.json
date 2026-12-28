@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "reticula:block/flowering_apple_leaves_stage3",
+    "tints": [
+      { "type": "minecraft:constant", "value": -11750102 }
+    ]
+  }
+}

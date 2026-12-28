@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "#reticula:thren_stalks",
+  "result": {
+    "id": "reticula:thren_fence_gate"
+  }
+}

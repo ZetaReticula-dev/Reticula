@@ -1,0 +1,17 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:hoglin_hide",
+  "results": [
+    {
+      "count": 3,
+      "id": "minecraft:porkchop"
+    },
+    {
+      "id": "minecraft:leather"
+    },
+    {
+      "id": "reticula:fat"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "reticula:block/vesh_planks",
+    "east": "reticula:block/vesh_cartography_table_side3",
+    "north": "reticula:block/vesh_cartography_table_side3",
+    "particle": "reticula:block/vesh_cartography_table_side3",
+    "south": "reticula:block/vesh_cartography_table_side1",
+    "up": "reticula:block/vesh_cartography_table_top",
+    "west": "reticula:block/vesh_cartography_table_side2"
+  }
+}

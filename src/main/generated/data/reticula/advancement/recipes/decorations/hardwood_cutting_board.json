@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_hardwood_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:hardwood_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:hardwood_cutting_board"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_hardwood_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:hardwood_cutting_board"
+    ]
+  }
+}

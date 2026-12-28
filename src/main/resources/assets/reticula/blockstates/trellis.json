@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "reticula:block/trellis"
+    },
+    "axis=z": {
+      "model": "reticula:block/trellis",
+      "y": 90
+    }
+  }
+}

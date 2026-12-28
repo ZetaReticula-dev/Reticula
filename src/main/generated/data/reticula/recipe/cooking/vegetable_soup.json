@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:carrot",
+    "minecraft:potato",
+    "reticula:tomato",
+    "#reticula:leafy_greens"
+  ],
+  "result": {
+    "id": "reticula:vegetable_soup"
+  }
+}

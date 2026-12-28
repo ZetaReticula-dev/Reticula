@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reticula:block/thren_lectern",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/thren_lectern"
+    },
+    "facing=south": {
+      "model": "reticula:block/thren_lectern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/thren_lectern",
+      "y": 270
+    }
+  }
+}

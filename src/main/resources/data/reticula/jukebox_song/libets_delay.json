@@ -1,0 +1,8 @@
+{
+  "comparator_output": 8,
+  "description": {
+    "translate": "jukebox_song.reticula.libets_delay"
+  },
+  "length_in_seconds": 206.6,
+  "sound_event": "reticula:music_disc.libets_delay"
+}

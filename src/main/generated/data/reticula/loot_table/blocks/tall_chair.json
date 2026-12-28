@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "reticula:tall_chair",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "reticula:tall_chair"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

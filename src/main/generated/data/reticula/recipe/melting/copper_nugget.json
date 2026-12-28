@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 10,
+  "ingredient": "minecraft:copper_nugget",
+  "metal": "copper",
+  "time": 67
+}

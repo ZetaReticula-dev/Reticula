@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "reticula:fireclay_brick",
+    "G": "minecraft:glass",
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "BIB",
+    "IGI",
+    "BIB"
+  ],
+  "result": {
+    "id": "reticula:fireclay_fuel_tank"
+  }
+}

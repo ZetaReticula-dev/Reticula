@@ -1,0 +1,11 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:jungle_planks",
+  "result": {
+    "components": {
+      "reticula:handle_wood": "minecraft:jungle"
+    },
+    "count": 2,
+    "id": "reticula:tool_handle"
+  }
+}

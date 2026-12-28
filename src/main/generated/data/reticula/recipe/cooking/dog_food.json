@@ -1,0 +1,12 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:rotten_flesh",
+    "minecraft:bone",
+    "reticula:cooked_rice"
+  ],
+  "result": {
+    "id": "reticula:dog_food"
+  }
+}

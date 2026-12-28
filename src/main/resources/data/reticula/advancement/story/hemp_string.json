@@ -1,0 +1,33 @@
+{
+  "parent": "reticula:story/hemp_seeds",
+  "criteria": {
+    "hemp_string": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:hemp_string"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.hemp_string.description"
+    },
+    "icon": {
+      "id": "reticula:hemp_string"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.hemp_string.title"
+    }
+  },
+  "requirements": [
+    [
+      "hemp_string"
+    ]
+  ]
+}

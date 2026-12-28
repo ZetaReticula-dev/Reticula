@@ -1,0 +1,12 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:rice",
+    "reticula:rice"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reticula:cooked_rice"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:hardwood_planks",
+  "result": {
+    "count": 2,
+    "id": "reticula:hardwood_slab"
+  }
+}

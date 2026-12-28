@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "minecraft:bricks",
+    "C": "minecraft:campfire",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "III",
+    "BCB",
+    "BBB"
+  ],
+  "result": {
+    "id": "reticula:stove"
+  }
+}

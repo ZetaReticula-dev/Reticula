@@ -1,0 +1,11 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": "reticula:iron_knife",
+  "cooling_time": 82,
+  "keep_components": true,
+  "metal": "steel",
+  "result": {
+    "id": "reticula:steel_knife"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_delver_tablet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:delver_tablet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:delver_tablet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_delver_tablet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:delver_tablet"
+    ]
+  }
+}

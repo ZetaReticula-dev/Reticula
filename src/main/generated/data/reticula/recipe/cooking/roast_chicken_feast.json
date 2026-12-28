@@ -1,0 +1,13 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:chicken",
+    "reticula:onion",
+    "minecraft:carrot",
+    "minecraft:potato"
+  ],
+  "result": {
+    "id": "reticula:roast_chicken_feast"
+  }
+}

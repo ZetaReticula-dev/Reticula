@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.pasta_with_meatballs",
+  "icon": "reticula:pasta_with_meatballs",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/pasta_with_meatballs"
+      ],
+      "text": "guide.reticula.cook.pasta_with_meatballs"
+    }
+  ]
+}

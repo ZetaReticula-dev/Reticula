@@ -1,0 +1,13 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:spear_head_sand_cast",
+    "reticula:spear_head_iron_cast"
+  ],
+  "cooling_time": 60,
+  "metal": "copper",
+  "result": {
+    "id": "reticula:copper_spear_head"
+  }
+}

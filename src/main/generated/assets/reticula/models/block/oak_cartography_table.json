@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "minecraft:block/oak_planks",
+    "east": "reticula:block/oak_cartography_table_side3",
+    "north": "reticula:block/oak_cartography_table_side3",
+    "particle": "reticula:block/oak_cartography_table_side3",
+    "south": "reticula:block/oak_cartography_table_side1",
+    "up": "reticula:block/oak_cartography_table_top",
+    "west": "reticula:block/oak_cartography_table_side2"
+  }
+}

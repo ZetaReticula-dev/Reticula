@@ -1,0 +1,38 @@
+{
+  "parent": "reticula:story/casting_table",
+  "criteria": {
+    "metal_knife": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "reticula:copper_knife",
+              "reticula:iron_knife",
+              "reticula:steel_knife",
+              "reticula:golden_knife",
+              "reticula:diamond_knife",
+              "reticula:netherite_knife"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.metal_knife.description"
+    },
+    "icon": {
+      "id": "reticula:iron_knife"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.metal_knife.title"
+    }
+  },
+  "requirements": [
+    [
+      "metal_knife"
+    ]
+  ]
+}

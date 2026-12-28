@@ -1,0 +1,11 @@
+[
+  {
+    "type": "reticula:spawn_golem_from_carved_melon"
+  },
+  {
+    "type": "minecraft:equip_sulfur_cube"
+  },
+  {
+    "type": "minecraft:equip"
+  }
+]

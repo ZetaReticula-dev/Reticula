@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "reticula:softwood_log",
+  "result": {
+    "id": "reticula:softwood_log_stairs"
+  }
+}

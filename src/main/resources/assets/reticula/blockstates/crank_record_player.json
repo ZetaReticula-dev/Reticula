@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "reticula:block/crank_record_player"
+    },
+    "facing=east": {
+      "model": "reticula:block/crank_record_player",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "reticula:block/crank_record_player",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/crank_record_player",
+      "y": 270
+    }
+  }
+}

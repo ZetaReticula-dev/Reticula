@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.stone_tools.title",
+  "icon": "minecraft:stone_pickaxe",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "minecraft:stone_pickaxe",
+      "text": "guide.reticula.field.stone_tools.text"
+    }
+  ]
+}

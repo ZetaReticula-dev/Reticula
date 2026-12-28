@@ -1,0 +1,7 @@
+{
+  "type": "reticula:sawmill",
+  "ingredient": "minecraft:birch_log",
+  "result": {
+    "id": "reticula:birch_log_stairs"
+  }
+}

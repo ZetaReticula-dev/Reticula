@@ -1,0 +1,10 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 540,
+  "cast": "reticula:hammer_head_iron_cast",
+  "cooling_time": 231,
+  "metal": "netherite",
+  "result": {
+    "id": "reticula:netherite_hammer_head"
+  }
+}

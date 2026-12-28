@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "E": "minecraft:emerald",
+    "G": "minecraft:glass",
+    "O": "minecraft:obsidian"
+  },
+  "pattern": [
+    "OGO",
+    "GEG",
+    "OGO"
+  ],
+  "result": {
+    "id": "reticula:xp_tank"
+  }
+}

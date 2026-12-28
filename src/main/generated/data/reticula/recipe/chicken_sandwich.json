@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:cooked_chicken",
+    "reticula:tomato",
+    "#reticula:leafy_greens"
+  ],
+  "result": {
+    "id": "reticula:chicken_sandwich"
+  }
+}

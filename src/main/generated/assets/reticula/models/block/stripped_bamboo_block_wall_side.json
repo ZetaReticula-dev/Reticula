@@ -1,0 +1,7 @@
+{
+  "parent": "reticula:block/template_column_wall_side",
+  "textures": {
+    "end": "minecraft:block/stripped_bamboo_block_top",
+    "side": "minecraft:block/stripped_bamboo_block"
+  }
+}

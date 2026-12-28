@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_end_tablet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:end_tablet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:end_tablet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_end_tablet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:end_tablet"
+    ]
+  }
+}

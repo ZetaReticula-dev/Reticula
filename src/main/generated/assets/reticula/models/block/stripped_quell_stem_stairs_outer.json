@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "reticula:block/stripped_quell_stem_top",
+    "side": "reticula:block/stripped_quell_stem",
+    "top": "reticula:block/stripped_quell_stem_top"
+  }
+}

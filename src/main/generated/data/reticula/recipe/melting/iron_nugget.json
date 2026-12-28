@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 10,
+  "ingredient": "minecraft:iron_nugget",
+  "metal": "iron",
+  "time": 92
+}

@@ -1,0 +1,32 @@
+{
+  "values": [
+    "reticula:pickaxe_head_iron_cast",
+    "reticula:axe_head_iron_cast",
+    "reticula:shovel_head_iron_cast",
+    "reticula:hoe_head_iron_cast",
+    "reticula:sword_blade_iron_cast",
+    "reticula:sword_guard_iron_cast",
+    "reticula:spear_head_iron_cast",
+    "reticula:knife_blade_iron_cast",
+    "reticula:helmet_plate_iron_cast",
+    "reticula:chestplate_plate_iron_cast",
+    "reticula:leggings_plate_iron_cast",
+    "reticula:boots_plate_iron_cast",
+    "reticula:ingot_iron_cast",
+    "reticula:nugget_iron_cast",
+    "reticula:bottle_iron_cast",
+    "reticula:hammer_head_iron_cast",
+    "reticula:dolabra_head_iron_cast",
+    "reticula:netherite_pickaxe_head",
+    "reticula:netherite_axe_head",
+    "reticula:netherite_shovel_head",
+    "reticula:netherite_hoe_head",
+    "reticula:netherite_sword_blade",
+    "reticula:netherite_sword_guard",
+    "reticula:netherite_spear_head",
+    "reticula:netherite_knife_blade",
+    "reticula:netherite_hammer_head",
+    "reticula:netherite_dolabra_head",
+    "minecraft:netherite_ingot"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "guide.reticula.codex.ranged.title",
+  "icon": "minecraft:bow",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/power_5",
+        "reticula:infusing/punch_2",
+        "reticula:infusing/flame_1",
+        "reticula:infusing/infinity_1"
+      ],
+      "text": "guide.reticula.codex.ranged.text"
+    },
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:infusing/quick_charge_3",
+        "reticula:infusing/multishot_1",
+        "reticula:infusing/piercing_4"
+      ]
+    }
+  ]
+}

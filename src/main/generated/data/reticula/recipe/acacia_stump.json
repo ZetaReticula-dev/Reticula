@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "stump",
+  "key": {
+    "#": "minecraft:acacia_log"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "count": 3,
+    "id": "reticula:acacia_stump"
+  }
+}

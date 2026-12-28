@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:mackerel",
+          "weight": 35
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:herring",
+          "weight": 33
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:flounder",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:tuna",
+          "quality": 1,
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:swordfish",
+          "quality": 2,
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:anglerfish",
+          "quality": 2,
+          "weight": 3
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/deep_ocean"
+}

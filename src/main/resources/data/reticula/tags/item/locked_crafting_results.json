@@ -1,0 +1,30 @@
+{
+  "values": [
+    "#minecraft:planks",
+    "minecraft:crafting_table",
+    "reticula:spruce_crafting_table",
+    "reticula:birch_crafting_table",
+    "reticula:jungle_crafting_table",
+    "reticula:acacia_crafting_table",
+    "reticula:dark_oak_crafting_table",
+    "reticula:pale_oak_crafting_table",
+    "reticula:mangrove_crafting_table",
+    "reticula:bamboo_crafting_table",
+    "reticula:cherry_crafting_table",
+    "reticula:poplar_crafting_table",
+    "reticula:crimson_crafting_table",
+    "reticula:warped_crafting_table",
+    "reticula:hardwood_crafting_table",
+    "reticula:softwood_crafting_table",
+    "reticula:quell_crafting_table",
+    "reticula:thren_crafting_table",
+    "reticula:vesh_crafting_table",
+    "minecraft:stone_axe",
+    "minecraft:stone_pickaxe",
+    "minecraft:stone_shovel",
+    "minecraft:stone_hoe",
+    "minecraft:stone_sword",
+    "minecraft:stone_spear",
+    "minecraft:furnace"
+  ]
+}

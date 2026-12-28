@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mariner_tablet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:mariner_tablet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:mariner_tablet"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mariner_tablet"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:mariner_tablet"
+    ]
+  }
+}

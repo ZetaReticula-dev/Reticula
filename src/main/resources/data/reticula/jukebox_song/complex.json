@@ -1,0 +1,8 @@
+{
+  "comparator_output": 9,
+  "description": {
+    "translate": "jukebox_song.reticula.complex"
+  },
+  "length_in_seconds": 366.2,
+  "sound_event": "reticula:music_disc.complex"
+}

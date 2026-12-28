@@ -1,0 +1,756 @@
+{
+  "textures": {
+    "particle": "minecraft:entity/ghast/happy_ghast_baby",
+    "ghast": "minecraft:entity/ghast/happy_ghast_baby"
+  },
+  "elements": [
+    {
+      "name": "body",
+      "from": [
+        0,
+        8,
+        0
+      ],
+      "to": [
+        16,
+        24,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            4.0
+          ],
+          "texture": "#ghast"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            4.0
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            4.0,
+            4.0,
+            8.0,
+            8.0
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            4.0,
+            12.0,
+            8.0
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            12.0,
+            4.0,
+            16.0,
+            8.0
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "inner_body",
+      "from": [
+        0.5,
+        8.5,
+        0.5
+      ],
+      "to": [
+        15.5,
+        23.5,
+        15.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4.0,
+            8.0,
+            8.0,
+            12.0
+          ],
+          "texture": "#ghast"
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            12.0,
+            4.0,
+            16.0
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            4.0,
+            12.0,
+            8.0,
+            16.0
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            12.0,
+            12.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle0",
+      "from": [
+        10.75,
+        4,
+        12
+      ],
+      "to": [
+        12.75,
+        9,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle1",
+      "from": [
+        5.75,
+        2,
+        12
+      ],
+      "to": [
+        7.75,
+        9,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            2.25
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            2.25
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            2.25
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            2.25
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle2",
+      "from": [
+        0.75,
+        5,
+        12
+      ],
+      "to": [
+        2.75,
+        9,
+        14
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            1.5
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            1.5
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            1.5
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            1.5
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle3",
+      "from": [
+        13.25,
+        4,
+        7
+      ],
+      "to": [
+        15.25,
+        9,
+        9
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle4",
+      "from": [
+        8.25,
+        4,
+        7
+      ],
+      "to": [
+        10.25,
+        9,
+        9
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle5",
+      "from": [
+        3.25,
+        2,
+        7
+      ],
+      "to": [
+        5.25,
+        9,
+        9
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            2.25
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            2.25
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            2.25
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            2.25
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle6",
+      "from": [
+        10.75,
+        1,
+        2
+      ],
+      "to": [
+        12.75,
+        9,
+        4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            2.5
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            2.5
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            2.5
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            2.5
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle7",
+      "from": [
+        5.75,
+        1,
+        2
+      ],
+      "to": [
+        7.75,
+        9,
+        4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            2.5
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            2.5
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            2.5
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            2.5
+          ],
+          "texture": "#ghast"
+        }
+      }
+    },
+    {
+      "name": "tentacle8",
+      "from": [
+        0.75,
+        4,
+        2
+      ],
+      "to": [
+        2.75,
+        9,
+        4
+      ],
+      "faces": {
+        "down": {
+          "uv": [
+            1.0,
+            0.0,
+            1.5,
+            0.5
+          ],
+          "texture": "#ghast"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            0.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            0.5,
+            1.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            0.5,
+            1.5,
+            1.75
+          ],
+          "texture": "#ghast"
+        },
+        "north": {
+          "uv": [
+            1.5,
+            0.5,
+            2.0,
+            1.75
+          ],
+          "texture": "#ghast"
+        }
+      }
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -30,
+        0
+      ],
+      "translation": [
+        0,
+        -2.5,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        1,
+        0
+      ],
+      "scale": [
+        0.35,
+        0.35,
+        0.35
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        -2.5,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        9,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  }
+}

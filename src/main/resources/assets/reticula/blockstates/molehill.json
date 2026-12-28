@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "reticula:block/molehill",
+        "y": 0
+      },
+      {
+        "model": "reticula:block/molehill",
+        "y": 90
+      },
+      {
+        "model": "reticula:block/molehill",
+        "y": 180
+      },
+      {
+        "model": "reticula:block/molehill",
+        "y": 270
+      }
+    ]
+  }
+}

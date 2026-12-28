@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    "minecraft:glow_berries",
+    "minecraft:glow_berries",
+    "#reticula:leafy_greens",
+    "#reticula:leafy_greens",
+    "reticula:tomato"
+  ],
+  "result": {
+    "id": "reticula:glow_salad_feast"
+  }
+}

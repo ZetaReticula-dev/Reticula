@@ -1,0 +1,14 @@
+{
+  "type": "reticula:cooking",
+  "container": "minecraft:bowl",
+  "experience": 1.0,
+  "ingredients": [
+    "reticula:raw_pasta",
+    "minecraft:carrot",
+    "reticula:onion",
+    "minecraft:brown_mushroom"
+  ],
+  "result": {
+    "id": "reticula:vegetable_noodles"
+  }
+}

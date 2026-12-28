@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reticula:item/frozen_snowman_spawn_egg"
+  }
+}

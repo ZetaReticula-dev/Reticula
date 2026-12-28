@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:fishing",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "reticula:red_snapper",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:lionfish",
+          "weight": 35
+        },
+        {
+          "type": "minecraft:item",
+          "name": "reticula:swordfish",
+          "quality": 2,
+          "weight": 5
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reticula:gameplay/fishing/warm_ocean"
+}

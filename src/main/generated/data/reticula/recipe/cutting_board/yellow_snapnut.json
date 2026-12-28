@@ -1,0 +1,11 @@
+{
+  "type": "reticula:cutting_board",
+  "ingredient": "reticula:yellow_snapnut",
+  "results": [
+    {
+      "count": 2,
+      "id": "reticula:yellow_snapnut_shell"
+    }
+  ],
+  "tool": "#reticula:knives"
+}

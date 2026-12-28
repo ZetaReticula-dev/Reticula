@@ -1,0 +1,7 @@
+{
+  "type": "reticula:melting",
+  "amount": 360,
+  "ingredient": "reticula:iron_sabatons",
+  "metal": "iron",
+  "time": 553
+}

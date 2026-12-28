@@ -1,0 +1,18 @@
+{
+  "name": "guide.reticula.molten_glass.title",
+  "icon": "reticula:molten_glass_bucket",
+  "sort": 8,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:casting_basin/glass",
+        "reticula:casting_table/glass_pane",
+        "reticula:casting_table/glass_bottle",
+        "reticula:casting_table/red_stained_glass_pane",
+        "reticula:casting_table/reinforced_glass"
+      ],
+      "text": "guide.reticula.molten_glass.text"
+    }
+  ]
+}

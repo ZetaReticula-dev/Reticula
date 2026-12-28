@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.cooked_rice",
+  "icon": "reticula:cooked_rice",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:cooking/cooked_rice"
+      ],
+      "text": "guide.reticula.cook.cooked_rice"
+    }
+  ]
+}

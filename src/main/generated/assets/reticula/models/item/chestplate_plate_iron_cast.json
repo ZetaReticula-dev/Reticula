@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reticula:item/chestplate_plate_iron_cast"
+  }
+}

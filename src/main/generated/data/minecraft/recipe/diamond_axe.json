@@ -1,0 +1,16 @@
+{
+  "type": "reticula:crafting_shaped_upgrade",
+  "category": "equipment",
+  "key": {
+    "S": "reticula:steel_axe",
+    "X": "#minecraft:diamond_tool_materials"
+  },
+  "pattern": [
+    "XX",
+    "XS"
+  ],
+  "result": {
+    "id": "minecraft:diamond_axe"
+  },
+  "source": "reticula:steel_axe"
+}

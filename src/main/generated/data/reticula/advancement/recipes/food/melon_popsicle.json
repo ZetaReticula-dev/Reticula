@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_melon_juice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:melon_juice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:melon_popsicle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_melon_juice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:melon_popsicle"
+    ]
+  }
+}

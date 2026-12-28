@@ -1,0 +1,21 @@
+{
+  "feature": "reticula:overgrown_farm",
+  "placement": [
+    {
+      "type": "reticula:spaced",
+      "spacing": 11,
+      "separation": 5,
+      "salt": 71930411
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "WORLD_SURFACE_WG"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

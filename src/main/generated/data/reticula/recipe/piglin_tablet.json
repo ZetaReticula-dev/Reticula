@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "reticula:blank_tablet",
+    "L": "minecraft:lapis_lazuli",
+    "T": "reticula:piglin_tablet"
+  },
+  "pattern": [
+    "LLL",
+    "LTL",
+    "LBL"
+  ],
+  "result": {
+    "count": 2,
+    "id": "reticula:piglin_tablet"
+  }
+}

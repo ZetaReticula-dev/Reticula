@@ -1,0 +1,8 @@
+# Old name -> new name. A single name wins over a whole mod (:*).
+# When something moves here from Mostly Airtight, add its line in the same step:
+#   mostly_airtight:tin_ingot -> reticula:tin_ingot
+
+espresso_flavored:* -> reticula:*
+
+# Version 2.2.0 had this one. Its successor stays in Mostly Airtight.
+espresso_flavored:combustion_generator -> mostly_airtight:generator

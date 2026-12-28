@@ -1,0 +1,125 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "reticula:handle_wood",
+    "cases": [
+      {
+        "when": "minecraft:oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/oak"
+        }
+      },
+      {
+        "when": "minecraft:spruce",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/spruce"
+        }
+      },
+      {
+        "when": "minecraft:birch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/birch"
+        }
+      },
+      {
+        "when": "minecraft:jungle",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/jungle"
+        }
+      },
+      {
+        "when": "minecraft:acacia",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/acacia"
+        }
+      },
+      {
+        "when": "minecraft:dark_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/dark_oak"
+        }
+      },
+      {
+        "when": "minecraft:cherry",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/cherry"
+        }
+      },
+      {
+        "when": "minecraft:pale_oak",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/pale_oak"
+        }
+      },
+      {
+        "when": "minecraft:mangrove",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/mangrove"
+        }
+      },
+      {
+        "when": "minecraft:poplar",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/poplar"
+        }
+      },
+      {
+        "when": "reticula:hardwood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/hardwood"
+        }
+      },
+      {
+        "when": "reticula:softwood",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/softwood"
+        }
+      },
+      {
+        "when": "reticula:maple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/maple"
+        }
+      },
+      {
+        "when": "minecraft:bamboo",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/bamboo"
+        }
+      },
+      {
+        "when": "minecraft:crimson",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/crimson"
+        }
+      },
+      {
+        "when": "minecraft:warped",
+        "model": {
+          "type": "minecraft:model",
+          "model": "reticula:item/handled_tools/copper_axe/warped"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/copper_axe"
+    }
+  }
+}

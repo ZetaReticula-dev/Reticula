@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "reticula:block/jelly_strand"
+    },
+    "tip=true": {
+      "model": "reticula:block/jelly_strand_tip"
+    }
+  }
+}

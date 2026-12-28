@@ -1,0 +1,14 @@
+{
+  "name": "item.reticula.ham",
+  "icon": "reticula:ham",
+  "sort": 6,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipes": [
+        "reticula:ham"
+      ],
+      "text": "guide.reticula.cook.ham"
+    }
+  ]
+}

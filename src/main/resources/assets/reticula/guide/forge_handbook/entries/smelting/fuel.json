@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.fuel.title",
+  "icon": "minecraft:lava_bucket",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.fuel.text"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "reticula:casting_basin",
+  "amount": 810,
+  "cooling_time": 172,
+  "metal": "gold",
+  "result": {
+    "id": "minecraft:gold_block"
+  }
+}

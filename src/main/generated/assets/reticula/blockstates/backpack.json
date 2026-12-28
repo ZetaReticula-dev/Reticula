@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "reticula:block/backpack",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "reticula:block/backpack"
+    },
+    "facing=south": {
+      "model": "reticula:block/backpack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reticula:block/backpack",
+      "y": 270
+    }
+  }
+}
