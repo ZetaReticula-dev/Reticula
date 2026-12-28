@@ -1,0 +1,28 @@
+{
+	"variants": {
+		"axis=x,open=false": {
+			"model": "reticula:block/valve_shut",
+			"x": 90,
+			"y": 90
+		},
+		"axis=x,open=true": {
+			"model": "reticula:block/valve_open",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y,open=false": {
+			"model": "reticula:block/valve_shut"
+		},
+		"axis=y,open=true": {
+			"model": "reticula:block/valve_open"
+		},
+		"axis=z,open=false": {
+			"model": "reticula:block/valve_shut",
+			"x": 90
+		},
+		"axis=z,open=true": {
+			"model": "reticula:block/valve_open",
+			"x": 90
+		}
+	}
+}

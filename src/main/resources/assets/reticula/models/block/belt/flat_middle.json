@@ -1,0 +1,180 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"particle": "minecraft:block/dried_kelp_side",
+		"belt": "minecraft:block/dried_kelp_side",
+		"edge": "minecraft:block/dried_kelp_bottom",
+		"roller": "reticula:block/steel_block"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				10,
+				0
+			],
+			"to": [
+				15,
+				12,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						1.0,
+						0.0,
+						15.0,
+						16.0
+					],
+					"texture": "#belt"
+				},
+				"down": {
+					"uv": [
+						1.0,
+						0.0,
+						15.0,
+						16.0
+					],
+					"texture": "#edge"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						2.0
+					],
+					"texture": "#edge"
+				},
+				"west": {
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						2.0
+					],
+					"texture": "#edge"
+				}
+			}
+		},
+		{
+			"from": [
+				1,
+				4,
+				0
+			],
+			"to": [
+				15,
+				6,
+				16
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						1.0,
+						0.0,
+						15.0,
+						16.0
+					],
+					"texture": "#belt"
+				},
+				"up": {
+					"uv": [
+						1.0,
+						0.0,
+						15.0,
+						16.0
+					],
+					"texture": "#edge"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						10.0
+					],
+					"texture": "#edge"
+				},
+				"west": {
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						10.0
+					],
+					"texture": "#edge"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				6.5,
+				6.5
+			],
+			"to": [
+				16,
+				9.5,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.0,
+						6.5,
+						16.0,
+						9.5
+					],
+					"texture": "#roller"
+				},
+				"south": {
+					"uv": [
+						0.0,
+						6.5,
+						16.0,
+						9.5
+					],
+					"texture": "#roller"
+				},
+				"east": {
+					"uv": [
+						6.5,
+						6.5,
+						9.5,
+						9.5
+					],
+					"texture": "#roller"
+				},
+				"west": {
+					"uv": [
+						6.5,
+						6.5,
+						9.5,
+						9.5
+					],
+					"texture": "#roller"
+				},
+				"up": {
+					"uv": [
+						0.0,
+						6.5,
+						16.0,
+						9.5
+					],
+					"texture": "#roller"
+				},
+				"down": {
+					"uv": [
+						0.0,
+						6.5,
+						16.0,
+						9.5
+					],
+					"texture": "#roller"
+				}
+			}
+		}
+	]
+}

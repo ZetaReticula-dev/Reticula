@@ -1,0 +1,19 @@
+{
+	"machine": "arc_furnace",
+	"inputs": [
+		{
+			"items": "#c:gems/quartz",
+			"count": 4
+		},
+		{
+			"items": "#minecraft:coals"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:silicon",
+			"count": 4
+		}
+	],
+	"energy": 600
+}

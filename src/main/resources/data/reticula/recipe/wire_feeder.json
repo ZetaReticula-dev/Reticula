@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "#c:ingots/steel",
+		"G": "reticula:small_gear",
+		"W": "reticula:fine_copper_wire",
+		"C": "reticula:steel_casing"
+	},
+	"pattern": [
+		"SGS",
+		"WCW"
+	],
+	"result": {
+		"id": "reticula:wire_feeder"
+	}
+}

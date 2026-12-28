@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"T": "reticula:tube_circuit",
+		"C": "reticula:copper_coil",
+		"K": "reticula:steel_furnace_casing",
+		"P": "reticula:power_cable"
+	},
+	"pattern": [
+		" T ",
+		"CKC",
+		" P "
+	],
+	"result": {
+		"id": "reticula:steel_energy_hatch"
+	}
+}

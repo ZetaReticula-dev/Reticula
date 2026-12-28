@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#minecraft:planks",
+		"H": "reticula:shaft"
+	},
+	"pattern": [
+		"PPP",
+		"PHP",
+		"PPP"
+	],
+	"result": {
+		"id": "reticula:water_wheel"
+	}
+}

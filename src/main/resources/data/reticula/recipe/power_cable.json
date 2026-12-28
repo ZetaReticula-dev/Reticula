@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"W": "reticula:fine_copper_wire",
+		"R": "minecraft:redstone"
+	},
+	"pattern": [
+		"WWW",
+		" R ",
+		"WWW"
+	],
+	"result": {
+		"id": "reticula:power_cable",
+		"count": 6
+	}
+}

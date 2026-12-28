@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"I": "#c:ingots/copper"
+	},
+	"pattern": [
+		"I",
+		"I"
+	],
+	"result": {
+		"id": "reticula:copper_plate"
+	}
+}

@@ -1,5 +1,20 @@
 package usa.reticula;
 
+import usa.reticula.blocks.custom.motion.MotionBlockEntity;
+import usa.reticula.blocks.custom.belt.BeltBlockEntity;
+import usa.reticula.blocks.custom.belt.SplitterBlockEntity;
+import usa.reticula.blocks.custom.workshop.WorkshopBlockEntity;
+import usa.reticula.blocks.custom.electric.ElectricBlockEntity;
+import usa.reticula.blocks.custom.electric.ElectricMenu;
+import usa.reticula.blocks.custom.motion.client.MotionRenderer;
+import usa.reticula.blocks.custom.workshop.client.WorkshopRenderer;
+import usa.reticula.blocks.custom.electric.client.ElectricRenderer;
+import usa.reticula.blocks.custom.electric.client.ElectricScreen;
+import usa.reticula.blocks.custom.belt.client.BeltRenderer;
+import usa.reticula.blocks.custom.belt.client.SplitterRenderer;
+import usa.reticula.blocks.custom.blast_furnace.client.ElectricBlastFurnaceScreen;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.network.chat.Component;
 import java.util.List;
 
 import com.mojang.serialization.MapCodec;
@@ -113,6 +128,23 @@ import usa.reticula.menus.ReticulaMenus;
 public class ReticulaClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		// Each has to have the same name as its block entity type.
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("motion"),
+				(BlockEntityRendererProvider<MotionBlockEntity, MotionRenderer.State>) MotionRenderer::new);
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("workshop"),
+				(BlockEntityRendererProvider<WorkshopBlockEntity, WorkshopRenderer.State>) WorkshopRenderer::new);
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("electric"),
+				(BlockEntityRendererProvider<ElectricBlockEntity, ElectricRenderer.State>) ElectricRenderer::new);
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("belt"),
+				(BlockEntityRendererProvider<BeltBlockEntity, BeltRenderer.State>) BeltRenderer::new);
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("splitter"),
+				(BlockEntityRendererProvider<SplitterBlockEntity, SplitterRenderer.State>) SplitterRenderer::new);
+		WorkshopRenderer.registerModels();
+		ElectricRenderer.registerModels();
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ReticulaMenus.ELECTRIC_BLAST_FURNACE,
+				ElectricBlastFurnaceScreen::new);
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ReticulaMenus.WINDER, electricScreen());
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ReticulaMenus.ASSEMBLER, electricScreen());
 		// Renderers and screens are client registries since 26.4; Fabric defers their freeze until after client init.
 		final WritableRegistry<BlockEntityRendererProvider<?, ?>> blockEntityRenderers =
 				(WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
@@ -357,5 +389,18 @@ public class ReticulaClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STARTED.register(client -> client.getTextureManager()
 				.registerProvider(TropicalSlimeRenderer.TEXTURE, tropicalSlimeTexture));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> tropicalSlimeTexture.tick());
+	}
+
+	/**
+	 * A new object for every menu. {@code ElectricScreen::new} is the same one each time it's asked for, and Minecraft won't register that twice:
+	 * the game doesn't start.
+	 */
+	private static MenuScreens.ScreenConstructor<ElectricMenu, ElectricScreen> electricScreen() {
+		return new MenuScreens.ScreenConstructor<>() {
+			@Override
+			public ElectricScreen create(final ElectricMenu menu, final Inventory inventory, final Component title) {
+				return new ElectricScreen(menu, inventory, title);
+			}
+		};
 	}
 }

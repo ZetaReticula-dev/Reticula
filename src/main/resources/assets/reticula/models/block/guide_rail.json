@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"side": "reticula:block/guide_rail",
+		"end": "reticula:block/steel_casing"
+	}
+}

@@ -1,5 +1,23 @@
 package usa.reticula.blocks;
 
+import usa.reticula.blocks.custom.motion.MotionBlockEntity;
+import usa.reticula.blocks.custom.power.BatteryBlockEntity;
+import usa.reticula.blocks.custom.power.InstrumentBlockEntity;
+import usa.reticula.blocks.custom.belt.BeltBlock;
+import usa.reticula.blocks.custom.belt.BeltBlockEntity;
+import usa.reticula.blocks.custom.belt.ExtractorBlockEntity;
+import usa.reticula.blocks.custom.belt.SplitterBlockEntity;
+import usa.reticula.blocks.custom.belt.BeltStorage;
+import usa.reticula.blocks.custom.workshop.WorkshopBlockEntity;
+import usa.reticula.blocks.custom.electric.ElectricBlockEntity;
+import usa.reticula.blocks.custom.blast_furnace.ElectricBlastFurnaceBlockEntity;
+import usa.reticula.blocks.custom.blast_furnace.FurnaceHatchBlockEntity;
+import usa.reticula.blocks.custom.blast_furnace.EnergyHatchBlockEntity;
+import usa.reticula.blocks.custom.machine.ItemHatchBlockEntity;
+import usa.reticula.blocks.custom.machine.MachineBlockEntity;
+import net.minecraft.core.Direction;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -42,6 +60,32 @@ import usa.reticula.blocks.custom.fluid_tank.FluidTankBlockEntity;
 import usa.reticula.blocks.custom.xp_tank.XpTankBlockEntity;
 
 public class ReticulaBlockEntities {
+	public static final BlockEntityType<MotionBlockEntity> MOTION = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("motion"),
+			new BlockEntityType<>(MotionBlockEntity::new, Set.of(ReticulaBlocks.SHAFT, ReticulaBlocks.SMALL_GEAR, ReticulaBlocks.LARGE_GEAR, ReticulaBlocks.FLYWHEEL, ReticulaBlocks.HAND_CRANK, ReticulaBlocks.WATER_WHEEL, ReticulaBlocks.WINDMILL, ReticulaBlocks.DYNAMO, ReticulaBlocks.MOTOR, ReticulaBlocks.SHAFT_BEARING)));
+	public static final BlockEntityType<InstrumentBlockEntity> INSTRUMENT = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("instrument"),
+			new BlockEntityType<>(InstrumentBlockEntity::new, Set.of(ReticulaBlocks.METER)));
+	public static final BlockEntityType<BatteryBlockEntity> BATTERY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("battery"),
+			new BlockEntityType<>(BatteryBlockEntity::new, Set.of(ReticulaBlocks.BATTERY)));
+	public static final BlockEntityType<WorkshopBlockEntity> WORKSHOP = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("workshop"),
+			new BlockEntityType<>(WorkshopBlockEntity::new, Set.of(ReticulaBlocks.CRUSHER, ReticulaBlocks.WASHER, ReticulaBlocks.PRESS, ReticulaBlocks.LATHE, ReticulaBlocks.WIRE_MILL)));
+	public static final BlockEntityType<ElectricBlockEntity> ELECTRIC = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("electric"),
+			new BlockEntityType<>(ElectricBlockEntity::new, Set.of(ReticulaBlocks.WINDER, ReticulaBlocks.ASSEMBLER)));
+	public static final BlockEntityType<MachineBlockEntity> MACHINE_CONTROLS = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("machine_controls"),
+			new BlockEntityType<>(MachineBlockEntity::new, Set.of(ReticulaBlocks.MACHINE_CONTROLS)));
+	public static final BlockEntityType<ItemHatchBlockEntity> ITEM_HATCH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("item_hatch"),
+			new BlockEntityType<>(ItemHatchBlockEntity::new, Set.of(ReticulaBlocks.ITEM_HATCH, ReticulaBlocks.SCRAP_HATCH)));
+	public static final BlockEntityType<ElectricBlastFurnaceBlockEntity> ELECTRIC_BLAST_FURNACE = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("electric_blast_furnace"),
+			new BlockEntityType<>(ElectricBlastFurnaceBlockEntity::new, Set.of(ReticulaBlocks.STEEL_ELECTRIC_BLAST_FURNACE)));
+	public static final BlockEntityType<FurnaceHatchBlockEntity> FURNACE_HATCH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("furnace_hatch"),
+			new BlockEntityType<>(FurnaceHatchBlockEntity::new, Set.of(ReticulaBlocks.STEEL_INPUT_HATCH, ReticulaBlocks.STEEL_OUTPUT_HATCH)));
+	public static final BlockEntityType<EnergyHatchBlockEntity> ENERGY_HATCH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("energy_hatch"),
+			new BlockEntityType<>(EnergyHatchBlockEntity::new, Set.of(ReticulaBlocks.STEEL_ENERGY_HATCH)));
+	public static final BlockEntityType<BeltBlockEntity> BELT = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("belt"),
+			new BlockEntityType<>(BeltBlockEntity::new, Set.of(ReticulaBlocks.BELT)));
+	public static final BlockEntityType<ExtractorBlockEntity> EXTRACTOR = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("extractor"),
+			new BlockEntityType<>(ExtractorBlockEntity::new, Set.of(ReticulaBlocks.EXTRACTOR)));
+	public static final BlockEntityType<SplitterBlockEntity> SPLITTER = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reticula.id("splitter"),
+			new BlockEntityType<>(SplitterBlockEntity::new, Set.of(ReticulaBlocks.SPLITTER)));
 	public static final BlockEntityType<ReticulaChestBlockEntity> CHEST;
 
 	public static final BlockEntityType<StatueBlockEntity> STATUE;
@@ -193,6 +237,11 @@ public class ReticulaBlockEntities {
 	}
 
 	public static void bootstrap() {
+		// Without this, pipes of other mods would go through what hoppers use, which can't take anything back.
+		ItemStorage.SIDED.registerForBlocks((level, pos, state, blockEntity, side) -> {
+			final BeltBlockEntity belt = side == Direction.UP ? BeltBlock.belt(level, pos, state) : null;
+			return belt == null ? Storage.empty() : new BeltStorage(belt, BeltBlock.middle(level, pos, state));
+		}, ReticulaBlocks.BELT);
 		FluidStorage.SIDED.registerForBlockEntity((tank, side) -> tank.controller().fluidStorage(), FLUID_TANK);
 		ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> {
 			if (blockEntity instanceof final FluidTankBlockEntity tank) {

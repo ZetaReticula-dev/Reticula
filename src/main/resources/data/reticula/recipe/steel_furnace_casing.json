@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#c:plates/steel",
+		"R": "#c:rods/steel"
+	},
+	"pattern": [
+		"PRP",
+		"R R",
+		"PRP"
+	],
+	"result": {
+		"id": "reticula:steel_furnace_casing",
+		"count": 4
+	}
+}

@@ -1,0 +1,7 @@
+{
+	"type": "reticula:melting",
+	"amount": 360,
+	"ingredient": "reticula:steel_frame",
+	"metal": "steel",
+	"time": 544
+}

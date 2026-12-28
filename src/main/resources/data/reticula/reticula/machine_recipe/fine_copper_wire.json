@@ -1,0 +1,15 @@
+{
+	"machine": "coil_winder",
+	"inputs": [
+		{
+			"items": "#c:ingots/copper"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:fine_copper_wire",
+			"count": 4
+		}
+	],
+	"energy": 15
+}

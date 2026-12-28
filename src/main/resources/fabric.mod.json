@@ -19,7 +19,10 @@
 			"usa.reticula.ReticulaDataGenerator"
 		],
 		"jei_mod_plugin": [
-			"usa.reticula.compat.jei.ReticulaJeiPlugin"
+			"usa.reticula.compat.jei.ReticulaJeiPlugin",
+      "usa.reticula.compat.jei.WorkshopPlugin",
+      "usa.reticula.compat.jei.ElectricPlugin",
+      "usa.reticula.compat.jei.ElectricBlastingPlugin"
 		]
 	},
 	"accessWidener": "reticula.classtweaker",

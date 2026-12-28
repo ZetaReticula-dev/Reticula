@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"end": "reticula:block/valve_end",
+		"side": "reticula:block/valve_side_shut"
+	}
+}

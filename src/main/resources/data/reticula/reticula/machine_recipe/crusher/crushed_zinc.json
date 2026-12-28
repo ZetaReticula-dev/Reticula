@@ -1,0 +1,18 @@
+{
+	"machine": "crusher",
+	"inputs": [
+		{
+			"items": "#reticula:crushable/zinc"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:crushed_zinc"
+		},
+		{
+			"id": "reticula:crushed_zinc",
+			"chance": 0.5
+		}
+	],
+	"energy": 40
+}

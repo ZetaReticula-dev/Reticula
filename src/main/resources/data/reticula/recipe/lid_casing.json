@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"C": "reticula:steel_casing"
+	},
+	"pattern": [
+		"CCC"
+	],
+	"result": {
+		"id": "reticula:lid_casing",
+		"count": 3
+	}
+}

@@ -1,0 +1,11 @@
+{
+	"type": "reticula:melting",
+	"amount": 90,
+	"ingredient": [
+		"reticula:crushed_zinc",
+		"reticula:clean_zinc"
+	],
+	"metal": "reticula:zinc",
+	"ore": true,
+	"time": 82
+}

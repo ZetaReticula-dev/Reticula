@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#c:plates/copper"
+	},
+	"pattern": [
+		"PPP"
+	],
+	"result": {
+		"id": "reticula:copper_bar",
+		"count": 3
+	}
+}

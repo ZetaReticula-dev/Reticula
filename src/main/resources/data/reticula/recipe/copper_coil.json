@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"W": "reticula:fine_copper_wire",
+		"R": "#c:rods/iron"
+	},
+	"pattern": [
+		"WWW",
+		"WRW",
+		"WWW"
+	],
+	"result": {
+		"id": "reticula:copper_coil"
+	}
+}

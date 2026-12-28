@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#minecraft:planks",
+		"H": "reticula:shaft"
+	},
+	"pattern": [
+		" P ",
+		"PHP",
+		" P "
+	],
+	"result": {
+		"id": "reticula:small_gear"
+	}
+}

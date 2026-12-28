@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"L": "minecraft:lever",
+		"H": "reticula:shaft",
+		"I": "minecraft:iron_ingot"
+	},
+	"pattern": [
+		" L ",
+		"HIH"
+	],
+	"result": {
+		"id": "reticula:clutch"
+	}
+}

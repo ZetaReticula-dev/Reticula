@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"H": "minecraft:hopper",
+		"K": "reticula:steel_furnace_casing"
+	},
+	"pattern": [
+		"K",
+		"H"
+	],
+	"result": {
+		"id": "reticula:steel_output_hatch"
+	}
+}

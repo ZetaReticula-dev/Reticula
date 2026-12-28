@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/orientable",
+	"textures": {
+		"front": "reticula:block/furnace_door_front",
+		"side": "reticula:block/steel_casing",
+		"top": "reticula:block/steel_casing"
+	}
+}

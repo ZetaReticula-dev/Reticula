@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "reticula:block/motor_side",
+		"north": "reticula:block/shaft_socket",
+		"south": "reticula:block/motor_side",
+		"east": "reticula:block/motor_side",
+		"west": "reticula:block/motor_side",
+		"up": "reticula:block/motor_side",
+		"down": "reticula:block/motor_side"
+	}
+}

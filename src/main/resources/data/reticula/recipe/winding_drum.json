@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"I": "minecraft:iron_ingot",
+		"H": "reticula:shaft"
+	},
+	"pattern": [
+		" I ",
+		"IHI",
+		" I "
+	],
+	"result": {
+		"id": "reticula:winding_drum"
+	}
+}

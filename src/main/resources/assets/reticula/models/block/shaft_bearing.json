@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "reticula:block/steel_casing",
+		"north": "reticula:block/shaft_bearing_front",
+		"south": "reticula:block/steel_casing",
+		"east": "reticula:block/steel_casing",
+		"west": "reticula:block/steel_casing",
+		"up": "reticula:block/steel_casing",
+		"down": "reticula:block/steel_casing"
+	}
+}

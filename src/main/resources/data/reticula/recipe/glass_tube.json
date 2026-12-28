@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": "minecraft:glass_pane",
+		"W": "reticula:fine_copper_wire"
+	},
+	"pattern": [
+		"GGG",
+		" W "
+	],
+	"result": {
+		"id": "reticula:glass_tube",
+		"count": 2
+	}
+}

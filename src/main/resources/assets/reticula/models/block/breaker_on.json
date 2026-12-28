@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"end": "reticula:block/power_cut_end",
+		"side": "reticula:block/breaker_side_on"
+	}
+}

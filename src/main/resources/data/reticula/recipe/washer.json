@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": "reticula:bronze_gear",
+		"P": "reticula:copper_plate",
+		"R": "reticula:iron_rod",
+		"B": "minecraft:barrel",
+		"F": "reticula:steel_frame"
+	},
+	"pattern": [
+		"PGP",
+		"RBR",
+		" F "
+	],
+	"result": {
+		"id": "reticula:washer"
+	}
+}

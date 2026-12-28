@@ -1,0 +1,15 @@
+{
+	"machine": "lathe",
+	"inputs": [
+		{
+			"items": "#c:ingots/steel"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:steel_rod",
+			"count": 2
+		}
+	],
+	"energy": 40
+}

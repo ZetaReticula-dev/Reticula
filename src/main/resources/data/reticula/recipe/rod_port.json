@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#c:plates/copper",
+		"L": "reticula:lid_casing"
+	},
+	"pattern": [
+		" P ",
+		"PLP",
+		" P "
+	],
+	"result": {
+		"id": "reticula:rod_port"
+	}
+}

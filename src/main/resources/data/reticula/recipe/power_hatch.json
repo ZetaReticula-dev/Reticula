@@ -1,0 +1,15 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"T": "reticula:power_cable",
+		"C": "reticula:steel_casing"
+	},
+	"pattern": [
+		"T",
+		"C"
+	],
+	"result": {
+		"id": "reticula:power_hatch"
+	}
+}

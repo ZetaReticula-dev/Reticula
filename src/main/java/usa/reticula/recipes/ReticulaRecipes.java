@@ -1,5 +1,6 @@
 package usa.reticula.recipes;
 
+import usa.reticula.blocks.custom.blast_furnace.ElectricBlastingRecipe;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 
 import net.minecraft.core.Registry;
@@ -32,6 +33,7 @@ public final class ReticulaRecipes {
 	public static final RecipeType<SawmillRecipe> SAWMILL = registerType("sawmill");
 	public static final RecipeType<InfusingRecipe> INFUSING = registerType("infusing");
 	public static final RecipeType<ClaySmeltingRecipe> CLAY_SMELTING = registerType("clay_smelting");
+	public static final RecipeType<ElectricBlastingRecipe> ELECTRIC_BLASTING = registerType("electric_blasting");
 
 	static {
 		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Reticula.id("infusing"), InfusingRecipe.SERIALIZER);
@@ -76,6 +78,9 @@ public final class ReticulaRecipes {
 	}
 
 	public static void bootstrap() {
+		Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Reticula.id("electric_blasting"), ElectricBlastingRecipe.SERIALIZER);
+		// The furnace looks recipes up through the synchronized set, and recipe viewers need them on the client.
+		RecipeSynchronization.synchronizeRecipeSerializer(ElectricBlastingRecipe.SERIALIZER);
 	}
 
 	private ReticulaRecipes() {

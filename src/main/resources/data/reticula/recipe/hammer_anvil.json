@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "#c:ingots/steel",
+		"B": "minecraft:iron_block",
+		"C": "reticula:steel_casing"
+	},
+	"pattern": [
+		"SBS",
+		"SCS"
+	],
+	"result": {
+		"id": "reticula:hammer_anvil",
+		"count": 3
+	}
+}

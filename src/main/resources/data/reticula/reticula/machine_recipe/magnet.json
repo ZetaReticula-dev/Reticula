@@ -1,0 +1,25 @@
+{
+	"machine": [
+		"winder",
+		"coil_winder"
+	],
+	"inputs": [
+		{
+			"items": "reticula:fine_copper_wire",
+			"count": 4
+		},
+		{
+			"items": "#c:rods/iron"
+		},
+		{
+			"items": "minecraft:redstone",
+			"count": 4
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:magnet"
+		}
+	],
+	"energy": 60
+}

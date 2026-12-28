@@ -1,0 +1,19 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "#c:ingots/steel",
+		"G": "minecraft:glass_pane",
+		"R": "minecraft:redstone",
+		"C": "reticula:steel_casing",
+		"P": "reticula:power_cable"
+	},
+	"pattern": [
+		"SGS",
+		"RCR",
+		"SPS"
+	],
+	"result": {
+		"id": "reticula:machine_controls"
+	}
+}

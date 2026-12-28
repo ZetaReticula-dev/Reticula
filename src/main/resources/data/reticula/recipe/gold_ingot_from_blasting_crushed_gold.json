@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 200,
+	"experience": 1.0,
+	"group": "gold_ingot",
+	"ingredient": [
+		"reticula:crushed_gold",
+		"reticula:clean_gold"
+	],
+	"result": {
+		"id": "minecraft:gold_ingot"
+	}
+}

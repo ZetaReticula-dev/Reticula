@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"bottom": "reticula:block/steel_casing",
+		"side": "reticula:block/hammer_anvil_side",
+		"top": "reticula:block/hammer_anvil_top"
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"variants": {
+		"axis=x,on=false": {
+			"model": "reticula:block/breaker_off",
+			"x": 90,
+			"y": 90
+		},
+		"axis=x,on=true": {
+			"model": "reticula:block/breaker_on",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y,on=false": {
+			"model": "reticula:block/breaker_off"
+		},
+		"axis=y,on=true": {
+			"model": "reticula:block/breaker_on"
+		},
+		"axis=z,on=false": {
+			"model": "reticula:block/breaker_off",
+			"x": 90
+		},
+		"axis=z,on=true": {
+			"model": "reticula:block/breaker_on",
+			"x": 90
+		}
+	}
+}

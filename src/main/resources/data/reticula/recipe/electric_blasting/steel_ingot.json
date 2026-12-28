@@ -1,0 +1,17 @@
+{
+  "type": "reticula:electric_blasting",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "#reticula:steel_carburizers"
+    }
+  ],
+  "result": {
+    "id": "reticula:steel_ingot"
+  },
+  "temperature": 1600,
+  "time": 200,
+  "kilowatts": 10.0
+}

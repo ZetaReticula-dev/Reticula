@@ -1,0 +1,28 @@
+{
+	"variants": {
+		"axis=x,on=false": {
+			"model": "reticula:block/clutch_off",
+			"x": 90,
+			"y": 90
+		},
+		"axis=x,on=true": {
+			"model": "reticula:block/clutch_on",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y,on=false": {
+			"model": "reticula:block/clutch_off"
+		},
+		"axis=y,on=true": {
+			"model": "reticula:block/clutch_on"
+		},
+		"axis=z,on=false": {
+			"model": "reticula:block/clutch_off",
+			"x": 90
+		},
+		"axis=z,on=true": {
+			"model": "reticula:block/clutch_on",
+			"x": 90
+		}
+	}
+}

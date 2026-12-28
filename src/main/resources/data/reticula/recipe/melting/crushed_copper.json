@@ -1,0 +1,11 @@
+{
+	"type": "reticula:melting",
+	"amount": 90,
+	"ingredient": [
+		"reticula:crushed_copper",
+		"reticula:clean_copper"
+	],
+	"metal": "copper",
+	"ore": true,
+	"time": 200
+}

@@ -1,0 +1,45 @@
+{
+	"variants": {
+		"facing=down,turning=false": {
+			"model": "reticula:block/hand_crank",
+			"x": 90
+		},
+		"facing=up,turning=false": {
+			"model": "reticula:block/hand_crank",
+			"x": 270
+		},
+		"facing=north,turning=false": {
+			"model": "reticula:block/hand_crank"
+		},
+		"facing=east,turning=false": {
+			"model": "reticula:block/hand_crank",
+			"y": 90
+		},
+		"facing=south,turning=false": {
+			"model": "reticula:block/hand_crank",
+			"y": 180
+		},
+		"facing=west,turning=false": {
+			"model": "reticula:block/hand_crank",
+			"y": 270
+		},
+		"facing=down,turning=true": {
+			"model": "reticula:block/turning_wood"
+		},
+		"facing=up,turning=true": {
+			"model": "reticula:block/turning_wood"
+		},
+		"facing=north,turning=true": {
+			"model": "reticula:block/turning_wood"
+		},
+		"facing=east,turning=true": {
+			"model": "reticula:block/turning_wood"
+		},
+		"facing=south,turning=true": {
+			"model": "reticula:block/turning_wood"
+		},
+		"facing=west,turning=true": {
+			"model": "reticula:block/turning_wood"
+		}
+	}
+}

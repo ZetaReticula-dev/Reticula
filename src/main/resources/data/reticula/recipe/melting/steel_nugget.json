@@ -1,0 +1,7 @@
+{
+	"type": "reticula:melting",
+	"amount": 10,
+	"ingredient": "reticula:steel_nugget",
+	"metal": "steel",
+	"time": 91
+}

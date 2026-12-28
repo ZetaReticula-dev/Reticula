@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_crushed_nickel": {
+			"conditions": {
+				"items": [
+					{
+						"items": "reticula:crushed_nickel"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "reticula:nickel_ingot_from_smelting_crushed_nickel"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_crushed_nickel"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"reticula:nickel_ingot_from_smelting_crushed_nickel"
+		]
+	}
+}

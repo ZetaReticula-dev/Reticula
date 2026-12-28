@@ -1,0 +1,18 @@
+{
+	"machine": "crusher",
+	"inputs": [
+		{
+			"items": "#reticula:crushable/iron"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:crushed_iron"
+		},
+		{
+			"id": "reticula:crushed_iron",
+			"chance": 0.5
+		}
+	],
+	"energy": 40
+}

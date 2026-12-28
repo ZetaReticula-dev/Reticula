@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"lit=false": {
+			"model": "reticula:block/cupronickel_heating_coil"
+		},
+		"lit=true": {
+			"model": "reticula:block/cupronickel_heating_coil_on"
+		}
+	}
+}

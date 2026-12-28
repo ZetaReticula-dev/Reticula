@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "reticula:block/guide_rail",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y": {
+			"model": "reticula:block/guide_rail"
+		},
+		"axis=z": {
+			"model": "reticula:block/guide_rail",
+			"x": 90
+		}
+	}
+}

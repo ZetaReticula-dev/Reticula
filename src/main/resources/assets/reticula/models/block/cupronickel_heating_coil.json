@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"side": "reticula:block/cupronickel_heating_coil",
+		"end": "reticula:block/cupronickel_heating_coil_top"
+	}
+}

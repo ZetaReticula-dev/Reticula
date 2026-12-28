@@ -1,0 +1,145 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"all": "reticula:block/press",
+		"particle": "reticula:block/workshop_brass"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				10.9,
+				7
+			],
+			"to": [
+				10,
+				15.9,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7.5,
+						7.25,
+						8.5,
+						8.5
+					],
+					"texture": "#all"
+				},
+				"south": {
+					"uv": [
+						7.5,
+						7.25,
+						8.5,
+						8.5
+					],
+					"texture": "#all"
+				},
+				"east": {
+					"uv": [
+						7.5,
+						7.25,
+						8.5,
+						8.5
+					],
+					"texture": "#all"
+				},
+				"west": {
+					"uv": [
+						7.5,
+						7.25,
+						8.5,
+						8.5
+					],
+					"texture": "#all"
+				},
+				"up": {
+					"uv": [
+						11.5,
+						7.25,
+						12.5,
+						8.25
+					],
+					"texture": "#all"
+				},
+				"down": {
+					"uv": [
+						11.5,
+						7.25,
+						12.5,
+						8.25
+					],
+					"texture": "#all"
+				}
+			}
+		},
+		{
+			"from": [
+				4,
+				8,
+				5
+			],
+			"to": [
+				12,
+				11,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.0,
+						10.5,
+						5.0,
+						11.25
+					],
+					"texture": "#all"
+				},
+				"south": {
+					"uv": [
+						3.0,
+						10.5,
+						5.0,
+						11.25
+					],
+					"texture": "#all"
+				},
+				"east": {
+					"uv": [
+						3.0,
+						10.5,
+						5.0,
+						11.25
+					],
+					"texture": "#all"
+				},
+				"west": {
+					"uv": [
+						3.0,
+						10.5,
+						5.0,
+						11.25
+					],
+					"texture": "#all"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						7.25,
+						7.5,
+						9.25
+					],
+					"texture": "#all"
+				},
+				"down": {
+					"uv": [
+						3.5,
+						7.25,
+						5.5,
+						9.25
+					],
+					"texture": "#all"
+				}
+			}
+		}
+	]
+}

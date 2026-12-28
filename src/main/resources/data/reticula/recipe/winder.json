@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"C": "reticula:copper_coil",
+		"G": "#c:gears/bronze",
+		"P": "#c:plates/steel",
+		"F": "reticula:steel_frame"
+	},
+	"pattern": [
+		"CGC",
+		"PFP"
+	],
+	"result": {
+		"id": "reticula:winder"
+	}
+}

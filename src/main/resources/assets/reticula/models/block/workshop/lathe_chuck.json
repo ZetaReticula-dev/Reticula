@@ -1,0 +1,77 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"all": "reticula:block/lathe",
+		"particle": "reticula:block/workshop_brass"
+	},
+	"elements": [
+		{
+			"from": [
+				4,
+				8,
+				5
+			],
+			"to": [
+				6,
+				14,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.75,
+						3.0,
+						15.25,
+						4.5
+					],
+					"texture": "#all"
+				},
+				"south": {
+					"uv": [
+						14.75,
+						3.0,
+						15.25,
+						4.5
+					],
+					"texture": "#all"
+				},
+				"east": {
+					"uv": [
+						8.25,
+						3.0,
+						9.75,
+						4.5
+					],
+					"texture": "#all"
+				},
+				"west": {
+					"uv": [
+						9.75,
+						3.0,
+						11.25,
+						4.5
+					],
+					"texture": "#all"
+				},
+				"up": {
+					"uv": [
+						14.75,
+						3.0,
+						15.25,
+						4.5
+					],
+					"texture": "#all"
+				},
+				"down": {
+					"uv": [
+						14.75,
+						3.0,
+						15.25,
+						4.5
+					],
+					"texture": "#all"
+				}
+			}
+		}
+	]
+}

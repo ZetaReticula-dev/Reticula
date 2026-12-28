@@ -1,0 +1,663 @@
+{
+	"multipart": [
+		{
+			"when": {
+				"facing": "north"
+			},
+			"apply": {
+				"model": "reticula:block/meter"
+			}
+		},
+		{
+			"when": {
+				"facing": "east"
+			},
+			"apply": {
+				"model": "reticula:block/meter",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south"
+			},
+			"apply": {
+				"model": "reticula:block/meter",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west"
+			},
+			"apply": {
+				"model": "reticula:block/meter",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "0"
+			},
+			"apply": {
+				"model": "reticula:block/needle_0"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "1"
+			},
+			"apply": {
+				"model": "reticula:block/needle_1"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "2"
+			},
+			"apply": {
+				"model": "reticula:block/needle_2"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "3"
+			},
+			"apply": {
+				"model": "reticula:block/needle_3"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "4"
+			},
+			"apply": {
+				"model": "reticula:block/needle_4"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "5"
+			},
+			"apply": {
+				"model": "reticula:block/needle_5"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "6"
+			},
+			"apply": {
+				"model": "reticula:block/needle_6"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "7"
+			},
+			"apply": {
+				"model": "reticula:block/needle_7"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "8"
+			},
+			"apply": {
+				"model": "reticula:block/needle_8"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "9"
+			},
+			"apply": {
+				"model": "reticula:block/needle_9"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "10"
+			},
+			"apply": {
+				"model": "reticula:block/needle_10"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "11"
+			},
+			"apply": {
+				"model": "reticula:block/needle_11"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "12"
+			},
+			"apply": {
+				"model": "reticula:block/needle_12"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "13"
+			},
+			"apply": {
+				"model": "reticula:block/needle_13"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "14"
+			},
+			"apply": {
+				"model": "reticula:block/needle_14"
+			}
+		},
+		{
+			"when": {
+				"facing": "north",
+				"needle": "15"
+			},
+			"apply": {
+				"model": "reticula:block/needle_15"
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "0"
+			},
+			"apply": {
+				"model": "reticula:block/needle_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "1"
+			},
+			"apply": {
+				"model": "reticula:block/needle_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "2"
+			},
+			"apply": {
+				"model": "reticula:block/needle_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "3"
+			},
+			"apply": {
+				"model": "reticula:block/needle_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "4"
+			},
+			"apply": {
+				"model": "reticula:block/needle_4",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "5"
+			},
+			"apply": {
+				"model": "reticula:block/needle_5",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "6"
+			},
+			"apply": {
+				"model": "reticula:block/needle_6",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "7"
+			},
+			"apply": {
+				"model": "reticula:block/needle_7",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "8"
+			},
+			"apply": {
+				"model": "reticula:block/needle_8",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "9"
+			},
+			"apply": {
+				"model": "reticula:block/needle_9",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "10"
+			},
+			"apply": {
+				"model": "reticula:block/needle_10",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "11"
+			},
+			"apply": {
+				"model": "reticula:block/needle_11",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "12"
+			},
+			"apply": {
+				"model": "reticula:block/needle_12",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "13"
+			},
+			"apply": {
+				"model": "reticula:block/needle_13",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "14"
+			},
+			"apply": {
+				"model": "reticula:block/needle_14",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "east",
+				"needle": "15"
+			},
+			"apply": {
+				"model": "reticula:block/needle_15",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "0"
+			},
+			"apply": {
+				"model": "reticula:block/needle_0",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "1"
+			},
+			"apply": {
+				"model": "reticula:block/needle_1",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "2"
+			},
+			"apply": {
+				"model": "reticula:block/needle_2",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "3"
+			},
+			"apply": {
+				"model": "reticula:block/needle_3",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "4"
+			},
+			"apply": {
+				"model": "reticula:block/needle_4",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "5"
+			},
+			"apply": {
+				"model": "reticula:block/needle_5",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "6"
+			},
+			"apply": {
+				"model": "reticula:block/needle_6",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "7"
+			},
+			"apply": {
+				"model": "reticula:block/needle_7",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "8"
+			},
+			"apply": {
+				"model": "reticula:block/needle_8",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "9"
+			},
+			"apply": {
+				"model": "reticula:block/needle_9",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "10"
+			},
+			"apply": {
+				"model": "reticula:block/needle_10",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "11"
+			},
+			"apply": {
+				"model": "reticula:block/needle_11",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "12"
+			},
+			"apply": {
+				"model": "reticula:block/needle_12",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "13"
+			},
+			"apply": {
+				"model": "reticula:block/needle_13",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "14"
+			},
+			"apply": {
+				"model": "reticula:block/needle_14",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "south",
+				"needle": "15"
+			},
+			"apply": {
+				"model": "reticula:block/needle_15",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "0"
+			},
+			"apply": {
+				"model": "reticula:block/needle_0",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "1"
+			},
+			"apply": {
+				"model": "reticula:block/needle_1",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "2"
+			},
+			"apply": {
+				"model": "reticula:block/needle_2",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "3"
+			},
+			"apply": {
+				"model": "reticula:block/needle_3",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "4"
+			},
+			"apply": {
+				"model": "reticula:block/needle_4",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "5"
+			},
+			"apply": {
+				"model": "reticula:block/needle_5",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "6"
+			},
+			"apply": {
+				"model": "reticula:block/needle_6",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "7"
+			},
+			"apply": {
+				"model": "reticula:block/needle_7",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "8"
+			},
+			"apply": {
+				"model": "reticula:block/needle_8",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "9"
+			},
+			"apply": {
+				"model": "reticula:block/needle_9",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "10"
+			},
+			"apply": {
+				"model": "reticula:block/needle_10",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "11"
+			},
+			"apply": {
+				"model": "reticula:block/needle_11",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "12"
+			},
+			"apply": {
+				"model": "reticula:block/needle_12",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "13"
+			},
+			"apply": {
+				"model": "reticula:block/needle_13",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "14"
+			},
+			"apply": {
+				"model": "reticula:block/needle_14",
+				"y": 270
+			}
+		},
+		{
+			"when": {
+				"facing": "west",
+				"needle": "15"
+			},
+			"apply": {
+				"model": "reticula:block/needle_15",
+				"y": 270
+			}
+		}
+	]
+}

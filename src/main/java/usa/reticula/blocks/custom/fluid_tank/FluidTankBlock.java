@@ -1,5 +1,6 @@
 package usa.reticula.blocks.custom.fluid_tank;
 
+import usa.reticula.blocks.custom.pipes.FluidPart;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -53,7 +54,12 @@ import usa.reticula.items.custom.BuilderWrenchItem;
  *
  * <p>Unlike Create's, buckets work in survival: there are no pipes here to fill a tank with.
  */
-public class FluidTankBlock extends BaseEntityBlock {
+public class FluidTankBlock extends BaseEntityBlock implements FluidPart {
+	@Override
+	public boolean passesFluid(final BlockState state) {
+		return true;
+	}
+
 	public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
 	public static final BooleanProperty EAST = BlockStateProperties.EAST;
 	public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;

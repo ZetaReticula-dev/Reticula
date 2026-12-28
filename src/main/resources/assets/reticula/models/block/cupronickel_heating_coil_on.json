@@ -1,0 +1,7 @@
+{
+	"parent": "reticula:block/glowing_coil",
+	"textures": {
+		"side": "reticula:block/cupronickel_heating_coil_on",
+		"end": "reticula:block/cupronickel_heating_coil_top_on"
+	}
+}

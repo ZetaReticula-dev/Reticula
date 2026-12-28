@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"side": "minecraft:block/dispenser_front",
+		"end": "reticula:block/steel_block"
+	}
+}

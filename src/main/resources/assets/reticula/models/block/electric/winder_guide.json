@@ -1,0 +1,77 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"all": "reticula:block/winder",
+		"particle": "reticula:block/steel_furnace_casing"
+	},
+	"elements": [
+		{
+			"from": [
+				4.5,
+				10.5,
+				8.5
+			],
+			"to": [
+				6.5,
+				13,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.0,
+						10.25,
+						0.5,
+						10.75
+					],
+					"texture": "#all"
+				},
+				"south": {
+					"uv": [
+						0.0,
+						10.25,
+						0.5,
+						10.75
+					],
+					"texture": "#all"
+				},
+				"east": {
+					"uv": [
+						0.0,
+						10.25,
+						0.5,
+						10.75
+					],
+					"texture": "#all"
+				},
+				"west": {
+					"uv": [
+						0.0,
+						10.25,
+						0.5,
+						10.75
+					],
+					"texture": "#all"
+				},
+				"up": {
+					"uv": [
+						0.0,
+						10.25,
+						0.5,
+						10.75
+					],
+					"texture": "#all"
+				},
+				"down": {
+					"uv": [
+						0.0,
+						10.25,
+						0.5,
+						10.75
+					],
+					"texture": "#all"
+				}
+			}
+		}
+	]
+}

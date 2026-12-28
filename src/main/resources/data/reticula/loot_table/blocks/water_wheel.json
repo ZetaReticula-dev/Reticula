@@ -1,0 +1,27 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "reticula:water_wheel",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "reticula:water_wheel",
+						"state": {
+							"x": "1",
+							"y": "1",
+							"z": "1"
+						}
+					}
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "reticula:blocks/water_wheel"
+}

@@ -1,0 +1,21 @@
+{
+	"machine": [
+		"winder",
+		"coil_winder"
+	],
+	"inputs": [
+		{
+			"items": "reticula:fine_copper_wire",
+			"count": 4
+		},
+		{
+			"items": "#c:rods/iron"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:copper_coil"
+		}
+	],
+	"energy": 40
+}

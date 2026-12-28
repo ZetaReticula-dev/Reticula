@@ -1,0 +1,10 @@
+{
+	"type": "reticula:casting_table",
+	"amount": 180,
+	"cast": "reticula:gear_iron_cast",
+	"cooling_time": 79,
+	"metal": "reticula:bronze",
+	"result": {
+		"id": "reticula:bronze_gear"
+	}
+}

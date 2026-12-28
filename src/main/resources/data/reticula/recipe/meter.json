@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": "minecraft:glass_pane",
+		"C": "reticula:power_cable",
+		"X": "minecraft:compass"
+	},
+	"pattern": [
+		" G ",
+		"CXC"
+	],
+	"result": {
+		"id": "reticula:meter"
+	}
+}

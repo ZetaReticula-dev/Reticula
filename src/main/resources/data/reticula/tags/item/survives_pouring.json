@@ -27,6 +27,8 @@
     "reticula:netherite_knife_blade",
     "reticula:netherite_hammer_head",
     "reticula:netherite_dolabra_head",
-    "minecraft:netherite_ingot"
+    "minecraft:netherite_ingot",
+    "reticula:steel_frame_iron_cast",
+    "reticula:gear_iron_cast"
   ]
 }

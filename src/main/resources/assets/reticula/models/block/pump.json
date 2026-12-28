@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"end": "reticula:block/pump_top",
+		"side": "reticula:block/pump_side"
+	}
+}

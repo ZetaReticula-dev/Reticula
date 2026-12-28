@@ -1,0 +1,14 @@
+{
+	"machine": "press",
+	"inputs": [
+		{
+			"items": "#c:ingots/copper"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:copper_plate"
+		}
+	],
+	"energy": 40
+}

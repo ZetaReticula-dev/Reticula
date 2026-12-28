@@ -17,6 +17,9 @@
     "minecraft:melon_slice",
     "minecraft:apple",
     "minecraft:iron_bars",
-    "#minecraft:dyes"
+    "#minecraft:dyes",
+    "reticula:small_gear",
+    "reticula:steel_frame_iron_cast",
+    "reticula:gear_iron_cast"
   ]
 }

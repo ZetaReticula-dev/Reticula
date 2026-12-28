@@ -1,0 +1,14 @@
+{
+	"machine": "drop_hammer",
+	"inputs": [
+		{
+			"items": "#c:ingots/copper"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:copper_plate"
+		}
+	],
+	"energy": 30
+}

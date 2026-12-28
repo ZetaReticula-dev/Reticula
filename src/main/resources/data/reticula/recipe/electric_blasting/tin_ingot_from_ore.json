@@ -1,0 +1,20 @@
+{
+	"type": "reticula:electric_blasting",
+	"ingredients": [
+		{
+			"ingredient": [
+				"reticula:raw_tin",
+				"reticula:crushed_tin",
+				"reticula:clean_tin"
+			],
+			"count": 8
+		}
+	],
+	"result": {
+		"id": "reticula:tin_ingot",
+		"count": 8
+	},
+	"temperature": 1600,
+	"time": 200,
+	"kilowatts": 10.0
+}

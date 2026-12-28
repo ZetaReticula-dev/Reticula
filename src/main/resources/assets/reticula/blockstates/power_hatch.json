@@ -1,0 +1,27 @@
+{
+	"variants": {
+		"facing=down": {
+			"model": "reticula:block/power_hatch",
+			"x": 90
+		},
+		"facing=up": {
+			"model": "reticula:block/power_hatch",
+			"x": 270
+		},
+		"facing=north": {
+			"model": "reticula:block/power_hatch"
+		},
+		"facing=east": {
+			"model": "reticula:block/power_hatch",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "reticula:block/power_hatch",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "reticula:block/power_hatch",
+			"y": 270
+		}
+	}
+}

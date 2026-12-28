@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "reticula:block/graphite_rod",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y": {
+			"model": "reticula:block/graphite_rod"
+		},
+		"axis=z": {
+			"model": "reticula:block/graphite_rod",
+			"x": 90
+		}
+	}
+}

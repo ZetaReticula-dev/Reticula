@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "reticula:screw",
+		"P": "reticula:steel_plate",
+		"G": "reticula:bronze_gear",
+		"F": "reticula:steel_frame"
+	},
+	"pattern": [
+		"SPS",
+		"GFG",
+		"S S"
+	],
+	"result": {
+		"id": "reticula:wire_mill"
+	}
+}

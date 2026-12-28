@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"W": "reticula:fine_copper_wire",
+		"P": "#minecraft:planks"
+	},
+	"pattern": [
+		"WPW",
+		"WPW",
+		"WPW"
+	],
+	"result": {
+		"id": "reticula:wire_spool",
+		"count": 2
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"C": "#c:ingots/cupronickel",
+		"R": "#c:rods/steel"
+	},
+	"pattern": [
+		"CCC",
+		" R "
+	],
+	"result": {
+		"id": "reticula:cupronickel_heating_coil",
+		"count": 2
+	}
+}

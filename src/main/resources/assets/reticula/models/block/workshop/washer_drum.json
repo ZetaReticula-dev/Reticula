@@ -1,0 +1,77 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"all": "reticula:block/washer",
+		"particle": "reticula:block/workshop_brass"
+	},
+	"elements": [
+		{
+			"from": [
+				4.5,
+				5.5,
+				4
+			],
+			"to": [
+				11.5,
+				12.5,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9.75,
+						7.0,
+						11.5,
+						8.75
+					],
+					"texture": "#all"
+				},
+				"south": {
+					"uv": [
+						11.5,
+						7.0,
+						13.25,
+						8.75
+					],
+					"texture": "#all"
+				},
+				"east": {
+					"uv": [
+						7.5,
+						7.0,
+						9.75,
+						8.75
+					],
+					"texture": "#all"
+				},
+				"west": {
+					"uv": [
+						7.5,
+						7.0,
+						9.75,
+						8.75
+					],
+					"texture": "#all"
+				},
+				"up": {
+					"uv": [
+						5.75,
+						7.0,
+						7.5,
+						9.25
+					],
+					"texture": "#all"
+				},
+				"down": {
+					"uv": [
+						5.75,
+						7.0,
+						7.5,
+						9.25
+					],
+					"texture": "#all"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#c:plates/iron",
+		"O": "reticula:pipe",
+		"M": "reticula:motor"
+	},
+	"pattern": [
+		" P ",
+		"OMO",
+		" P "
+	],
+	"result": {
+		"id": "reticula:pump"
+	}
+}

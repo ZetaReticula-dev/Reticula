@@ -1,0 +1,20 @@
+{
+	"type": "reticula:electric_blasting",
+	"ingredients": [
+		{
+			"ingredient": [
+				"reticula:raw_zinc",
+				"reticula:crushed_zinc",
+				"reticula:clean_zinc"
+			],
+			"count": 8
+		}
+	],
+	"result": {
+		"id": "reticula:zinc_ingot",
+		"count": 8
+	},
+	"temperature": 1600,
+	"time": 200,
+	"kilowatts": 10.0
+}

@@ -1,0 +1,20 @@
+{
+	"type": "reticula:electric_blasting",
+	"ingredients": [
+		{
+			"ingredient": [
+				"minecraft:raw_copper",
+				"reticula:crushed_copper",
+				"reticula:clean_copper"
+			],
+			"count": 8
+		}
+	],
+	"result": {
+		"id": "minecraft:copper_ingot",
+		"count": 8
+	},
+	"temperature": 1600,
+	"time": 200,
+	"kilowatts": 10.0
+}

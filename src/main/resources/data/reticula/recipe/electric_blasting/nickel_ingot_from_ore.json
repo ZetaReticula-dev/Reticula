@@ -1,0 +1,20 @@
+{
+	"type": "reticula:electric_blasting",
+	"ingredients": [
+		{
+			"ingredient": [
+				"reticula:raw_nickel",
+				"reticula:crushed_nickel",
+				"reticula:clean_nickel"
+			],
+			"count": 8
+		}
+	],
+	"result": {
+		"id": "reticula:nickel_ingot",
+		"count": 8
+	},
+	"temperature": 1600,
+	"time": 200,
+	"kilowatts": 10.0
+}

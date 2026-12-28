@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_material": {
+			"conditions": {
+				"items": [
+					{
+						"items": "reticula:bronze_gear"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "reticula:extractor"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_material"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"reticula:extractor"
+		]
+	}
+}

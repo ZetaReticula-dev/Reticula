@@ -1,0 +1,56 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "reticula:belt"
+				}
+			],
+			"rolls": 1
+		},
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "reticula:shaft",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "reticula:belt",
+						"state": {
+							"part": "start"
+						}
+					}
+				}
+			],
+			"rolls": 1
+		},
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "reticula:shaft",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "reticula:belt",
+						"state": {
+							"part": "end"
+						}
+					}
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "reticula:blocks/belt"
+}

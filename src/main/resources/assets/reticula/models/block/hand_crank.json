@@ -1,0 +1,215 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "minecraft:block/spruce_planks",
+		"shaft": "minecraft:block/stripped_spruce_log",
+		"wood": "minecraft:block/spruce_planks",
+		"grip": "minecraft:block/stripped_oak_log"
+	},
+	"elements": [
+		{
+			"from": [
+				6,
+				6,
+				0
+			],
+			"to": [
+				10,
+				10,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.0,
+						6.0,
+						10.0,
+						10.0
+					],
+					"texture": "#shaft"
+				},
+				"south": {
+					"uv": [
+						6.0,
+						6.0,
+						10.0,
+						10.0
+					],
+					"texture": "#shaft"
+				},
+				"east": {
+					"uv": [
+						3.0,
+						6.0,
+						13.0,
+						10.0
+					],
+					"texture": "#shaft"
+				},
+				"west": {
+					"uv": [
+						3.0,
+						6.0,
+						13.0,
+						10.0
+					],
+					"texture": "#shaft"
+				},
+				"up": {
+					"uv": [
+						6.0,
+						3.0,
+						10.0,
+						13.0
+					],
+					"texture": "#shaft"
+				},
+				"down": {
+					"uv": [
+						6.0,
+						3.0,
+						10.0,
+						13.0
+					],
+					"texture": "#shaft"
+				}
+			}
+		},
+		{
+			"from": [
+				6.5,
+				2.5,
+				9.9
+			],
+			"to": [
+				9.5,
+				14,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						2.25,
+						9.5,
+						13.75
+					],
+					"texture": "#wood"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						2.25,
+						9.5,
+						13.75
+					],
+					"texture": "#wood"
+				},
+				"east": {
+					"uv": [
+						6.95,
+						2.25,
+						9.05,
+						13.75
+					],
+					"texture": "#wood"
+				},
+				"west": {
+					"uv": [
+						6.95,
+						2.25,
+						9.05,
+						13.75
+					],
+					"texture": "#wood"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						6.95,
+						9.5,
+						9.05
+					],
+					"texture": "#wood"
+				},
+				"down": {
+					"uv": [
+						6.5,
+						6.95,
+						9.5,
+						9.05
+					],
+					"texture": "#wood"
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				11,
+				12
+			],
+			"to": [
+				9,
+				13,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7.0,
+						7.0,
+						9.0,
+						9.0
+					],
+					"texture": "#grip"
+				},
+				"south": {
+					"uv": [
+						7.0,
+						7.0,
+						9.0,
+						9.0
+					],
+					"texture": "#grip"
+				},
+				"east": {
+					"uv": [
+						6.0,
+						7.0,
+						10.0,
+						9.0
+					],
+					"texture": "#grip"
+				},
+				"west": {
+					"uv": [
+						6.0,
+						7.0,
+						10.0,
+						9.0
+					],
+					"texture": "#grip"
+				},
+				"up": {
+					"uv": [
+						7.0,
+						6.0,
+						9.0,
+						10.0
+					],
+					"texture": "#grip"
+				},
+				"down": {
+					"uv": [
+						7.0,
+						6.0,
+						9.0,
+						10.0
+					],
+					"texture": "#grip"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "reticula:block/winding_drum",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y": {
+			"model": "reticula:block/winding_drum"
+		},
+		"axis=z": {
+			"model": "reticula:block/winding_drum",
+			"x": 90
+		}
+	}
+}

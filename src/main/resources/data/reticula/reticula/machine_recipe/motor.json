@@ -1,0 +1,30 @@
+{
+	"machine": [
+		"assembler",
+		"coil_winder"
+	],
+	"inputs": [
+		{
+			"items": "reticula:copper_coil",
+			"count": 2
+		},
+		{
+			"items": "reticula:magnet"
+		},
+		{
+			"items": "#c:rods/iron",
+			"count": 2
+		},
+		{
+			"items": "reticula:shaft"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:motor",
+			"count": 2
+		}
+	],
+	"energy": 80,
+	"min_size": 3
+}

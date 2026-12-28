@@ -1,0 +1,22 @@
+{
+	"machine": "washer",
+	"inputs": [
+		{
+			"items": "reticula:crushed_iron"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:clean_iron"
+		},
+		{
+			"id": "reticula:clean_iron",
+			"chance": 0.3333
+		},
+		{
+			"id": "reticula:clean_nickel",
+			"chance": 0.1
+		}
+	],
+	"energy": 40
+}

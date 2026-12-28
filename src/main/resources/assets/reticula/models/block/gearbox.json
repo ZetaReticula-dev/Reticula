@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "reticula:block/gearbox_side",
+		"north": "reticula:block/gearbox_side",
+		"south": "reticula:block/gearbox_side",
+		"east": "reticula:block/gearbox_side",
+		"west": "reticula:block/gearbox_side",
+		"up": "reticula:block/gearbox_side",
+		"down": "reticula:block/gearbox_side"
+	}
+}

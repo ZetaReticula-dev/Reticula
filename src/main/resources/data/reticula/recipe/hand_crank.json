@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "minecraft:stick",
+		"P": "#minecraft:planks",
+		"H": "reticula:shaft"
+	},
+	"pattern": [
+		"SP",
+		" H"
+	],
+	"result": {
+		"id": "reticula:hand_crank"
+	}
+}

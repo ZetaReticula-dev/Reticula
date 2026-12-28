@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/orientable",
+	"textures": {
+		"front": "reticula:block/machine_controls_front",
+		"side": "reticula:block/steel_casing",
+		"top": "reticula:block/steel_casing"
+	}
+}

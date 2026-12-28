@@ -13,6 +13,14 @@ import usa.reticula.Reticula;
 /** Registry for every Reticula Standards custom sound event. */
 public final class ReticulaSounds {
 	/** Plays vanilla's own campfire-extinguish audio (see sounds.json) under our own subtitle - see StoveBlock. */
+	public static final SoundEvent WORKSHOP_CRUSHER = register("workshop.crusher");
+	public static final SoundEvent WORKSHOP_WASHER = register("workshop.washer");
+	public static final SoundEvent WORKSHOP_PRESS = register("workshop.press");
+	public static final SoundEvent WORKSHOP_LATHE = register("workshop.lathe");
+	public static final SoundEvent WORKSHOP_WIRE_MILL = register("workshop.wire_mill");
+	public static final SoundEvent ELECTRIC_WINDER = register("electric.winder");
+	public static final SoundEvent ELECTRIC_ASSEMBLER = register("electric.assembler");
+
 	public static final SoundEvent STOVE_PLACE_ITEM = register("block.stove.place_item");
 	/** Plays vanilla's bundle insert audio (see sounds.json) under our own subtitle - see PackingTapeItem. */
 	public static final SoundEvent PACKAGED_BLOCK_PACK = register("block.packaged_block.pack");

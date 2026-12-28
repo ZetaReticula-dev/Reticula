@@ -1,0 +1,25 @@
+{
+	"machine": "assembler",
+	"inputs": [
+		{
+			"items": "reticula:glass_tube",
+			"count": 2
+		},
+		{
+			"items": "#c:plates/copper"
+		},
+		{
+			"items": "reticula:fine_copper_wire",
+			"count": 2
+		},
+		{
+			"items": "minecraft:redstone"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:tube_circuit"
+		}
+	],
+	"energy": 40
+}

@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"L": "minecraft:lever",
+		"C": "reticula:power_cable",
+		"I": "minecraft:iron_ingot",
+		"R": "minecraft:redstone"
+	},
+	"pattern": [
+		" L ",
+		"CIC",
+		" R "
+	],
+	"result": {
+		"id": "reticula:breaker"
+	}
+}

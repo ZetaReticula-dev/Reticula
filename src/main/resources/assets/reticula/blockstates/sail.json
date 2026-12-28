@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"facing=north": {
+			"model": "reticula:block/sail"
+		},
+		"facing=east": {
+			"model": "reticula:block/sail",
+			"y": 90
+		},
+		"facing=south": {
+			"model": "reticula:block/sail",
+			"y": 180
+		},
+		"facing=west": {
+			"model": "reticula:block/sail",
+			"y": 270
+		}
+	}
+}

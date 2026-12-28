@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#c:plates/iron",
+		"H": "minecraft:hopper",
+		"G": "reticula:bronze_gear"
+	},
+	"pattern": [
+		"PHP",
+		" G "
+	],
+	"result": {
+		"id": "reticula:extractor"
+	}
+}

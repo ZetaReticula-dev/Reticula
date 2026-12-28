@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "#c:ingots/steel",
+		"B": "minecraft:iron_block"
+	},
+	"pattern": [
+		"S",
+		"B",
+		"S"
+	],
+	"result": {
+		"id": "reticula:hammer_weight",
+		"count": 2
+	}
+}

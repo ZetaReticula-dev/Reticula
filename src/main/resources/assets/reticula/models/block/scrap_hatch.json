@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "reticula:block/lid_casing",
+		"north": "reticula:block/scrap_hatch_front",
+		"south": "reticula:block/lid_casing",
+		"east": "reticula:block/lid_casing",
+		"west": "reticula:block/lid_casing",
+		"up": "reticula:block/lid_casing",
+		"down": "reticula:block/lid_casing"
+	}
+}

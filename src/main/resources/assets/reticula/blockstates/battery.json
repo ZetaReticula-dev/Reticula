@@ -1,0 +1,19 @@
+{
+	"variants": {
+		"bars=0": {
+			"model": "reticula:block/battery_0"
+		},
+		"bars=1": {
+			"model": "reticula:block/battery_1"
+		},
+		"bars=2": {
+			"model": "reticula:block/battery_2"
+		},
+		"bars=3": {
+			"model": "reticula:block/battery_3"
+		},
+		"bars=4": {
+			"model": "reticula:block/battery_4"
+		}
+	}
+}

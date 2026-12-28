@@ -1,5 +1,6 @@
 package usa.reticula.components;
 
+import net.minecraft.core.GlobalPos;
 import java.util.function.UnaryOperator;
 
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
@@ -16,6 +17,12 @@ import usa.reticula.blocks.custom.xp_tank.StoredExperience;
 import usa.reticula.items.custom.forging.HandleWood;
 
 public final class ReticulaDataComponents {
+	/** What a battery or power armor that was picked up still holds. */
+	public static final DataComponentType<Integer> STORED_POWER = register("stored_power",
+			b -> b.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+	/** The shaft that a belt will start at. */
+	public static final DataComponentType<GlobalPos> BELT_FROM = register("belt_from",
+			b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
 	public static final DataComponentType<HandleWood> HANDLE_WOOD = register("handle_wood",
 			b -> b.persistent(HandleWood.CODEC).networkSynchronized(HandleWood.STREAM_CODEC));
 	public static final DataComponentType<Integer> PIPE_PUFFS = register("pipe_puffs",

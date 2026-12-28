@@ -1,5 +1,7 @@
 package usa.reticula.blocks.custom.fluid_tank;
 
+import usa.reticula.blocks.custom.pipes.PipedTank;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -47,7 +49,7 @@ import usa.reticula.components.ReticulaDataComponents;
  * <p>The joining rules follow Create's {@code ConnectivityHandler}: a tank grows from a controller towards +x/+z and up,
  * takes the width that holds the most blocks, swallows narrower tanks but never wider ones, and never mixes fluids.
  */
-public class FluidTankBlockEntity extends BlockEntity {
+public class FluidTankBlockEntity extends BlockEntity implements PipedTank {
 	public static final int MAX_WIDTH = 3;
 	public static final int MAX_HEIGHT = 32;
 	public static final long CAPACITY_PER_BLOCK = 8 * FluidConstants.BUCKET;
@@ -141,6 +143,42 @@ public class FluidTankBlockEntity extends BlockEntity {
 	/** Only meaningful on the {@link #controller()}; the other parts' own storages stay empty. */
 	public SingleFluidStorage fluidStorage() {
 		return this.storage;
+	}
+
+	@Override
+	public PipedTank piped() {
+		return this.controller();
+	}
+
+	@Override
+	public FluidVariant fluid() {
+		return this.storage.getResource();
+	}
+
+	@Override
+	public long amount() {
+		return this.storage.getAmount();
+	}
+
+	@Override
+	public long add(final FluidVariant fluid, final long amount) {
+		try (Transaction transaction = Transaction.openOuter()) {
+			final long added = this.storage.insert(fluid, amount, transaction);
+			transaction.commit();
+			return added;
+		}
+	}
+
+	@Override
+	public long take(final long amount) {
+		if (this.storage.isResourceBlank()) {
+			return 0L;
+		}
+		try (Transaction transaction = Transaction.openOuter()) {
+			final long taken = this.storage.extract(this.storage.getResource(), amount, transaction);
+			transaction.commit();
+			return taken;
+		}
 	}
 
 	public float fillFraction() {

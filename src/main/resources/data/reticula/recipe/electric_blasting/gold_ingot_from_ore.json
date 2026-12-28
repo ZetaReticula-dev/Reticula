@@ -1,0 +1,20 @@
+{
+	"type": "reticula:electric_blasting",
+	"ingredients": [
+		{
+			"ingredient": [
+				"minecraft:raw_gold",
+				"reticula:crushed_gold",
+				"reticula:clean_gold"
+			],
+			"count": 8
+		}
+	],
+	"result": {
+		"id": "minecraft:gold_ingot",
+		"count": 8
+	},
+	"temperature": 1600,
+	"time": 200,
+	"kilowatts": 10.0
+}

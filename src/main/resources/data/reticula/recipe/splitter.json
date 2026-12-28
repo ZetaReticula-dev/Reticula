@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"B": "reticula:belt",
+		"G": "reticula:bronze_gear",
+		"P": "#c:plates/steel"
+	},
+	"pattern": [
+		"BGB",
+		" P "
+	],
+	"result": {
+		"id": "reticula:splitter"
+	}
+}

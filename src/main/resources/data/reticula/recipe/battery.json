@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"I": "#c:plates/iron",
+		"C": "#c:plates/copper",
+		"R": "minecraft:redstone"
+	},
+	"pattern": [
+		"IC",
+		"RR",
+		"IC"
+	],
+	"result": {
+		"id": "reticula:battery"
+	}
+}

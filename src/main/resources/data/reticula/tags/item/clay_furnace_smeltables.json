@@ -3,6 +3,8 @@
     "minecraft:clay_ball",
     "minecraft:raw_copper",
     "reticula:raw_cob",
-    "reticula:fat"
+    "reticula:fat",
+    "reticula:crushed_copper",
+    "reticula:clean_copper"
   ]
 }

@@ -1,0 +1,11 @@
+{
+	"type": "reticula:melting",
+	"amount": 90,
+	"ingredient": [
+		"reticula:crushed_iron",
+		"reticula:clean_iron"
+	],
+	"metal": "iron",
+	"ore": true,
+	"time": 277
+}

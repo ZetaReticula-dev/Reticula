@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/orientable",
+	"textures": {
+		"front": "reticula:block/furnace_tap_front_lit",
+		"side": "reticula:block/fire_bricks",
+		"top": "reticula:block/fire_bricks"
+	}
+}

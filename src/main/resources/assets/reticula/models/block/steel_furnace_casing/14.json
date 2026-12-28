@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "reticula:block/steel_furnace_casing",
+		"down": "reticula:block/steel_furnace_casing",
+		"up": "reticula:block/steel_furnace_casing_roof_1_1",
+		"north": "reticula:block/steel_furnace_casing_wall_1",
+		"south": "reticula:block/steel_furnace_casing_wall_1",
+		"east": "reticula:block/steel_furnace_casing_wall_1",
+		"west": "reticula:block/steel_furnace_casing_wall_1"
+	}
+}

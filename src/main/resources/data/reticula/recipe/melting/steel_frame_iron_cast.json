@@ -1,0 +1,7 @@
+{
+	"type": "reticula:melting",
+	"amount": 180,
+	"ingredient": "reticula:steel_frame_iron_cast",
+	"metal": "iron",
+	"time": 388
+}

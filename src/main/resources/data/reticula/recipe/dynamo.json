@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#c:plates/iron",
+		"R": "minecraft:redstone",
+		"C": "reticula:copper_coil",
+		"H": "reticula:shaft"
+	},
+	"pattern": [
+		"PRP",
+		"CHC",
+		" R "
+	],
+	"result": {
+		"id": "reticula:dynamo"
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 200,
+	"experience": 0.7,
+	"group": "copper_ingot",
+	"ingredient": [
+		"reticula:crushed_copper",
+		"reticula:clean_copper"
+	],
+	"result": {
+		"id": "minecraft:copper_ingot"
+	}
+}

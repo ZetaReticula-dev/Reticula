@@ -1,0 +1,7 @@
+{
+	"type": "reticula:melting",
+	"amount": 180,
+	"ingredient": "reticula:bronze_gear",
+	"metal": "reticula:bronze",
+	"time": 262
+}

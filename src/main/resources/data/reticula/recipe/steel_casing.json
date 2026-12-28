@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "#c:ingots/steel",
+		"I": "minecraft:iron_ingot"
+	},
+	"pattern": [
+		"SIS",
+		"I I",
+		"SIS"
+	],
+	"result": {
+		"id": "reticula:steel_casing",
+		"count": 8
+	}
+}

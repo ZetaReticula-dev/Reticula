@@ -1,0 +1,11 @@
+{
+	"type": "reticula:melting",
+	"amount": 90,
+	"ingredient": [
+		"reticula:crushed_gold",
+		"reticula:clean_gold"
+	],
+	"metal": "gold",
+	"ore": true,
+	"time": 191
+}

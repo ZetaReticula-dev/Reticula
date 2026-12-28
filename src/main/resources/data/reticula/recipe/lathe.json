@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": "reticula:bronze_gear",
+		"B": "reticula:brass_ingot",
+		"P": "reticula:steel_plate",
+		"F": "reticula:steel_frame"
+	},
+	"pattern": [
+		"GBG",
+		" F ",
+		" P "
+	],
+	"result": {
+		"id": "reticula:lathe"
+	}
+}

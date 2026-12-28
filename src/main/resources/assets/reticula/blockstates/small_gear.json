@@ -1,0 +1,24 @@
+{
+	"variants": {
+		"axis=x,turning=false": {
+			"model": "reticula:block/small_gear",
+			"y": 90
+		},
+		"axis=y,turning=false": {
+			"model": "reticula:block/small_gear",
+			"x": 90
+		},
+		"axis=z,turning=false": {
+			"model": "reticula:block/small_gear"
+		},
+		"axis=x,turning=true": {
+			"model": "reticula:block/turning_wood"
+		},
+		"axis=y,turning=true": {
+			"model": "reticula:block/turning_wood"
+		},
+		"axis=z,turning=true": {
+			"model": "reticula:block/turning_wood"
+		}
+	}
+}

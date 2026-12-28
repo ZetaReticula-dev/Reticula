@@ -1,0 +1,20 @@
+{
+	"type": "reticula:electric_blasting",
+	"ingredients": [
+		{
+			"ingredient": [
+				"minecraft:raw_iron",
+				"reticula:crushed_iron",
+				"reticula:clean_iron"
+			],
+			"count": 8
+		}
+	],
+	"result": {
+		"id": "minecraft:iron_ingot",
+		"count": 8
+	},
+	"temperature": 1600,
+	"time": 200,
+	"kilowatts": 10.0
+}

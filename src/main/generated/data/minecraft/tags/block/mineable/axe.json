@@ -1,5 +1,12 @@
 {
   "values": [
+    "reticula:shaft",
+    "reticula:small_gear",
+    "reticula:large_gear",
+    "reticula:hand_crank",
+    "reticula:water_wheel",
+    "reticula:windmill",
+    "reticula:sail",
     "reticula:hardwood_log",
     "reticula:softwood_log",
     "reticula:stripped_hardwood_log",

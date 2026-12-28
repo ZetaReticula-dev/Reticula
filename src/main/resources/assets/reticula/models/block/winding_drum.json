@@ -1,0 +1,80 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "reticula:block/winding_drum_side",
+		"side": "reticula:block/winding_drum_side",
+		"end": "reticula:block/winding_drum_end"
+	},
+	"elements": [
+		{
+			"from": [
+				2.0,
+				0,
+				2.0
+			],
+			"to": [
+				14.0,
+				16,
+				14.0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.0,
+						0,
+						14.0,
+						16
+					],
+					"texture": "#side"
+				},
+				"south": {
+					"uv": [
+						2.0,
+						0,
+						14.0,
+						16
+					],
+					"texture": "#side"
+				},
+				"east": {
+					"uv": [
+						2.0,
+						0,
+						14.0,
+						16
+					],
+					"texture": "#side"
+				},
+				"west": {
+					"uv": [
+						2.0,
+						0,
+						14.0,
+						16
+					],
+					"texture": "#side"
+				},
+				"up": {
+					"uv": [
+						2.0,
+						2.0,
+						14.0,
+						14.0
+					],
+					"texture": "#end",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						2.0,
+						2.0,
+						14.0,
+						14.0
+					],
+					"texture": "#end",
+					"cullface": "down"
+				}
+			}
+		}
+	]
+}

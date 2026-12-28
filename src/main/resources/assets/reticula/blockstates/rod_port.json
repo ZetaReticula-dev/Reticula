@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"lit=false": {
+			"model": "reticula:block/rod_port"
+		},
+		"lit=true": {
+			"model": "reticula:block/rod_port_lit"
+		}
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": "reticula:bronze_gear",
+		"B": "reticula:brass_ingot",
+		"F": "reticula:steel_frame"
+	},
+	"pattern": [
+		"G G",
+		"BFB"
+	],
+	"result": {
+		"id": "reticula:crusher"
+	}
+}

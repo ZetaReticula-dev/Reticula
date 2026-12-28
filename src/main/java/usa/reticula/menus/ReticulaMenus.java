@@ -1,5 +1,8 @@
 package usa.reticula.menus;
 
+import usa.reticula.blocks.custom.electric.ElectricMenu;
+import usa.reticula.blocks.custom.blast_furnace.ElectricBlastFurnaceMenu;
+import usa.reticula.blocks.custom.machine.MachineKind;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 
 import net.minecraft.core.Registry;
@@ -23,6 +26,12 @@ import usa.reticula.blocks.custom.smelting.SmelterTier;
 import usa.reticula.items.custom.enchanting.SpellBookMenu;
 
 public final class ReticulaMenus {
+	public static final MenuType<ElectricMenu> WINDER = Registry.register(BuiltInRegistries.MENU, Reticula.id("winder"),
+			new MenuType<>((id, inventory) -> new ElectricMenu(MachineKind.WINDER, id, inventory), FeatureFlags.VANILLA_SET));
+	public static final MenuType<ElectricMenu> ASSEMBLER = Registry.register(BuiltInRegistries.MENU, Reticula.id("assembler"),
+			new MenuType<>((id, inventory) -> new ElectricMenu(MachineKind.ASSEMBLER, id, inventory), FeatureFlags.VANILLA_SET));
+	public static final MenuType<ElectricBlastFurnaceMenu> ELECTRIC_BLAST_FURNACE = Registry.register(BuiltInRegistries.MENU, Reticula.id("electric_blast_furnace"),
+			new MenuType<>(ElectricBlastFurnaceMenu::new, FeatureFlags.VANILLA_SET));
 	public static final MenuType<FletchingTableMenu> FLETCHING_TABLE = Registry.register(BuiltInRegistries.MENU, Reticula.id("fletching_table"),
 			new MenuType<>(FletchingTableMenu::new, FeatureFlags.VANILLA_SET));
 	public static final MenuType<ToolBenchMenu> TOOL_BENCH = Registry.register(BuiltInRegistries.MENU, Reticula.id("tool_bench"),

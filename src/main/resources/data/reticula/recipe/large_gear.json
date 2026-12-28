@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"P": "#minecraft:planks",
+		"G": "reticula:small_gear"
+	},
+	"pattern": [
+		"PPP",
+		"PGP",
+		"PPP"
+	],
+	"result": {
+		"id": "reticula:large_gear"
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"machine": "lathe",
+	"inputs": [
+		{
+			"items": "#c:rods/steel"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:screw",
+			"count": 4
+		}
+	],
+	"energy": 20
+}

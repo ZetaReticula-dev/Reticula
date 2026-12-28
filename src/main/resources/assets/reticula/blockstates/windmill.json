@@ -1,0 +1,68 @@
+{
+	"multipart": [
+		{
+			"apply": {
+				"model": "reticula:block/turning_wood"
+			}
+		},
+		{
+			"when": {
+				"turning": "false",
+				"facing": "down"
+			},
+			"apply": {
+				"model": "reticula:block/windmill",
+				"x": 90
+			}
+		},
+		{
+			"when": {
+				"turning": "false",
+				"facing": "up"
+			},
+			"apply": {
+				"model": "reticula:block/windmill",
+				"x": 270
+			}
+		},
+		{
+			"when": {
+				"turning": "false",
+				"facing": "north"
+			},
+			"apply": {
+				"model": "reticula:block/windmill"
+			}
+		},
+		{
+			"when": {
+				"turning": "false",
+				"facing": "east"
+			},
+			"apply": {
+				"model": "reticula:block/windmill",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"turning": "false",
+				"facing": "south"
+			},
+			"apply": {
+				"model": "reticula:block/windmill",
+				"y": 180
+			}
+		},
+		{
+			"when": {
+				"turning": "false",
+				"facing": "west"
+			},
+			"apply": {
+				"model": "reticula:block/windmill",
+				"y": 270
+			}
+		}
+	]
+}

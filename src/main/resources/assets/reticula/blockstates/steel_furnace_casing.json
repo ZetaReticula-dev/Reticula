@@ -1,0 +1,115 @@
+{
+	"variants": {
+		"spot=0": {
+			"model": "reticula:block/steel_furnace_casing"
+		},
+		"lit=false,spot=1": {
+			"model": "reticula:block/steel_furnace_casing/1"
+		},
+		"lit=true,spot=1": {
+			"model": "reticula:block/steel_furnace_casing/1_on"
+		},
+		"lit=false,spot=2": {
+			"model": "reticula:block/steel_furnace_casing/2"
+		},
+		"lit=true,spot=2": {
+			"model": "reticula:block/steel_furnace_casing/2_on"
+		},
+		"lit=false,spot=3": {
+			"model": "reticula:block/steel_furnace_casing/3"
+		},
+		"lit=true,spot=3": {
+			"model": "reticula:block/steel_furnace_casing/3_on"
+		},
+		"lit=false,spot=4": {
+			"model": "reticula:block/steel_furnace_casing/4"
+		},
+		"lit=true,spot=4": {
+			"model": "reticula:block/steel_furnace_casing/4_on"
+		},
+		"lit=false,spot=5": {
+			"model": "reticula:block/steel_furnace_casing/5"
+		},
+		"lit=true,spot=5": {
+			"model": "reticula:block/steel_furnace_casing/5_on"
+		},
+		"lit=false,spot=6": {
+			"model": "reticula:block/steel_furnace_casing/6"
+		},
+		"lit=true,spot=6": {
+			"model": "reticula:block/steel_furnace_casing/6_on"
+		},
+		"lit=false,spot=7": {
+			"model": "reticula:block/steel_furnace_casing/7"
+		},
+		"lit=true,spot=7": {
+			"model": "reticula:block/steel_furnace_casing/7_on"
+		},
+		"lit=false,spot=8": {
+			"model": "reticula:block/steel_furnace_casing/8"
+		},
+		"lit=true,spot=8": {
+			"model": "reticula:block/steel_furnace_casing/8_on"
+		},
+		"lit=false,spot=9": {
+			"model": "reticula:block/steel_furnace_casing/9"
+		},
+		"lit=true,spot=9": {
+			"model": "reticula:block/steel_furnace_casing/9_on"
+		},
+		"lit=false,spot=10": {
+			"model": "reticula:block/steel_furnace_casing/10"
+		},
+		"lit=true,spot=10": {
+			"model": "reticula:block/steel_furnace_casing/10_on"
+		},
+		"lit=false,spot=11": {
+			"model": "reticula:block/steel_furnace_casing/11"
+		},
+		"lit=true,spot=11": {
+			"model": "reticula:block/steel_furnace_casing/11_on"
+		},
+		"lit=false,spot=12": {
+			"model": "reticula:block/steel_furnace_casing/12"
+		},
+		"lit=true,spot=12": {
+			"model": "reticula:block/steel_furnace_casing/12_on"
+		},
+		"lit=false,spot=13": {
+			"model": "reticula:block/steel_furnace_casing/13"
+		},
+		"lit=true,spot=13": {
+			"model": "reticula:block/steel_furnace_casing/13_on"
+		},
+		"lit=false,spot=14": {
+			"model": "reticula:block/steel_furnace_casing/14"
+		},
+		"lit=true,spot=14": {
+			"model": "reticula:block/steel_furnace_casing/14_on"
+		},
+		"lit=false,spot=15": {
+			"model": "reticula:block/steel_furnace_casing/15"
+		},
+		"lit=true,spot=15": {
+			"model": "reticula:block/steel_furnace_casing/15_on"
+		},
+		"lit=false,spot=16": {
+			"model": "reticula:block/steel_furnace_casing/16"
+		},
+		"lit=true,spot=16": {
+			"model": "reticula:block/steel_furnace_casing/16_on"
+		},
+		"lit=false,spot=17": {
+			"model": "reticula:block/steel_furnace_casing/17"
+		},
+		"lit=true,spot=17": {
+			"model": "reticula:block/steel_furnace_casing/17_on"
+		},
+		"lit=false,spot=18": {
+			"model": "reticula:block/steel_furnace_casing/18"
+		},
+		"lit=true,spot=18": {
+			"model": "reticula:block/steel_furnace_casing/18_on"
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"type": "reticula:casting_table",
+	"amount": 180,
+	"cast": "minecraft:copper_grate",
+	"cooling_time": 117,
+	"metal": "iron",
+	"result": {
+		"id": "reticula:steel_frame_iron_cast"
+	}
+}

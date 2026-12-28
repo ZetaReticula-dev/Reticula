@@ -1,0 +1,48 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "reticula:block/needle",
+		"needle": "reticula:block/needle"
+	},
+	"elements": [
+		{
+			"from": [
+				7.5,
+				7.5,
+				-0.35
+			],
+			"to": [
+				8.5,
+				12.5,
+				-0.05
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": -63
+			},
+			"light_emission": 6,
+			"faces": {
+				"north": {
+					"texture": "#needle"
+				},
+				"up": {
+					"texture": "#needle"
+				},
+				"down": {
+					"texture": "#needle"
+				},
+				"east": {
+					"texture": "#needle"
+				},
+				"west": {
+					"texture": "#needle"
+				}
+			}
+		}
+	]
+}

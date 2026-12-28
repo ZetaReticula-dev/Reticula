@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"S": "#c:ingots/steel",
+		"C": "reticula:steel_casing"
+	},
+	"pattern": [
+		"S S",
+		"SCS",
+		"S S"
+	],
+	"result": {
+		"id": "reticula:guide_rail",
+		"count": 8
+	}
+}

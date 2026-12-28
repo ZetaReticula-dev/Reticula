@@ -1,0 +1,79 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "reticula:block/heavy_cable",
+		"cable": "reticula:block/heavy_cable"
+	},
+	"elements": [
+		{
+			"from": [
+				5,
+				5,
+				0
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"north": {
+					"texture": "#cable",
+					"uv": [
+						5,
+						5,
+						11,
+						11
+					]
+				},
+				"south": {
+					"texture": "#cable",
+					"uv": [
+						5,
+						5,
+						11,
+						11
+					]
+				},
+				"east": {
+					"texture": "#cable",
+					"uv": [
+						5,
+						0,
+						11,
+						16
+					],
+					"rotation": 90
+				},
+				"west": {
+					"texture": "#cable",
+					"uv": [
+						5,
+						0,
+						11,
+						16
+					],
+					"rotation": 90
+				},
+				"up": {
+					"texture": "#cable",
+					"uv": [
+						5,
+						0,
+						11,
+						16
+					]
+				},
+				"down": {
+					"texture": "#cable",
+					"uv": [
+						5,
+						0,
+						11,
+						16
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 200,
+	"experience": 0.7,
+	"group": "tin_ingot",
+	"ingredient": [
+		"reticula:crushed_tin",
+		"reticula:clean_tin"
+	],
+	"result": {
+		"id": "reticula:tin_ingot"
+	}
+}

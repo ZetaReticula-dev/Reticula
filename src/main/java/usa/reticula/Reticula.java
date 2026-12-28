@@ -1,5 +1,8 @@
 package usa.reticula;
 
+import usa.reticula.blocks.custom.machine.MachineRecipe;
+import usa.reticula.blocks.custom.power.PowerNets;
+import usa.reticula.blocks.custom.motion.ShaftNets;
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.resources.Identifier;
@@ -74,8 +77,11 @@ public class Reticula implements ModInitializer {
 		ReticulaBlockEntities.bootstrap();
 		ReticulaMenus.bootstrap();
 		ReticulaRecipes.bootstrap();
+		MachineRecipe.register();
 		ReticulaEntities.bootstrap();
 		ReticulaItems.bootstrap();
+		PowerNets.register();
+		ShaftNets.register();
 		ReticulaBlocksTab.bootstrap();
 		ReticulaWoodVariantsTab.bootstrap();
 		PumpkinPieEvents.bootstrap();

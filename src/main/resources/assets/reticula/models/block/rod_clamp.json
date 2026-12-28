@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"side": "reticula:block/rod_clamp_side",
+		"end": "reticula:block/rod_clamp_top"
+	}
+}

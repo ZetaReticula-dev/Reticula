@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:blasting",
+	"cookingtime": 200,
+	"experience": 0.7,
+	"group": "zinc_ingot",
+	"ingredient": [
+		"reticula:crushed_zinc",
+		"reticula:clean_zinc"
+	],
+	"result": {
+		"id": "reticula:zinc_ingot"
+	}
+}

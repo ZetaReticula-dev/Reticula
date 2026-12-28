@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"G": "reticula:bronze_gear",
+		"P": "reticula:iron_plate",
+		"F": "reticula:steel_frame"
+	},
+	"pattern": [
+		"GPG",
+		" F ",
+		" P "
+	],
+	"result": {
+		"id": "reticula:press"
+	}
+}

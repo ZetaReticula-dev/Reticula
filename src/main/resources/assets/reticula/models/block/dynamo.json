@@ -1,0 +1,12 @@
+{
+	"parent": "minecraft:block/cube",
+	"textures": {
+		"particle": "reticula:block/dynamo_side",
+		"north": "reticula:block/shaft_socket",
+		"south": "reticula:block/dynamo_side",
+		"east": "reticula:block/dynamo_side",
+		"west": "reticula:block/dynamo_side",
+		"up": "reticula:block/dynamo_side",
+		"down": "reticula:block/dynamo_side"
+	}
+}

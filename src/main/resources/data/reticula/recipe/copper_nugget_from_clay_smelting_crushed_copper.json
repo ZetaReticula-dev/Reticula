@@ -1,0 +1,14 @@
+{
+	"type": "reticula:clay_smelting",
+	"cookingtime": 200,
+	"experience": 0.1,
+	"group": "copper_nugget",
+	"ingredient": [
+		"reticula:crushed_copper",
+		"reticula:clean_copper"
+	],
+	"result": {
+		"count": 3,
+		"id": "minecraft:copper_nugget"
+	}
+}

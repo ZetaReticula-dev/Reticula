@@ -1,0 +1,14 @@
+{
+	"machine": "press",
+	"inputs": [
+		{
+			"items": "#c:ingots/steel"
+		}
+	],
+	"outputs": [
+		{
+			"id": "reticula:steel_plate"
+		}
+	],
+	"energy": 80
+}

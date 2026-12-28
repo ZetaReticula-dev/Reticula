@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"T": "reticula:tube_circuit",
+		"G": "minecraft:glass_pane",
+		"W": "reticula:fine_copper_wire",
+		"K": "reticula:steel_furnace_casing"
+	},
+	"pattern": [
+		"TGT",
+		"WKW",
+		" T "
+	],
+	"result": {
+		"id": "reticula:steel_electric_blast_furnace"
+	}
+}
