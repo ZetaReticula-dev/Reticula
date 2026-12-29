@@ -2008,8 +2008,6 @@
 	"block.reticula.ribbed_casing.tooltip": "Beams and rims of large machines.",
 	"block.reticula.lid_casing": "Lid Casing",
 	"block.reticula.lid_casing.tooltip": "Covers large machines.",
-	"block.reticula.fire_bricks": "Fire Bricks",
-	"block.reticula.fire_bricks.tooltip": "For whatever gets very hot.",
 	"block.reticula.machine_controls": "Machine Controls",
 	"block.reticula.machine_controls.tooltip": "Runs the large machine it's built into. Use it to see what's missing.",
 	"block.reticula.item_hatch": "Item Hatch",

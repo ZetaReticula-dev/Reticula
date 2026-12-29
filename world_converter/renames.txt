@@ -94,7 +94,7 @@ mostly_airtight:cupronickel_heating_coil -> reticula:cupronickel_heating_coil
 mostly_airtight:steel_casing -> reticula:steel_casing
 mostly_airtight:ribbed_casing -> reticula:ribbed_casing
 mostly_airtight:lid_casing -> reticula:lid_casing
-mostly_airtight:fire_bricks -> reticula:fire_bricks
+mostly_airtight:fire_bricks -> reticula:fireclay_bricks
 mostly_airtight:machine_controls -> reticula:machine_controls
 mostly_airtight:item_hatch -> reticula:item_hatch
 mostly_airtight:pipe_hatch -> reticula:pipe_hatch

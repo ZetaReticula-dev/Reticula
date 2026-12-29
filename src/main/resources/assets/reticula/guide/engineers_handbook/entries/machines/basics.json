@@ -9,7 +9,7 @@
         "reticula:steel_casing",
         "reticula:ribbed_casing",
         "reticula:lid_casing",
-        "reticula:fire_bricks"
+        "reticula:fireclay_bricks"
       ],
       "text": "guide.reticula.machines.basics.text"
     },

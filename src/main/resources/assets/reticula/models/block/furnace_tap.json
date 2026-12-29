@@ -2,7 +2,7 @@
 	"parent": "minecraft:block/orientable",
 	"textures": {
 		"front": "reticula:block/furnace_tap_front",
-		"side": "reticula:block/fire_bricks",
-		"top": "reticula:block/fire_bricks"
+		"side": "reticula:block/fireclay_bricks",
+		"top": "reticula:block/fireclay_bricks"
 	}
 }
