@@ -1,6 +1,9 @@
 package usa.reticula.commands;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.permission.v1.PermissionContext;
 import net.fabricmc.fabric.api.permission.v1.PermissionEvents;
@@ -8,8 +11,13 @@ import net.fabricmc.fabric.api.permission.v1.PermissionNode;
 import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.selector.EntitySelector;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.LevelBasedPermissionSet;
 import usa.reticula.Reticula;
 
 /** The server owner's private commands. They ask for no operator level, only for the owner's name. */
@@ -33,9 +41,17 @@ public final class ReticulaCommands {
 			}
 		});
 		DeathRecords.bootstrap();
+		TravelCommands.bootstrap();
+		ControlCommands.bootstrap();
+		ContainerLog.bootstrap();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			DeathRecords.register(dispatcher);
 			WhisperLog.register(dispatcher);
+			TravelCommands.register(dispatcher);
+			ControlCommands.register(dispatcher);
+			FunCommands.register(dispatcher, registryAccess);
+			InventoryCommands.register(dispatcher);
+			ContainerLog.register(dispatcher);
 		});
 	}
 
@@ -53,8 +69,28 @@ public final class ReticulaCommands {
 	 * command that arrived that way is turned down.
 	 */
 	static ServerPlayer owner(final CommandContext<CommandSourceStack> context, final String command) {
-		return isOwner(context.getSource()) && context.getInput().replaceFirst("^/", "").startsWith(command + " ")
+		return isOwner(context.getSource()) && (context.getInput().replaceFirst("^/", "") + " ").startsWith(command + " ")
 				? context.getSource().getPlayer()
 				: null;
+	}
+
+	static LiteralArgumentBuilder<CommandSourceStack> literal(final String name) {
+		return Commands.literal(name).requires(ownerOnly());
+	}
+
+	static RequiredArgumentBuilder<CommandSourceStack, EntitySelector> player() {
+		return Commands.argument("player", EntityArgument.player());
+	}
+
+	/** Not {@code EntityArgument.getPlayer}: it wants operator level for selectors, which the owner may not have. */
+	static ServerPlayer target(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		return context.getArgument("player", EntitySelector.class)
+				.findSinglePlayer(context.getSource().withPermission(LevelBasedPermissionSet.GAMEMASTER));
+	}
+
+	/** Only to the owner: command feedback would be shown to operators as well. */
+	static int say(final ServerPlayer owner, final String message) {
+		owner.sendSystemMessage(Component.literal(message));
+		return 1;
 	}
 }

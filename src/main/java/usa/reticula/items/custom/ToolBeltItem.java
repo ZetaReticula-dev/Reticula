@@ -105,7 +105,7 @@ public class ToolBeltItem extends Item {
 		return false;
 	}
 
-	static boolean canStore(final ItemStack stack) {
+	public static boolean canStore(final ItemStack stack) {
 		return stack.getItem().canFitInsideContainerItems();
 	}
 
