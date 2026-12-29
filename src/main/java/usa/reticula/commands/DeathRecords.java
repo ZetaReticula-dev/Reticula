@@ -10,6 +10,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -19,6 +20,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.LevelBasedPermissionSet;
@@ -34,13 +36,14 @@ import usa.reticula.entities.PlayerWornItems;
 
 /**
  * Keeps what each player carried at their last few deaths, saved with the player, and {@code /restoreinv} gives one
- * of them back. A death can only be given back once.
+ * of them back. A death can only be given back once, and what it left on the ground is deleted ({@link DeathDrops}).
  */
 final class DeathRecords {
 	private static final int KEPT = 5;
 
-	private record Death(long time, List<ItemStackWithSlot> inventory, List<ItemStackWithSlot> worn) {
+	private record Death(Optional<UUID> id, long time, List<ItemStackWithSlot> inventory, List<ItemStackWithSlot> worn) {
 		private static final Codec<Death> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+				UUIDUtil.CODEC.optionalFieldOf("id").forGetter(Death::id),
 				Codec.LONG.fieldOf("time").forGetter(Death::time),
 				ItemStackWithSlot.CODEC.listOf().fieldOf("inventory").forGetter(Death::inventory),
 				ItemStackWithSlot.CODEC.listOf().fieldOf("worn").forGetter(Death::worn))
@@ -57,8 +60,13 @@ final class DeathRecords {
 
 	static void bootstrap() {
 		ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
-			if (entity instanceof final ServerPlayer player && !player.isSpectator() && !player.level().getGameRules().get(GameRules.KEEP_INVENTORY)) {
-				PENDING.put(player.getUUID(), snapshot(player));
+			if (entity instanceof final ServerPlayer player) {
+				DeathDrops.notDying(player);
+				if (!player.isSpectator() && !player.level().getGameRules().get(GameRules.KEEP_INVENTORY)) {
+					final Death death = snapshot(player);
+					PENDING.put(player.getUUID(), death);
+					death.id().ifPresent(id -> DeathDrops.dying(player, id));
+				}
 			}
 			return true;
 		});
@@ -80,7 +88,7 @@ final class DeathRecords {
 		if (keeps(carried)) {
 			inventory.add(new ItemStackWithSlot(player.getInventory().getContainerSize(), carried.copy()));
 		}
-		return new Death(System.currentTimeMillis(), inventory, copy(PlayerWornItems.of(player)));
+		return new Death(Optional.of(UUID.randomUUID()), System.currentTimeMillis(), inventory, copy(PlayerWornItems.of(player)));
 	}
 
 	private static List<ItemStackWithSlot> copy(final Container container) {
@@ -123,6 +131,7 @@ final class DeathRecords {
 		}
 		final Death death = deaths.remove(ago - 1);
 		player.setAttached(ATTACHMENT, List.copyOf(deaths));
+		death.id().ifPresent(id -> DeathDrops.restored(player.level().getServer(), id));
 		give(player, player.getInventory(), death.inventory());
 		give(player, PlayerWornItems.of(player), death.worn());
 		player.containerMenu.broadcastChanges();
