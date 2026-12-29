@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import usa.reticula.entities.PlayerWornItems;
 import usa.reticula.entities.WornItemsContainer;
 import usa.reticula.entities.WornItemSlot;
-import usa.reticula.items.custom.ToolBeltContainer;
 import usa.reticula.items.custom.ToolBeltContentSlot;
+import usa.reticula.items.custom.ToolBeltSlots;
 
 /**
  * Appends the belt (menu slot 46), back (47), and hat (48) slots to {@link InventoryMenu}, each placed one slot right of
@@ -37,9 +37,6 @@ public abstract class InventoryMenuWornItemsMixin extends AbstractCraftingMenu {
 		this.addSlot(new WornItemSlot(worn, PlayerWornItems.BELT, 26, 44, WornItemSlot.EMPTY_SLOT_BELT));
 		this.addSlot(new WornItemSlot(worn, PlayerWornItems.BACK, 26, 26, WornItemSlot.EMPTY_SLOT_BACK));
 		this.addSlot(new WornItemSlot(worn, PlayerWornItems.HAT, 26, 8, WornItemSlot.EMPTY_SLOT_HAT));
-		final ToolBeltContainer belt = new ToolBeltContainer(worn);
-		for (int i = 0; i < belt.getContainerSize(); i++) {
-			this.addSlot(new ToolBeltContentSlot(belt, i));
-		}
+		ToolBeltSlots.add(worn, ToolBeltSlots.WINDOW_WIDTH, ToolBeltSlots.WINDOW_HEIGHT, this::addSlot);
 	}
 }
