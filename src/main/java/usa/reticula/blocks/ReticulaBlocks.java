@@ -632,7 +632,6 @@ public class ReticulaBlocks {
 	public static final Block STEEL_CASING;
 	public static final Block RIBBED_CASING;
 	public static final Block LID_CASING;
-	public static final Block FIRE_BRICKS;
 	public static final Block MACHINE_CONTROLS;
 	public static final Block ITEM_HATCH;
 	public static final Block PIPE_HATCH;
@@ -1986,7 +1985,7 @@ public class ReticulaBlocks {
 		STEEL_CASING = registerBlock("steel_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		RIBBED_CASING = registerBlock("ribbed_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		LID_CASING = registerBlock("lid_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
-		FIRE_BRICKS = registerBlock("fire_bricks", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(2.0F, 6.0F).sound(BlockSoundSets.STONE));
+		BuiltInRegistries.BLOCK.addAlias(Reticula.id("fire_bricks"), Reticula.id("fireclay_bricks"));
 		MACHINE_CONTROLS = registerBlock("machine_controls", MachineControlsBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON).lightLevel(state -> state.getValue(WorkingBlock.LIT) ? 6 : 0));
 		ITEM_HATCH = registerBlock("item_hatch", ItemHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		PIPE_HATCH = registerBlock("pipe_hatch", PipeHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));

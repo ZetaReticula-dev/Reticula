@@ -696,7 +696,6 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.CUT_BRASS);
 			output.accept(ReticulaItems.CUT_BRASS_STAIRS);
 			output.accept(ReticulaItems.CUT_BRASS_SLAB);
-			output.accept(ReticulaItems.FIRE_BRICKS);
 			output.accept(ReticulaItems.REINFORCED_GLASS);
 			output.accept(ReticulaItems.CASTING_TABLE);
 			output.accept(ReticulaItems.CASTING_BASIN);

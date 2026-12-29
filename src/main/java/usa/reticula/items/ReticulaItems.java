@@ -440,7 +440,6 @@ public final class ReticulaItems {
 	public static final Item STEEL_CASING;
 	public static final Item RIBBED_CASING;
 	public static final Item LID_CASING;
-	public static final Item FIRE_BRICKS;
 	public static final Item MACHINE_CONTROLS;
 	public static final Item ITEM_HATCH;
 	public static final Item PIPE_HATCH;
@@ -1825,7 +1824,7 @@ public final class ReticulaItems {
 		STEEL_CASING = registerPartItem("steel_casing", ReticulaBlocks.STEEL_CASING);
 		RIBBED_CASING = registerPartItem("ribbed_casing", ReticulaBlocks.RIBBED_CASING);
 		LID_CASING = registerPartItem("lid_casing", ReticulaBlocks.LID_CASING);
-		FIRE_BRICKS = registerPartItem("fire_bricks", ReticulaBlocks.FIRE_BRICKS);
+		BuiltInRegistries.ITEM.addAlias(Reticula.id("fire_bricks"), Reticula.id("fireclay_bricks"));
 		MACHINE_CONTROLS = registerPartItem("machine_controls", ReticulaBlocks.MACHINE_CONTROLS);
 		ITEM_HATCH = registerPartItem("item_hatch", ReticulaBlocks.ITEM_HATCH);
 		PIPE_HATCH = registerPartItem("pipe_hatch", ReticulaBlocks.PIPE_HATCH);
@@ -3238,8 +3237,7 @@ public final class ReticulaItems {
 					output.insertAfter(CUPRONICKEL_HEATING_COIL, STEEL_CASING);
 					output.insertAfter(STEEL_CASING, RIBBED_CASING);
 					output.insertAfter(RIBBED_CASING, LID_CASING);
-					output.insertAfter(LID_CASING, FIRE_BRICKS);
-					output.insertAfter(FIRE_BRICKS, MACHINE_CONTROLS);
+					output.insertAfter(LID_CASING, MACHINE_CONTROLS);
 					output.insertAfter(MACHINE_CONTROLS, ITEM_HATCH);
 					output.insertAfter(ITEM_HATCH, PIPE_HATCH);
 					output.insertAfter(PIPE_HATCH, POWER_HATCH);
