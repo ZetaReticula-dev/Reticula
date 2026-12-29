@@ -1,4 +1,10 @@
 {
+	"fabric:load_conditions": [
+		{
+			"condition": "fabric:all_mods_loaded",
+			"values": ["reticula_tech_unlocked"]
+		}
+	],
 	"type": "reticula:casting_table",
 	"amount": 360,
 	"cast": "reticula:steel_frame_iron_cast",

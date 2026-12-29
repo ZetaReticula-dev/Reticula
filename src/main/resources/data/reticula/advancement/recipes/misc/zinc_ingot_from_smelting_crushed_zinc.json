@@ -1,4 +1,10 @@
 {
+	"fabric:load_conditions": [
+		{
+			"condition": "fabric:all_mods_loaded",
+			"values": ["reticula_tech_unlocked"]
+		}
+	],
 	"parent": "minecraft:recipes/root",
 	"criteria": {
 		"has_crushed_zinc": {
