@@ -71,6 +71,7 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
     private static final TagKey<Item> HARDWOOD_LOGS = TagKey.create(Registries.ITEM, Reticula.id("hardwood_logs"));
     private static final TagKey<Item> SOFTWOOD_LOGS = TagKey.create(Registries.ITEM, Reticula.id("softwood_logs"));
     private static final TagKey<Item> LEAFY_GREENS = TagKey.create(Registries.ITEM, Reticula.id("leafy_greens"));
+    private static final TagKey<Item> BERRIES = TagKey.create(Registries.ITEM, Reticula.id("berries"));
     private static final TagKey<Item> HATCHETS = TagKey.create(Registries.ITEM, Reticula.id("hatchets"));
     private static final TagKey<Item> JELLYPALM_LOGS = TagKey.create(Registries.ITEM, Reticula.id("jellypalm_logs"));
     private static final TagKey<Item> QUELL_STEMS = TagKey.create(Registries.ITEM, Reticula.id("quell_stems"));
@@ -5640,7 +5641,8 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 final List<Ingredient> list = new ArrayList<>();
                 for (final Item ingredient : ingredients) {
                     final boolean leaf = ingredient == ReticulaItems.CABBAGE_LEAF || ingredient == ReticulaItems.LETTUCE_LEAF;
-                    list.add(leaf ? this.tag(LEAFY_GREENS) : Ingredient.of(ingredient));
+                    final boolean berry = ingredient == Items.SWEET_BERRIES;
+                    list.add(leaf ? this.tag(LEAFY_GREENS) : berry ? this.tag(BERRIES) : Ingredient.of(ingredient));
                 }
                 this.output.accept(ResourceKey.create(Registries.RECIPE, Reticula.id("cooking/" + name)),
                         new CookingPotRecipe(list, container == null ? Optional.empty() : Optional.of(Ingredient.of(container)),

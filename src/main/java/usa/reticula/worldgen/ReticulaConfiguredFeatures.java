@@ -97,6 +97,9 @@ public final class ReticulaConfiguredFeatures {
 	public static final ResourceKey<PlacedFeature> PATCH_WILD_TEA_BUSH = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_wild_tea_bush"));
 	public static final ResourceKey<PlacedFeature> PATCH_WILD_PEPPERS = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_wild_peppers"));
 	public static final ResourceKey<PlacedFeature> PATCH_WILD_BLUEBERRIES = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_wild_blueberries"));
+	public static final ResourceKey<PlacedFeature> PATCH_WILD_STRAWBERRIES = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_wild_strawberries"));
+	public static final ResourceKey<PlacedFeature> PATCH_WILD_RASPBERRIES = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_wild_raspberries"));
+	public static final ResourceKey<PlacedFeature> PATCH_WILD_BLACKBERRIES = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_wild_blackberries"));
 	public static final ResourceKey<PlacedFeature> PATCH_BEACH_LOOSE_ROCK = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_beach_loose_rock"));
 	public static final ResourceKey<PlacedFeature> PATCH_BEACH_GREY_ROCK = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_beach_grey_rock"));
 	public static final ResourceKey<PlacedFeature> PATCH_BEACH_LOOSE_FLINT = ResourceKey.create(Registries.PLACED_FEATURE, Reticula.id("patch_beach_loose_flint"));
@@ -331,13 +334,16 @@ public final class ReticulaConfiguredFeatures {
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_DECORATION, MINERS_CAMP);
 		/*
 		 * New wild plants, each the only source of its produce: coffee in jungles, chili peppers in badlands, blueberries
-		 * in taigas. Seashells wash up on beaches and pinecones fall under spruces.
+		 * in taigas, strawberries in open fields, raspberries in birch woods and hills, blackberries in forests. Seashells wash up on beaches and pinecones fall under spruces.
 		 */
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.JUNGLE, Biomes.SPARSE_JUNGLE, Biomes.BAMBOO_JUNGLE), GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WILD_COFFEE);
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SWAMP, Biomes.MANGROVE_SWAMP), GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WILD_TEA_BUSH);
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BADLANDS, Biomes.ERODED_BADLANDS, Biomes.WOODED_BADLANDS), GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WILD_PEPPERS);
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_FOREST, Biomes.SNOWY_TAIGA),
 				GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WILD_BLUEBERRIES);
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.MEADOW, Biomes.FLOWER_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WILD_STRAWBERRIES);
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BIRCH_FOREST, Biomes.OLD_GROWTH_BIRCH_FOREST, Biomes.WINDSWEPT_HILLS), GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WILD_RASPBERRIES);
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.FOREST, Biomes.DARK_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_WILD_BLACKBERRIES);
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.BEACH), GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_SEASHELLS);
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_FOREST),
 				GenerationStep.Decoration.VEGETAL_DECORATION, PATCH_PINECONES);
