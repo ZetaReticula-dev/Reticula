@@ -19,6 +19,15 @@ Trustworthy only with `online-mode=true`.
 | `/gm <mode>` | Your own game mode |
 | `/smite <player> [damage]` | Lightning, harmless unless `damage` (which also starts fires) |
 | `/spawnfor <player> <mob>` | 3 blocks behind them |
+| `/panic` | Full health and food, no effects or fire, 10 seconds untouchable |
+| `/laststand` | Armed until used: the next death doesn't happen |
+| `/god` | Nothing hurts; again to stop. Forgotten on restart |
+| `/extract` | To your bed or anchor, else world spawn |
+| `/purge [radius]` | Kills hostile mobs without names and every player but you (default 16, max 64) |
+| `/nuke confirm` | Huge burning explosion where you look, at least 50 blocks off unless in `/god` |
+| `/recall` | The items from your last death, if still on the ground |
+| `/mend` | Repairs inventory, worn slots and tool belt |
+| `/timestop [seconds]` | Players, mobs, projectiles and TNT within 32 hang still; players' input is thrown away. Default 10, again to end |
 
 ## What 26.4 refuses
 

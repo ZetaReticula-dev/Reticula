@@ -44,6 +44,8 @@ public final class ReticulaCommands {
 		TravelCommands.bootstrap();
 		ControlCommands.bootstrap();
 		ContainerLog.bootstrap();
+		SurvivalCommands.bootstrap();
+		TimeStop.bootstrap();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			DeathRecords.register(dispatcher);
 			WhisperLog.register(dispatcher);
@@ -52,7 +54,13 @@ public final class ReticulaCommands {
 			FunCommands.register(dispatcher, registryAccess);
 			InventoryCommands.register(dispatcher);
 			ContainerLog.register(dispatcher);
+			SurvivalCommands.register(dispatcher);
+			TimeStop.register(dispatcher);
 		});
+	}
+
+	static boolean isOwner(final ServerPlayer player) {
+		return player.getGameProfile().name().equals(OWNER);
 	}
 
 	static Predicate<CommandSourceStack> ownerOnly() {
@@ -60,8 +68,7 @@ public final class ReticulaCommands {
 	}
 
 	private static boolean isOwner(final CommandSourceStack source) {
-		final ServerPlayer player = source.getPlayer();
-		return player != null && player.getGameProfile().name().equals(OWNER);
+		return source.getPlayer() != null && isOwner(source.getPlayer());
 	}
 
 	/**

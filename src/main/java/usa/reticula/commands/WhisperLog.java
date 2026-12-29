@@ -73,6 +73,9 @@ final class WhisperLog {
 				.then(Commands.argument("targets", EntityArgument.players())
 						.then(Commands.argument("message", MessageArgument.message())
 								.executes(context -> {
+									if (TimeStop.stopped(context.getSource())) {
+										return 0;
+									}
 									final int sent = send.run(context);
 									record(context);
 									return sent;
