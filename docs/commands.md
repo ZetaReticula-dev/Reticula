@@ -14,7 +14,8 @@ Trustworthy only with `online-mode=true`.
 | `/bring <player>` | To you |
 | `/whotook`, `/whotook nearby` | Container log for what you look at (or within 8 blocks), 30 days. `container_logs/`. No hoppers, explosions or minecarts |
 | `/freeze <player>` | Holds them; again to thaw. Forgotten on restart or their death |
-| `/vanish` | Spectator, and off other players' lists. The join and leave messages and `/list` still name you |
+| `/vanish` | Spectator, but the player list shows your name as usual. `/vanish` or `/unvanish` to come back |
+| `/vanish fake`, `/unvanish fake` | Also off the list, with the game's leave and join messages. `/list` still names you, and a real logout says "left" again |
 | `/gm <mode>` | Your own game mode |
 | `/smite <player> [damage]` | Lightning, harmless unless `damage` (which also starts fires) |
 | `/spawnfor <player> <mob>` | 3 blocks behind them |
