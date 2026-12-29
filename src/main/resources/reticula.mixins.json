@@ -8,6 +8,7 @@
 		"GlowSquidBucketableMixin",
 		"CraftingMenuLockedRecipesMixin",
 		"InventoryMenuWornItemsMixin",
+		"PlayerListOfflineInvseeMixin",
 		"LivingEntityElytraRocketMixin",
 		"ServerGamePacketListenerImplWornItemsMixin",
 		"TheEndBiomeSourceCellsMixin"

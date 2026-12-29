@@ -7,7 +7,7 @@ Trustworthy only with `online-mode=true`.
 |---|---|
 | `/restoreinv <player> [deaths_ago]` | Gives back what they carried at one of their last 5 deaths, once each |
 | `/whispers <sender> <receiver>` | `/msg` both ways, last 24 hours. Logged to `whisper_logs/` |
-| `/invsee <player> [ender\|backpack\|belt]` | Their things, live. Read-only while the owner is in spectator, so also while vanished |
+| `/invsee <player> [ender\|backpack\|belt]` | Their things, live. The inventory and ender chest also open and edit while they are offline (the screen shuts if they join). Read-only while the owner is in spectator, so also while vanished |
 | `/lastdeath <player>` | Where and why, and takes you there |
 | `/unstuck <player>` | Moves them to the nearest safe spot |
 | `/goto <player>`, `/goto return` | There, and back to where you were before the first jump |

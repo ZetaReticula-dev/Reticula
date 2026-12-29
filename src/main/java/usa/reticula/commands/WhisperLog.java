@@ -25,7 +25,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.MessageArgument;
-import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,15 +44,7 @@ final class WhisperLog {
 
 	static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
 		logMessages(dispatcher);
-		final SuggestionProvider<CommandSourceStack> online = SuggestionProviders.serverOnly((server, context, builder) -> {
-			for (final ServerPlayer player : server.getPlayerList().getPlayers()) {
-				final String name = player.getGameProfile().name();
-				if (name.regionMatches(true, 0, builder.getRemaining(), 0, builder.getRemaining().length())) {
-					builder.suggest(name);
-				}
-			}
-			return builder.buildFuture();
-		});
+		final SuggestionProvider<CommandSourceStack> online = ReticulaCommands.onlineNames();
 		// Plain words, not player selectors, so that someone who has logged off can still be looked up.
 		dispatcher.register(Commands.literal("whispers")
 				.requires(ReticulaCommands.ownerOnly())
