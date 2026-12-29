@@ -72,6 +72,8 @@ tasks.register("clientSnapshot", Jar) {
 
 tasks.named("runClient") {
 	dependsOn "clientSnapshot"
+	// The owner's commands (commands/ReticulaCommands) go by name.
+	args "--username", "ZetaReticula"
 	classpath = files(tasks.named("clientSnapshot")) + sourceSets.main.runtimeClasspath.minus(sourceSets.main.output)
 }
 

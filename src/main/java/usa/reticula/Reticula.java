@@ -1,5 +1,6 @@
 package usa.reticula;
 
+import usa.reticula.commands.ReticulaCommands;
 import usa.reticula.blocks.custom.power_armor.PowerArmor;
 import usa.reticula.blocks.custom.machine.MachineRecipe;
 import usa.reticula.blocks.custom.power.PowerNets;
@@ -112,6 +113,7 @@ public class Reticula implements ModInitializer {
 		WornHat.bootstrap();
 		WornToolBelt.bootstrap();
 		WornBackpack.bootstrap();
+		ReticulaCommands.bootstrap();
 		ReticulaConfiguredFeatures.bootstrap();
 		ReticulaBiomes.bootstrap();
 		ReticulaDensityFunctions.bootstrap();
