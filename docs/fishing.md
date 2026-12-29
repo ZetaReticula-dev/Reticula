@@ -21,7 +21,9 @@ Built 2026-12-27, not yet played in game. Code: `items/custom/fishing/`. No mixi
 
 - Kinds: fish (`#minecraft:fishes`), treasure (`#reticula:fishing_treasure` or anything enchanted), trash (the rest).
 - Motions: DART, GLIDE, SINK (heavy), DRIFT (trash). Luck of the Sea makes the net 3 px taller per level.
+- Icons are vanilla-rendered items, one per kind: largemouth bass, enchanted book, leather boots.
 - Game rule `reticula:fishing_minigame` (default on); off = vanilla reeling. Hooked mobs and empty reels are always vanilla.
-- Balance was tuned with simulated players (0.2-0.4 s reactions): trash and easy fish ~100%, sturgeon/swordfish/anglerfish ~40-50%
-  for an average one, treasure ~65%; doing nothing wins (almost) never.
-- Art: `dev_textures/fishing_minigame/gen.py` -> `textures/gui/sprites/fishing/`.
+- Balance (made harder 2026-12-28, Stardew-like) was tuned with a simulated player that anticipates better than most people:
+  at 0.25 s reactions trash and easy fish ~100%, treasure ~90%, anglerfish/sturgeon ~50-60%, swordfish ~5%; doing nothing
+  wins (almost) never. Not yet judged by hand.
+- Art: `dev_textures/fishing_minigame/gen.py` -> `textures/gui/sprites/fishing/` (panel and net only).

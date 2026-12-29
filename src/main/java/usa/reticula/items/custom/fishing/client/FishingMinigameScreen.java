@@ -12,9 +12,12 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import usa.reticula.Reticula;
+import usa.reticula.items.ReticulaItems;
 import usa.reticula.items.custom.fishing.FishingMinigame;
 import usa.reticula.items.custom.fishing.FishingMinigameEvents;
 
@@ -42,7 +45,9 @@ public class FishingMinigameScreen extends Screen {
 
 	private final int id;
 	private final FishingMinigame game;
-	private final Identifier icon;
+	private final ItemStack icon;
+	/** Set by any press, so a tap shorter than a tick still counts. */
+	private boolean tapped;
 	private boolean mouseHeld;
 	private boolean keyHeld;
 	private boolean resultSent;
@@ -51,7 +56,16 @@ public class FishingMinigameScreen extends Screen {
 		super(Component.translatable("fishing.reticula." + name(setup.kind())));
 		this.id = id;
 		this.game = new FishingMinigame(setup);
-		this.icon = Reticula.id("fishing/" + name(setup.kind()));
+		this.icon = new ItemStack(icon(setup.kind()));
+	}
+
+	/** One stand-in per kind: the client is never told what is actually on the hook. */
+	private static Item icon(final FishingMinigame.Kind kind) {
+		return switch (kind) {
+			case FISH -> ReticulaItems.LARGEMOUTH_BASS;
+			case TREASURE -> Items.ENCHANTED_BOOK;
+			case TRASH -> Items.LEATHER_BOOTS;
+		};
 	}
 
 	private static String name(final FishingMinigame.Kind kind) {
@@ -76,7 +90,8 @@ public class FishingMinigameScreen extends Screen {
 
 	@Override
 	public void tick() {
-		this.game.tick(this.mouseHeld || this.keyHeld);
+		this.game.tick(this.mouseHeld || this.keyHeld || this.tapped);
+		this.tapped = false;
 		if (this.game.isOver()) {
 			this.sendResult(this.game.isWon());
 			this.onClose();
@@ -101,6 +116,7 @@ public class FishingMinigameScreen extends Screen {
 	@Override
 	public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
 		this.mouseHeld = true;
+		this.tapped = true;
 		return true;
 	}
 
@@ -114,6 +130,7 @@ public class FishingMinigameScreen extends Screen {
 	public boolean keyPressed(final KeyEvent event) {
 		if (event.key() == InputConstants.KEY_SPACE) {
 			this.keyHeld = true;
+			this.tapped = true;
 			return true;
 		}
 		return super.keyPressed(event);
@@ -153,16 +170,25 @@ public class FishingMinigameScreen extends Screen {
 		graphics.blitSprite(GuiPipeline.TEXTURED, PANEL, left, top, PANEL_WIDTH, PANEL_HEIGHT);
 
 		final int netSize = this.game.netSize();
-		graphics.blitSprite(GuiPipeline.TEXTURED, this.game.isCovered() ? NET_COVERING : NET, left + TRACK_X,
-				trackBottom - Math.round(this.game.netPos(partialTick)) - netSize, FishingMinigame.CATCH_SIZE, netSize);
-		graphics.blitSprite(GuiPipeline.TEXTURED, this.icon, left + TRACK_X,
-				trackBottom - Math.round(this.game.catchPos(partialTick)) - FishingMinigame.CATCH_SIZE, FishingMinigame.CATCH_SIZE, FishingMinigame.CATCH_SIZE);
+		// Moved through the pose rather than by rounding to whole GUI pixels, so they glide at any GUI scale.
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(left + TRACK_X, trackBottom - this.game.netPos(partialTick) - netSize);
+		graphics.blitSprite(GuiPipeline.TEXTURED, this.game.isCovered() ? NET_COVERING : NET, 0, 0, FishingMinigame.CATCH_SIZE, netSize);
+		graphics.pose().popMatrix();
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(left + TRACK_X, trackBottom - this.game.catchPos(partialTick) - FishingMinigame.CATCH_SIZE);
+		graphics.fakeItem(this.icon, 0, 0);
+		graphics.pose().popMatrix();
 
 		final float progress = this.game.progress(partialTick);
-		final int filled = Mth.ceil(progress * FishingMinigame.TRACK_HEIGHT);
 		final int color = progress < 0.25F ? BAR_LOW : progress < 0.6F ? BAR_MIDDLE : BAR_HIGH;
-		graphics.fill(left + BAR_X, trackBottom - filled, left + BAR_X + BAR_WIDTH, trackBottom, color);
-		graphics.fill(left + BAR_X, trackBottom - filled, left + BAR_X + 1, trackBottom, BAR_SHINE);
+		// Drawn full height and squashed upward from the bottom, for the same reason.
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(left + BAR_X, trackBottom);
+		graphics.pose().scale(1.0F, progress);
+		graphics.fill(0, -FishingMinigame.TRACK_HEIGHT, BAR_WIDTH, 0, color);
+		graphics.fill(0, -FishingMinigame.TRACK_HEIGHT, 1, 0, BAR_SHINE);
+		graphics.pose().popMatrix();
 
 		graphics.centeredText(this.font, this.title, left + PANEL_WIDTH / 2, top - 12, -1);
 		graphics.centeredText(this.font, HINT, left + PANEL_WIDTH / 2, top + PANEL_HEIGHT + 4, -1);
