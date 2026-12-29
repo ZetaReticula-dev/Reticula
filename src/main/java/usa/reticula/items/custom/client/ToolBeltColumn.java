@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Util;
 import net.minecraft.world.inventory.Slot;
 
 import org.jspecify.annotations.Nullable;
@@ -22,9 +21,9 @@ import usa.reticula.mixin.AbstractContainerScreenAccessor;
 
 /**
  * The drawer that holds the worn tool belt's slots in a container screen. Closed, it's a tab with the belt on it, on the
- * window's right edge. Clicking that slides out a panel over the window's right border, with the border between them
+ * window's right edge. Clicking that opens a panel over the window's right border, with the border between them
  * opened up so the two read as one, and clicking the panel's right edge puts it away. The slots themselves are ordinary
- * menu slots, which the screen draws once the drawer is all the way out; this draws the rest, and says where it is so that
+ * menu slots, which the screen draws while the drawer is open; this draws the rest, and says where it is so that
  * clicks on it don't count as outside the window, and so potion effects and JEI's item list keep off it.
  */
 public final class ToolBeltColumn {
@@ -45,11 +44,9 @@ public final class ToolBeltColumn {
 
 	private static final int ARROW = 0xFF555555;
 	private static final int ARROW_HOVERED = 0xFFFFFFFF;
-	private static final long SLIDE_MILLIS = 160;
 
 	/** Kept from one screen to the next. */
 	private static boolean open;
-	private static long toggledAt = -SLIDE_MILLIS;
 
 	private ToolBeltColumn() {}
 
@@ -65,19 +62,12 @@ public final class ToolBeltColumn {
 		return screen instanceof ContainerScreen || screen instanceof ShulkerBoxScreen ? height - 1 : height;
 	}
 
-	/** @return how far out the drawer is, from 0 to 1, slowing down towards the end */
-	private static double out() {
-		final double left = 1.0 - Math.clamp((Util.getMillis() - toggledAt) / (double) SLIDE_MILLIS, 0.0, 1.0);
-		final double moved = 1.0 - left * left * left;
-		return open ? moved : 1.0 - moved;
-	}
-
-	/** Whether the slots are where they can be used, rather than put away or on the move. */
+	/** Whether the slots are out where they can be used, rather than put away. */
 	public static boolean showsSlots(final AbstractContainerScreen<?> screen) {
-		return first(screen) != null && out() == 1.0;
+		return open && first(screen) != null;
 	}
 
-	/** @return the open drawer or the tab, relative to the screen, or null without a belt. A sliding drawer counts as where it's going. */
+	/** @return the open drawer or the tab, relative to the screen, or null without a belt. */
 	public static @Nullable Rect2i panel(final AbstractContainerScreen<?> screen) {
 		final Slot first = first(screen);
 		if (first == null) {
@@ -119,7 +109,6 @@ public final class ToolBeltColumn {
 			return false;
 		}
 		open = !open;
-		toggledAt = Util.getMillis();
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 		return true;
 	}
@@ -134,42 +123,27 @@ public final class ToolBeltColumn {
 		if (first == null) {
 			return;
 		}
-		final int right = right(screen);
-		final double out = out();
 		final boolean hovered = isOnHandle(screen, graphics.mouseX(), graphics.mouseY());
-		if (out < 1.0) {
+		if (open) {
+			extractDrawer(graphics, screen, first, hovered);
+		} else {
 			final Rect2i tab = tab(screen, first);
 			widen(graphics, screen, tab);
-			graphics.fakeItem(PlayerWornItems.of(Minecraft.getInstance().player).getItem(PlayerWornItems.BELT), right + 1, tab.getY() + (TAB_HEIGHT - 16) / 2);
-		}
-		if (out == 1.0) {
-			extractDrawer(graphics, screen, first, 0, hovered);
-		} else if (out > 0.0) {
-			// Comes out from behind the window, bringing its items along.
-			graphics.enableScissor(right - 1, 0, right + EXTRA_WIDTH, screen.height);
-			extractDrawer(graphics, screen, first, (int) Math.round((1.0 - out) * EXTRA_WIDTH), hovered);
-			graphics.disableScissor();
+			graphics.fakeItem(PlayerWornItems.of(Minecraft.getInstance().player).getItem(PlayerWornItems.BELT), right(screen) + 1, tab.getY() + (TAB_HEIGHT - 16) / 2);
 		}
 		if (hovered) {
 			graphics.setTooltipForNextFrame(Component.translatable(open ? "gui.reticula.tool_belt.close" : "gui.reticula.tool_belt.open"), graphics.mouseX(), graphics.mouseY());
 		}
 	}
 
-	/** @param in how far it still has to come out */
-	private static void extractDrawer(final GuiGraphicsExtractor graphics, final AbstractContainerScreen<?> screen, final Slot first, final int in, final boolean hovered) {
+	private static void extractDrawer(final GuiGraphicsExtractor graphics, final AbstractContainerScreen<?> screen, final Slot first, final boolean hovered) {
 		final AbstractContainerScreenAccessor window = (AbstractContainerScreenAccessor) screen;
 		final Rect2i drawer = drawer(screen, first);
-		final int right = drawer.getX() + drawer.getWidth() - in;
-		widen(graphics, screen, new Rect2i(drawer.getX(), drawer.getY(), drawer.getWidth() - in, drawer.getHeight()));
+		final int right = drawer.getX() + drawer.getWidth();
+		widen(graphics, screen, drawer);
 		for (final Slot slot : screen.getMenu().slots) {
 			if (slot instanceof ToolBeltContentSlot) {
-				final int x = window.reticula$leftPos() + slot.x - in;
-				final int y = window.reticula$topPos() + slot.y;
-				PlainPanel.slot(graphics, x, y);
-				if (in > 0) {
-					graphics.item(slot.getItem(), x, y);
-					graphics.itemDecorations(screen.getFont(), slot.getItem(), x, y);
-				}
+				PlainPanel.slot(graphics, window.reticula$leftPos() + slot.x, window.reticula$topPos() + slot.y);
 			}
 		}
 		// An arrow pointing back in, on the edge that closes it.
