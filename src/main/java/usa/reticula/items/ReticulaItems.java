@@ -111,6 +111,7 @@ import usa.reticula.items.custom.RedstoneStrikerItem;
 import usa.reticula.items.custom.SkinTalismanItem;
 import usa.reticula.items.custom.StatueItem;
 import usa.reticula.items.custom.ToolBeltItem;
+import usa.reticula.items.custom.fishing.AnglersBestiaryItem;
 
 public final class ReticulaItems {
 	public static final Item GLOW_SQUID_BUCKET;
@@ -203,6 +204,7 @@ public final class ReticulaItems {
 	public static final Item FORGE_HANDBOOK;
 	public static final Item ENGINEERS_HANDBOOK;
 	public static final Item COOK_BOOK;
+	public static final Item ANGLERS_BESTIARY;
 	public static final Item ENCHANTERS_CODEX;
 	public static final Item SPELL_BOOK;
 	public static final Item TIDAL_TABLET;
@@ -1537,6 +1539,7 @@ public final class ReticulaItems {
 		ENGINEERS_HANDBOOK = registerItem("engineers_handbook", GuideBookItem::new, new Item.Properties().stacksTo(1));
 		ENCHANTERS_CODEX = registerItem("enchanters_codex", GuideBookItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 		COOK_BOOK = registerItem("cook_book", GuideBookItem::new, new Item.Properties().stacksTo(1));
+		ANGLERS_BESTIARY = registerItem("anglers_bestiary", AnglersBestiaryItem::new, new Item.Properties().stacksTo(1));
 		SPELL_BOOK = registerItem("spell_book", SpellBookItem::new, new Item.Properties().stacksTo(16));
 		TIDAL_TABLET = registerItem("tidal_tablet", properties -> new EnchantingTabletItem(properties, List.of(Enchantments.RESPIRATION, Enchantments.AQUA_AFFINITY, Enchantments.DEPTH_STRIDER, Enchantments.IMPALING, Enchantments.RIPTIDE, Enchantments.LOYALTY, Enchantments.CHANNELING)),
 				new Item.Properties().stacksTo(16).rarity(Rarity.RARE).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
@@ -3394,6 +3397,7 @@ public final class ReticulaItems {
 					output.insertAfter(FORGE_HANDBOOK, ENGINEERS_HANDBOOK);
 					output.insertAfter(FORGE_HANDBOOK, ENCHANTERS_CODEX);
 					output.insertAfter(ENCHANTERS_CODEX, COOK_BOOK);
+					output.insertAfter(COOK_BOOK, ANGLERS_BESTIARY);
 					output.insertAfter(ENCHANTERS_CODEX, SPELL_BOOK);
 					output.insertAfter(SPELL_BOOK, BLANK_TABLET);
 					output.insertAfter(BLANK_TABLET, TIDAL_TABLET);

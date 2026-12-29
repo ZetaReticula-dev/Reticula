@@ -115,6 +115,11 @@ public final class FishingCatches {
 		});
 	}
 
+	/** How hard a fish fights, from 0 to 1. */
+	public static float difficulty(final Item fish) {
+		return FISH_FIGHTS.getOrDefault(fish, OTHER_FISH_FIGHT).difficulty();
+	}
+
 	static FishingMinigame.Setup setup(final ItemStack caught, final float luck, final RandomSource random) {
 		final Kind kind;
 		final Fight fight;
