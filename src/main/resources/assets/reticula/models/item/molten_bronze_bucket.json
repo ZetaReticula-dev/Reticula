@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "reticula:item/molten_copper_bucket"
+    "layer0": "reticula:item/molten_bronze_bucket"
   }
 }

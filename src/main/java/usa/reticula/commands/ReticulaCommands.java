@@ -4,6 +4,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.permission.v1.PermissionContext;
 import net.fabricmc.fabric.api.permission.v1.PermissionEvents;
@@ -14,6 +15,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -79,6 +81,19 @@ public final class ReticulaCommands {
 		return isOwner(context.getSource()) && (context.getInput().replaceFirst("^/", "") + " ").startsWith(command + " ")
 				? context.getSource().getPlayer()
 				: null;
+	}
+
+	/** Tab completion for an argument that is a plain name, so that it can also be somebody who isn't on. */
+	static SuggestionProvider<CommandSourceStack> onlineNames() {
+		return SuggestionProviders.serverOnly((server, context, builder) -> {
+			for (final ServerPlayer player : server.getPlayerList().getPlayers()) {
+				final String name = player.getGameProfile().name();
+				if (name.regionMatches(true, 0, builder.getRemaining(), 0, builder.getRemaining().length())) {
+					builder.suggest(name);
+				}
+			}
+			return builder.buildFuture();
+		});
 	}
 
 	static LiteralArgumentBuilder<CommandSourceStack> literal(final String name) {

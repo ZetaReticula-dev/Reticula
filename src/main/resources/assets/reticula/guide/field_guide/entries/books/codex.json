@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.codex.title",
+  "icon": "reticula:enchanters_codex",
+  "sort": 5,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:enchanters_codex",
+      "text": "guide.reticula.field.codex.text"
+    }
+  ]
+}

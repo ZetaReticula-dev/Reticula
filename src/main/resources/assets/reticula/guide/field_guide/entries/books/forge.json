@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.forge.title",
+  "icon": "reticula:forge_handbook",
+  "sort": 3,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:forge_handbook",
+      "text": "guide.reticula.field.forge.text"
+    }
+  ]
+}

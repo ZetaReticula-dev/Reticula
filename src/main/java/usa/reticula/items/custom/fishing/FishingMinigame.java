@@ -13,14 +13,16 @@ public final class FishingMinigame {
 	/** Played for longer than this, the catch gets away. */
 	public static final int MAX_TICKS = 1200;
 
-	private static final float START_PROGRESS = 0.35F;
+	private static final float START_PROGRESS = 0.3F;
 	/** Above a resting net, so doing nothing never lands a catch by itself. */
 	private static final float START_HEIGHT = 42.0F;
 	private static final int GRACE_TICKS = 25;
-	private static final float RISE = 0.6F;
-	private static final float FALL = 0.5F;
-	private static final float DRAG = 0.94F;
-	private static final float BOUNCE = 0.35F;
+	private static final float RISE = 0.55F;
+	private static final float FALL = 0.55F;
+	private static final float DRAG = 0.92F;
+	/** While the catch is in the net its own weight is damped, so it is easier to hover over a catch than to reach it. */
+	private static final float COVERED_GRIP = 0.7F;
+	private static final float BOUNCE = 0.55F;
 	private static final float NET_MARGIN = 2.0F;
 
 	public enum Kind {
@@ -53,6 +55,7 @@ public final class FishingMinigame {
 	private float netPos;
 	private float netVelocity;
 	private float catchPos;
+	private float catchVelocity;
 	private float catchTarget;
 	private int untilMove;
 	private float oldNetPos;
@@ -63,9 +66,9 @@ public final class FishingMinigame {
 		this.setup = setup;
 		this.random = new Random(setup.seed());
 		final float difficulty = setup.difficulty();
-		this.netSize = Math.clamp(44.0F - 16.0F * difficulty + 3.0F * setup.luck(), 24.0F, 64.0F);
+		this.netSize = Math.clamp(36.0F - 10.0F * difficulty + 3.0F * setup.luck(), 22.0F, 56.0F);
 		this.gain = gain(setup.kind(), difficulty);
-		this.loss = 0.007F + 0.005F * difficulty;
+		this.loss = 0.008F + 0.002F * difficulty;
 		this.catchPos = START_HEIGHT;
 		this.catchTarget = this.catchPos;
 		this.oldCatchPos = this.catchPos;
@@ -74,9 +77,9 @@ public final class FishingMinigame {
 
 	private static float gain(final Kind kind, final float difficulty) {
 		return switch (kind) {
-			case TRASH -> 0.014F;
-			case FISH -> 0.015F - 0.006F * difficulty;
-			case TREASURE -> 0.009F;
+			case TRASH -> 0.012F;
+			case FISH -> 0.011F - 0.004F * difficulty;
+			case TREASURE -> 0.007F;
 		};
 	}
 
@@ -107,51 +110,65 @@ public final class FishingMinigame {
 	}
 
 	private void moveNet(final boolean reeling) {
-		this.netVelocity = (this.netVelocity + (reeling ? RISE : -FALL)) * DRAG;
+		final float grip = this.isCovered() ? COVERED_GRIP : 1.0F;
+		this.netVelocity = (this.netVelocity + (reeling ? RISE : -FALL) * grip) * DRAG;
 		this.netPos += this.netVelocity;
 		final float top = TRACK_HEIGHT - this.netSize;
 		if (this.netPos < 0.0F) {
 			this.netPos = 0.0F;
-			this.netVelocity = this.netVelocity < -1.5F ? -this.netVelocity * BOUNCE : 0.0F;
+			this.netVelocity = this.netVelocity < -1.2F ? -this.netVelocity * BOUNCE : 0.0F;
 		} else if (this.netPos > top) {
 			this.netPos = top;
 			this.netVelocity = 0.0F;
 		}
 	}
 
+	/**
+	 * Picks where the catch is heading, then steers it there with limited acceleration: it speeds up, slows down and turns
+	 * instead of snapping between speeds.
+	 */
 	private void moveCatch() {
 		final float difficulty = this.setup.difficulty();
 		final float top = TRACK_HEIGHT - CATCH_SIZE;
 		final boolean move = --this.untilMove <= 0;
 		final float speed;
+		final float agility;
 		switch (this.setup.motion()) {
 			case DART -> {
-				speed = 1.5F + 3.0F * difficulty;
+				speed = 2.0F + 1.4F * difficulty;
+				agility = 0.2F + 0.25F * difficulty;
 				if (move) {
-					final float reach = 25.0F + 45.0F * difficulty;
-					this.catchTarget = this.catchPos + (this.random.nextFloat() * 2.0F - 1.0F) * reach;
-					this.untilMove = 14 + this.random.nextInt(26);
+					final float reach = 30.0F + 38.0F * difficulty;
+					final float along = this.random.nextFloat() * reach + 12.0F;
+					// Away from the nearer end when it would run into it, so a dart is never wasted against a wall.
+					final boolean up = this.catchPos < along ? true : this.catchPos > top - along ? false : this.random.nextBoolean();
+					this.catchTarget = this.catchPos + (up ? along : -along);
+					this.untilMove = 12 + this.random.nextInt(28 - (int) (8.0F * difficulty));
 				}
 			}
 			case GLIDE -> {
-				speed = 0.9F + 1.0F * difficulty;
-				if (move || Math.abs(this.catchTarget - this.catchPos) < 1.0F) {
+				speed = 1.3F + 1.1F * difficulty;
+				agility = 0.1F + 0.1F * difficulty;
+				if (move || Math.abs(this.catchTarget - this.catchPos) < 2.0F) {
 					final float along = this.random.nextFloat() * top * 0.4F;
 					this.catchTarget = this.catchPos > top / 2.0F ? along : top - along;
-					this.untilMove = 40 + this.random.nextInt(40);
+					this.untilMove = 30 + this.random.nextInt(35);
 				}
 			}
 			case SINK -> {
 				if (move) {
-					this.catchTarget = this.catchPos + 22.0F + this.random.nextFloat() * (18.0F + 22.0F * difficulty);
-					this.untilMove = 35 + this.random.nextInt(35);
-				} else if (this.catchTarget <= this.catchPos + 1.0F) {
+					this.catchTarget = this.catchPos + 30.0F + this.random.nextFloat() * (20.0F + 30.0F * difficulty);
+					this.untilMove = 30 + this.random.nextInt(30);
+				} else if (this.catchTarget <= this.catchPos + 2.0F) {
 					this.catchTarget = 0.0F;
 				}
-				speed = this.catchTarget > this.catchPos ? 1.8F + 1.4F * difficulty : 0.6F + 0.7F * difficulty;
+				final boolean lurching = this.catchTarget > this.catchPos;
+				speed = lurching ? 3.0F + 2.7F * difficulty : 1.2F + 1.6F * difficulty;
+				agility = lurching ? 0.25F + 0.2F * difficulty : 0.1F;
 			}
 			default -> {
-				speed = 1.0F;
+				speed = 1.1F;
+				agility = 0.08F;
 				if (move) {
 					this.catchTarget = top * (0.1F + 0.8F * this.random.nextFloat());
 					this.untilMove = 25 + this.random.nextInt(30);
@@ -159,7 +176,13 @@ public final class FishingMinigame {
 			}
 		}
 		this.catchTarget = Math.clamp(this.catchTarget, 0.0F, top);
-		this.catchPos += Math.clamp((this.catchTarget - this.catchPos) * 0.3F, -speed, speed);
+		final float wanted = Math.clamp((this.catchTarget - this.catchPos) * 0.2F, -speed, speed);
+		this.catchVelocity += (wanted - this.catchVelocity) * agility;
+		this.catchPos += this.catchVelocity;
+		if (this.catchPos < 0.0F || this.catchPos > top) {
+			this.catchPos = Math.clamp(this.catchPos, 0.0F, top);
+			this.catchVelocity = 0.0F;
+		}
 	}
 
 	public boolean isCovered() {

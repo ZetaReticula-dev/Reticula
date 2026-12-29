@@ -1,0 +1,6 @@
+{
+	"parent": "reticula:block/belt/down_end",
+	"textures": {
+		"belt": "reticula:block/belt_slope_3"
+	}
+}
