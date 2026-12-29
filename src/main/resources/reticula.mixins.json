@@ -9,6 +9,8 @@
 		"CraftingMenuLockedRecipesMixin",
 		"InventoryMenuWornItemsMixin",
 		"PlayerListOfflineInvseeMixin",
+		"ItemEntityDeathDropMixin",
+		"LivingEntityDeathDropMixin",
 		"LivingEntityElytraRocketMixin",
 		"ServerGamePacketListenerImplWornItemsMixin",
 		"TheEndBiomeSourceCellsMixin"
