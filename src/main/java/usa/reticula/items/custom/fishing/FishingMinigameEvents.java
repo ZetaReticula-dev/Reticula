@@ -61,6 +61,8 @@ public final class FishingMinigameEvents {
 	private static int nextId;
 	/** The fight being reeled in right now, whose catch replaces what vanilla rolls. */
 	private static @Nullable Fight landing;
+	/** Whether a catch is only being picked for the minigame: it isn't caught yet, so the bestiary must not count it. */
+	private static boolean rolling;
 
 	private static final class Fight {
 		private final int id;
@@ -141,9 +143,15 @@ public final class FishingMinigameEvents {
 		ServerTickEvents.END_SERVER_TICK.register(server -> tick());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> FIGHTS.clear());
 		LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
-			if (landing != null && holder.is(BuiltInLootTables.FISHING) && context.getOptional(LootContextParams.THIS_ENTITY) == landing.hook) {
+			if (rolling || !holder.is(BuiltInLootTables.FISHING) || !(context.getOptional(LootContextParams.THIS_ENTITY) instanceof final FishingHook hook)) {
+				return;
+			}
+			if (landing != null && hook == landing.hook) {
 				drops.clear();
 				drops.addAll(landing.items);
+			}
+			if (hook.getPlayerOwner() instanceof final ServerPlayer angler) {
+				FishBestiary.record(angler, drops);
 			}
 		});
 	}
@@ -174,7 +182,13 @@ public final class FishingMinigameEvents {
 				.withParameter(LootContextParams.THIS_ENTITY, hook)
 				.withLuck(luck)
 				.create(LootContextParamSets.FISHING);
-		final List<ItemStack> items = serverLevel.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING).getRandomItems(params);
+		final List<ItemStack> items;
+		rolling = true;
+		try {
+			items = serverLevel.getServer().reloadableRegistries().getLootTable(BuiltInLootTables.FISHING).getRandomItems(params);
+		} finally {
+			rolling = false;
+		}
 		if (items.isEmpty()) {
 			return InteractionResult.PASS;
 		}

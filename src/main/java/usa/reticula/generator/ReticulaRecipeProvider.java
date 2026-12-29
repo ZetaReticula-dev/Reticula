@@ -2852,6 +2852,12 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.BOWL), has(Items.BOWL))
                         .save(this.output);
 
+                shapeless(RecipeCategory.MISC, ReticulaItems.ANGLERS_BESTIARY)
+                        .requires(Items.BOOK)
+                        .requires(ItemTags.FISHES)
+                        .unlockedBy("has_fish", has(ItemTags.FISHES))
+                        .save(this.output);
+
                 shapeless(RecipeCategory.MISC, ReticulaBlocks.TOOL_BENCH)
                         .requires(Blocks.CRAFTING_TABLE)
                         .requires(ReticulaItems.BLANK_TEMPLATE)

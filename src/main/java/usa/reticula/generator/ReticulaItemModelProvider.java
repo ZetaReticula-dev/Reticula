@@ -153,6 +153,7 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateFlatItem(ReticulaItems.FIELD_GUIDE, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.FORGE_HANDBOOK, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.COOK_BOOK, ModelTemplates.FLAT_ITEM);
+		itemModelGenerator.generateFlatItem(ReticulaItems.ANGLERS_BESTIARY, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.ENCHANTERS_CODEX, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.BLANK_SAND_CAST, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.PICKAXE_HEAD_SAND_CAST, ModelTemplates.FLAT_ITEM);

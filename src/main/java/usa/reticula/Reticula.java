@@ -40,6 +40,7 @@ import usa.reticula.items.custom.SkinTalismanNetworking;
 import usa.reticula.items.custom.GlowSquidBucketEvents;
 import usa.reticula.items.custom.GliderStamina;
 import usa.reticula.items.custom.enchanting.EnchantingTablets;
+import usa.reticula.items.custom.fishing.FishBestiary;
 import usa.reticula.items.custom.fishing.FishingCatches;
 import usa.reticula.items.custom.fishing.FishingMinigameEvents;
 import usa.reticula.items.custom.ender.ThemedEyes;
@@ -102,6 +103,7 @@ public class Reticula implements ModInitializer {
 		GlowSquidBucketEvents.bootstrap();
 		KnifeLootEvents.bootstrap();
 		AbandonedCampLootEvents.bootstrap();
+		FishBestiary.bootstrap();
 		FishingCatches.bootstrap();
 		FishingMinigameEvents.bootstrap();
 		EnchantingTablets.bootstrap();

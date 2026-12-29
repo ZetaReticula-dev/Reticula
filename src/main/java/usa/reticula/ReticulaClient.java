@@ -68,7 +68,9 @@ import usa.reticula.blocks.custom.sawmill.client.SawmillScreen;
 import usa.reticula.blocks.custom.enchanting.client.EnchantingInfuserRenderer;
 import usa.reticula.blocks.custom.enchanting.client.EnchantingInfuserScreen;
 import usa.reticula.items.custom.enchanting.client.SpellBookScreen;
+import usa.reticula.items.custom.fishing.AnglersBestiaryItem;
 import usa.reticula.items.custom.fishing.FishingMinigameEvents;
+import usa.reticula.items.custom.fishing.client.AnglersBestiaryScreen;
 import usa.reticula.items.custom.fishing.client.FishingMinigameScreen;
 import usa.reticula.blocks.custom.client.BarkBasketScreen;
 import usa.reticula.blocks.custom.client.CraftingBenchRenderer;
@@ -348,6 +350,7 @@ public class ReticulaClient implements ClientModInitializer {
 			minecraft.schedule(() -> minecraft.gui.setScreen(SkinInputScreen.forPlayerMask(minecraft.gui.screen(), slot)));
 		});
 		GuideBookItem.setScreenOpener(book -> Minecraft.getInstance().gui.setScreen(new GuideBookScreen(book)));
+		AnglersBestiaryItem.setScreenOpener(() -> Minecraft.getInstance().gui.setScreen(new AnglersBestiaryScreen()));
 		// Guide books are client resources (assets/<namespace>/guide/<book>/), so resource packs can restyle them and F3+T reloads them.
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Reticula.id("guide_books"), new GuideBookLoader());
 		PictureInPictureRendererRegistry.register(context -> new MultiblockPictureRenderer(context.minecraft()));
