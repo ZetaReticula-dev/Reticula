@@ -12,13 +12,11 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import usa.reticula.creative_tabs.ReticulaItemsTab;
+import usa.reticula.creative_tabs.ReticulaCreativeTabs;
 import usa.reticula.blocks.ReticulaBlockEntities;
 import usa.reticula.blocks.ReticulaBlocks;
 import usa.reticula.components.ReticulaDataComponents;
 import usa.reticula.effects.ReticulaMobEffects;
-import usa.reticula.creative_tabs.ReticulaBlocksTab;
-import usa.reticula.creative_tabs.ReticulaWoodVariantsTab;
 import usa.reticula.blocks.custom.FletchingTableEvents;
 import usa.reticula.blocks.custom.MelonCarvingEvents;
 import usa.reticula.blocks.custom.PumpkinPieEvents;
@@ -86,8 +84,6 @@ public class Reticula implements ModInitializer {
 		PowerNets.register();
 		ShaftNets.register();
 		PowerArmor.register();
-		ReticulaBlocksTab.bootstrap();
-		ReticulaWoodVariantsTab.bootstrap();
 		PumpkinPieEvents.bootstrap();
 		MilkBottleEvents.bootstrap();
 		XpTankEvents.bootstrap();
@@ -119,7 +115,7 @@ public class Reticula implements ModInitializer {
 		ReticulaConfiguredFeatures.bootstrap();
 		ReticulaBiomes.bootstrap();
 		ReticulaDensityFunctions.bootstrap();
-		ReticulaItemsTab.bootstrap();
+		ReticulaCreativeTabs.bootstrap();
 	}
 
 	public static Identifier id(String path) {
