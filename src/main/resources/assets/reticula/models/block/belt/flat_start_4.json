@@ -1,0 +1,6 @@
+{
+	"parent": "reticula:block/belt/flat_start",
+	"textures": {
+		"belt": "reticula:block/belt_4"
+	}
+}
