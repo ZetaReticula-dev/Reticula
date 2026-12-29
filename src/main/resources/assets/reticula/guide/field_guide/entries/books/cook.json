@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.cook.title",
+  "icon": "reticula:cook_book",
+  "sort": 2,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:cook_book",
+      "text": "guide.reticula.field.cook.text"
+    }
+  ]
+}

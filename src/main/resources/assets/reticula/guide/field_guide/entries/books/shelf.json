@@ -1,0 +1,11 @@
+{
+  "name": "guide.reticula.field.shelf.title",
+  "icon": "minecraft:bookshelf",
+  "sort": 1,
+  "pages": [
+    {
+      "type": "text",
+      "text": "guide.reticula.field.shelf.text"
+    }
+  ]
+}
