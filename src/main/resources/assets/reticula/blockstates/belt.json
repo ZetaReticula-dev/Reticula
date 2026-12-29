@@ -16,63 +16,63 @@
 			"y": 270
 		},
 		"facing=north,part=start,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_start"
+			"model": "reticula:block/belt/down_start_1"
 		},
 		"facing=east,part=start,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_1",
 			"y": 90
 		},
 		"facing=south,part=start,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_1",
 			"y": 180
 		},
 		"facing=west,part=start,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_1",
 			"y": 270
 		},
 		"facing=north,part=start,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_start"
+			"model": "reticula:block/belt/down_start_2"
 		},
 		"facing=east,part=start,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_2",
 			"y": 90
 		},
 		"facing=south,part=start,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_2",
 			"y": 180
 		},
 		"facing=west,part=start,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_2",
 			"y": 270
 		},
 		"facing=north,part=start,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_start"
+			"model": "reticula:block/belt/down_start_3"
 		},
 		"facing=east,part=start,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_3",
 			"y": 90
 		},
 		"facing=south,part=start,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_3",
 			"y": 180
 		},
 		"facing=west,part=start,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_3",
 			"y": 270
 		},
 		"facing=north,part=start,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_start"
+			"model": "reticula:block/belt/down_start_4"
 		},
 		"facing=east,part=start,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_4",
 			"y": 90
 		},
 		"facing=south,part=start,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_4",
 			"y": 180
 		},
 		"facing=west,part=start,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_start",
+			"model": "reticula:block/belt/down_start_4",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=down,speed=0": {
@@ -91,63 +91,63 @@
 			"y": 270
 		},
 		"facing=north,part=middle,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_middle"
+			"model": "reticula:block/belt/down_middle_1"
 		},
 		"facing=east,part=middle,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_1",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_1",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_1",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_middle"
+			"model": "reticula:block/belt/down_middle_2"
 		},
 		"facing=east,part=middle,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_2",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_2",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_2",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_middle"
+			"model": "reticula:block/belt/down_middle_3"
 		},
 		"facing=east,part=middle,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_3",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_3",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_3",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_middle"
+			"model": "reticula:block/belt/down_middle_4"
 		},
 		"facing=east,part=middle,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_4",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_4",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_middle",
+			"model": "reticula:block/belt/down_middle_4",
 			"y": 270
 		},
 		"facing=north,part=end,slope=down,speed=0": {
@@ -166,63 +166,63 @@
 			"y": 270
 		},
 		"facing=north,part=end,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_end"
+			"model": "reticula:block/belt/down_end_1"
 		},
 		"facing=east,part=end,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_1",
 			"y": 90
 		},
 		"facing=south,part=end,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_1",
 			"y": 180
 		},
 		"facing=west,part=end,slope=down,speed=1": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_1",
 			"y": 270
 		},
 		"facing=north,part=end,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_end"
+			"model": "reticula:block/belt/down_end_2"
 		},
 		"facing=east,part=end,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_2",
 			"y": 90
 		},
 		"facing=south,part=end,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_2",
 			"y": 180
 		},
 		"facing=west,part=end,slope=down,speed=2": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_2",
 			"y": 270
 		},
 		"facing=north,part=end,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_end"
+			"model": "reticula:block/belt/down_end_3"
 		},
 		"facing=east,part=end,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_3",
 			"y": 90
 		},
 		"facing=south,part=end,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_3",
 			"y": 180
 		},
 		"facing=west,part=end,slope=down,speed=3": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_3",
 			"y": 270
 		},
 		"facing=north,part=end,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_end"
+			"model": "reticula:block/belt/down_end_4"
 		},
 		"facing=east,part=end,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_4",
 			"y": 90
 		},
 		"facing=south,part=end,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_4",
 			"y": 180
 		},
 		"facing=west,part=end,slope=down,speed=4": {
-			"model": "reticula:block/belt/down_end",
+			"model": "reticula:block/belt/down_end_4",
 			"y": 270
 		},
 		"facing=north,part=start,slope=flat,speed=0": {
@@ -241,63 +241,63 @@
 			"y": 270
 		},
 		"facing=north,part=start,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_start"
+			"model": "reticula:block/belt/flat_start_1"
 		},
 		"facing=east,part=start,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_1",
 			"y": 90
 		},
 		"facing=south,part=start,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_1",
 			"y": 180
 		},
 		"facing=west,part=start,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_1",
 			"y": 270
 		},
 		"facing=north,part=start,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_start"
+			"model": "reticula:block/belt/flat_start_2"
 		},
 		"facing=east,part=start,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_2",
 			"y": 90
 		},
 		"facing=south,part=start,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_2",
 			"y": 180
 		},
 		"facing=west,part=start,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_2",
 			"y": 270
 		},
 		"facing=north,part=start,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_start"
+			"model": "reticula:block/belt/flat_start_3"
 		},
 		"facing=east,part=start,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_3",
 			"y": 90
 		},
 		"facing=south,part=start,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_3",
 			"y": 180
 		},
 		"facing=west,part=start,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_3",
 			"y": 270
 		},
 		"facing=north,part=start,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_start"
+			"model": "reticula:block/belt/flat_start_4"
 		},
 		"facing=east,part=start,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_4",
 			"y": 90
 		},
 		"facing=south,part=start,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_4",
 			"y": 180
 		},
 		"facing=west,part=start,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_start",
+			"model": "reticula:block/belt/flat_start_4",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=flat,speed=0": {
@@ -316,63 +316,63 @@
 			"y": 270
 		},
 		"facing=north,part=middle,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_middle"
+			"model": "reticula:block/belt/flat_middle_1"
 		},
 		"facing=east,part=middle,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_1",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_1",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_1",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_middle"
+			"model": "reticula:block/belt/flat_middle_2"
 		},
 		"facing=east,part=middle,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_2",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_2",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_2",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_middle"
+			"model": "reticula:block/belt/flat_middle_3"
 		},
 		"facing=east,part=middle,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_3",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_3",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_3",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_middle"
+			"model": "reticula:block/belt/flat_middle_4"
 		},
 		"facing=east,part=middle,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_4",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_4",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_middle",
+			"model": "reticula:block/belt/flat_middle_4",
 			"y": 270
 		},
 		"facing=north,part=end,slope=flat,speed=0": {
@@ -391,63 +391,63 @@
 			"y": 270
 		},
 		"facing=north,part=end,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_end"
+			"model": "reticula:block/belt/flat_end_1"
 		},
 		"facing=east,part=end,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_1",
 			"y": 90
 		},
 		"facing=south,part=end,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_1",
 			"y": 180
 		},
 		"facing=west,part=end,slope=flat,speed=1": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_1",
 			"y": 270
 		},
 		"facing=north,part=end,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_end"
+			"model": "reticula:block/belt/flat_end_2"
 		},
 		"facing=east,part=end,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_2",
 			"y": 90
 		},
 		"facing=south,part=end,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_2",
 			"y": 180
 		},
 		"facing=west,part=end,slope=flat,speed=2": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_2",
 			"y": 270
 		},
 		"facing=north,part=end,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_end"
+			"model": "reticula:block/belt/flat_end_3"
 		},
 		"facing=east,part=end,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_3",
 			"y": 90
 		},
 		"facing=south,part=end,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_3",
 			"y": 180
 		},
 		"facing=west,part=end,slope=flat,speed=3": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_3",
 			"y": 270
 		},
 		"facing=north,part=end,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_end"
+			"model": "reticula:block/belt/flat_end_4"
 		},
 		"facing=east,part=end,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_4",
 			"y": 90
 		},
 		"facing=south,part=end,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_4",
 			"y": 180
 		},
 		"facing=west,part=end,slope=flat,speed=4": {
-			"model": "reticula:block/belt/flat_end",
+			"model": "reticula:block/belt/flat_end_4",
 			"y": 270
 		},
 		"facing=north,part=start,slope=up,speed=0": {
@@ -466,63 +466,63 @@
 			"y": 270
 		},
 		"facing=north,part=start,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_start"
+			"model": "reticula:block/belt/up_start_1"
 		},
 		"facing=east,part=start,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_1",
 			"y": 90
 		},
 		"facing=south,part=start,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_1",
 			"y": 180
 		},
 		"facing=west,part=start,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_1",
 			"y": 270
 		},
 		"facing=north,part=start,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_start"
+			"model": "reticula:block/belt/up_start_2"
 		},
 		"facing=east,part=start,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_2",
 			"y": 90
 		},
 		"facing=south,part=start,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_2",
 			"y": 180
 		},
 		"facing=west,part=start,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_2",
 			"y": 270
 		},
 		"facing=north,part=start,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_start"
+			"model": "reticula:block/belt/up_start_3"
 		},
 		"facing=east,part=start,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_3",
 			"y": 90
 		},
 		"facing=south,part=start,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_3",
 			"y": 180
 		},
 		"facing=west,part=start,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_3",
 			"y": 270
 		},
 		"facing=north,part=start,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_start"
+			"model": "reticula:block/belt/up_start_4"
 		},
 		"facing=east,part=start,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_4",
 			"y": 90
 		},
 		"facing=south,part=start,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_4",
 			"y": 180
 		},
 		"facing=west,part=start,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_start",
+			"model": "reticula:block/belt/up_start_4",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=up,speed=0": {
@@ -541,63 +541,63 @@
 			"y": 270
 		},
 		"facing=north,part=middle,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_middle"
+			"model": "reticula:block/belt/up_middle_1"
 		},
 		"facing=east,part=middle,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_1",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_1",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_1",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_middle"
+			"model": "reticula:block/belt/up_middle_2"
 		},
 		"facing=east,part=middle,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_2",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_2",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_2",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_middle"
+			"model": "reticula:block/belt/up_middle_3"
 		},
 		"facing=east,part=middle,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_3",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_3",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_3",
 			"y": 270
 		},
 		"facing=north,part=middle,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_middle"
+			"model": "reticula:block/belt/up_middle_4"
 		},
 		"facing=east,part=middle,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_4",
 			"y": 90
 		},
 		"facing=south,part=middle,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_4",
 			"y": 180
 		},
 		"facing=west,part=middle,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_middle",
+			"model": "reticula:block/belt/up_middle_4",
 			"y": 270
 		},
 		"facing=north,part=end,slope=up,speed=0": {
@@ -616,63 +616,63 @@
 			"y": 270
 		},
 		"facing=north,part=end,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_end"
+			"model": "reticula:block/belt/up_end_1"
 		},
 		"facing=east,part=end,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_1",
 			"y": 90
 		},
 		"facing=south,part=end,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_1",
 			"y": 180
 		},
 		"facing=west,part=end,slope=up,speed=1": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_1",
 			"y": 270
 		},
 		"facing=north,part=end,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_end"
+			"model": "reticula:block/belt/up_end_2"
 		},
 		"facing=east,part=end,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_2",
 			"y": 90
 		},
 		"facing=south,part=end,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_2",
 			"y": 180
 		},
 		"facing=west,part=end,slope=up,speed=2": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_2",
 			"y": 270
 		},
 		"facing=north,part=end,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_end"
+			"model": "reticula:block/belt/up_end_3"
 		},
 		"facing=east,part=end,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_3",
 			"y": 90
 		},
 		"facing=south,part=end,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_3",
 			"y": 180
 		},
 		"facing=west,part=end,slope=up,speed=3": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_3",
 			"y": 270
 		},
 		"facing=north,part=end,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_end"
+			"model": "reticula:block/belt/up_end_4"
 		},
 		"facing=east,part=end,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_4",
 			"y": 90
 		},
 		"facing=south,part=end,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_4",
 			"y": 180
 		},
 		"facing=west,part=end,slope=up,speed=4": {
-			"model": "reticula:block/belt/up_end",
+			"model": "reticula:block/belt/up_end_4",
 			"y": 270
 		}
 	}

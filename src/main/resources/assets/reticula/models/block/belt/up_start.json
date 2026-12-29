@@ -2,10 +2,10 @@
 	"parent": "minecraft:block/block",
 	"ambientocclusion": false,
 	"textures": {
-		"particle": "minecraft:block/dried_kelp_side",
-		"belt": "minecraft:block/dried_kelp_side",
-		"edge": "minecraft:block/dried_kelp_bottom",
-		"roller": "reticula:block/steel_block"
+		"particle": "reticula:block/belt_slope_0",
+		"belt": "reticula:block/belt_slope_0",
+		"edge": "reticula:block/belt_edge",
+		"roller": "reticula:block/belt_roller"
 	},
 	"elements": [
 		{
