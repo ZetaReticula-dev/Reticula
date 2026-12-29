@@ -3,7 +3,7 @@ package usa.reticula.commands;
 import com.google.gson.Gson;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -25,6 +25,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.MessageArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,20 +45,20 @@ final class WhisperLog {
 
 	static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
 		logMessages(dispatcher);
-		final SuggestionProvider<CommandSourceStack> online = (context, builder) -> {
-			for (final ServerPlayer player : context.getSource().getServer().getPlayerList().getPlayers()) {
+		final SuggestionProvider<CommandSourceStack> online = SuggestionProviders.serverOnly((server, context, builder) -> {
+			for (final ServerPlayer player : server.getPlayerList().getPlayers()) {
 				final String name = player.getGameProfile().name();
 				if (name.regionMatches(true, 0, builder.getRemaining(), 0, builder.getRemaining().length())) {
 					builder.suggest(name);
 				}
 			}
 			return builder.buildFuture();
-		};
+		});
 		// Plain words, not player selectors, so that someone who has logged off can still be looked up.
 		dispatcher.register(Commands.literal("whispers")
-				.requires(ReticulaCommands::isOwner)
-				.then(Commands.argument("sender", StringArgumentType.word()).suggests(online)
-						.then(Commands.argument("receiver", StringArgumentType.word()).suggests(online)
+				.requires(ReticulaCommands.ownerOnly())
+				.then(Commands.argument("sender", StringArgument.word()).suggests(online)
+						.then(Commands.argument("receiver", StringArgument.word()).suggests(online)
 								.executes(WhisperLog::show))));
 	}
 
@@ -106,8 +107,8 @@ final class WhisperLog {
 		if (owner == null) {
 			return 0;
 		}
-		final String first = StringArgumentType.getString(context, "sender");
-		final String second = StringArgumentType.getString(context, "receiver");
+		final String first = StringArgument.getString(context, "sender");
+		final String second = StringArgument.getString(context, "receiver");
 		final Instant since = Instant.now().minus(Duration.ofHours(24));
 		final List<Component> found = new ArrayList<>();
 		// Twenty-four hours can reach back two dates when the clocks change.

@@ -34,6 +34,7 @@ public class ReticulaBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.SAIL).orElseThrow());
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BATTERY).orElseThrow())
+                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.COPPER_POWER_ARMOR).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.POWER_CABLE).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.HEAVY_CABLE).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BREAKER).orElseThrow())

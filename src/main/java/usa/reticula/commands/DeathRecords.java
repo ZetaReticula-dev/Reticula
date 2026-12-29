@@ -1,7 +1,7 @@
 package usa.reticula.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
@@ -100,11 +100,11 @@ final class DeathRecords {
 
 	static void register(final CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("restoreinv")
-				.requires(ReticulaCommands::isOwner)
+				.requires(ReticulaCommands.ownerOnly())
 				.then(Commands.argument("player", EntityArgument.player())
 						.executes(context -> restore(context, 1))
-						.then(Commands.argument("deaths_ago", IntegerArgumentType.integer(1, KEPT))
-								.executes(context -> restore(context, IntegerArgumentType.getInteger(context, "deaths_ago"))))));
+						.then(Commands.argument("deaths_ago", IntegerArgument.integer(1, KEPT))
+								.executes(context -> restore(context, IntegerArgument.getInteger(context, "deaths_ago"))))));
 	}
 
 	private static int restore(final CommandContext<CommandSourceStack> context, final int ago) throws CommandSyntaxException {
