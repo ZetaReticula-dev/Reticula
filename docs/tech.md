@@ -4,6 +4,12 @@ Moved here from Mostly Airtight on 2026-12-28. **Nothing has been played in Reti
 Mostly Airtight either. Behaviour is in `blocks/custom/{motion,power,pipes,workshop,electric,blast_furnace,machine,belt,power_armor}`, registration in the shared
 `Reticula*` classes. The numbers and the design reasons are still in Mostly Airtight's design docs.
 
+## Not craftable yet
+
+Since 2026-12-28 the tech's crafting and casting recipes, the Handbook's among them, and their recipe unlocks are switched off: each file starts with a
+`fabric:load_conditions` entry asking for a mod that doesn't exist, `reticula_tech_unlocked`. Delete that entry to switch a recipe back on. The metals
+(ores, ingots, alloys, blocks, cut brass, brass lantern) are still craftable.
+
 ## What another mod can add to
 
 Mostly Airtight builds on these. Reticula never looks for it.
