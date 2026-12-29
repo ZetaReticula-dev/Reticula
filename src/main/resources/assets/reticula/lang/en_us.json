@@ -481,6 +481,8 @@
   "item.reticula.backpack": "Backpack",
   "block.reticula.backpack": "Backpack",
   "item.reticula.tool_belt": "Tool Belt",
+  "gui.reticula.tool_belt.open": "Open Tool Belt",
+  "gui.reticula.tool_belt.close": "Close Tool Belt",
   "key.category.reticula.keybinds": "Reticula",
   "keybind.reticula.tool_belt_swap": "Swap Tool Belt Hotbar",
   "keybind.reticula.open_backpack": "Open Worn Backpack",
