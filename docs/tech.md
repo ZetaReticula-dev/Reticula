@@ -6,9 +6,14 @@ Mostly Airtight either. Behaviour is in `blocks/custom/{motion,power,pipes,works
 
 ## Not craftable yet
 
-Since 2026-12-28 the tech's crafting and casting recipes, the Handbook's among them, and their recipe unlocks are switched off: each file starts with a
-`fabric:load_conditions` entry asking for a mod that doesn't exist, `reticula_tech_unlocked`. Delete that entry to switch a recipe back on. The metals
-(ores, ingots, alloys, blocks, cut brass, brass lantern) are still craftable.
+Since 2026-12-28 all of the tech's recipes and their recipe unlocks are switched off: crafting, casting, melting the tech's parts back down, the electric
+furnace's recipes, everything made from crushed ore, and what the machines make (`data/reticula/reticula/machine_recipe`). Each file starts with a
+`fabric:load_conditions` entry asking for a mod that doesn't exist, `reticula_tech_unlocked`; delete that entry to switch a recipe back on. Recipes that are
+switched off never load, so JEI has nothing to show and hides the machines' empty pages. The items themselves are still in the creative menu and JEI's item list.
+The metals (tin, zinc and nickel ores, their ingots, alloys and blocks, cut brass, brass lantern) are still craftable.
+
+`datapacks/no_tech_recipes.zip` does the same to a Reticula build that still has the recipes on. It lists the files to hide in `pack.mcmeta`'s `filter`. Take it
+out of the world when the recipes should come back.
 
 ## What another mod can add to
 
