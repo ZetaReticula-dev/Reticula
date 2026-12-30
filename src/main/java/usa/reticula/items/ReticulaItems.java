@@ -362,6 +362,7 @@ public final class ReticulaItems {
 	public static final Item MOOLIP_SPAWN_EGG;
 	public static final Item BUTTERFLY_SPAWN_EGG;
 	public static final Item CRAB_SPAWN_EGG;
+	public static final Item BROWN_BEAR_SPAWN_EGG;
 	public static final Item LARGEMOUTH_BASS_SPAWN_EGG;
 	public static final Item BLUEGILL_SPAWN_EGG;
 	public static final Item RAINBOW_TROUT_SPAWN_EGG;
@@ -1935,6 +1936,8 @@ public final class ReticulaItems {
 				new Item.Properties().spawns(ReticulaEntities.BUTTERFLY).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 		CRAB_SPAWN_EGG = registerItem("crab_spawn_egg", SpawnEggItem::new,
 				new Item.Properties().spawns(ReticulaEntities.CRAB).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+		BROWN_BEAR_SPAWN_EGG = registerItem("brown_bear_spawn_egg", SpawnEggItem::new,
+				new Item.Properties().spawns(ReticulaEntities.BROWN_BEAR).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 		LARGEMOUTH_BASS_SPAWN_EGG = registerItem("largemouth_bass_spawn_egg", SpawnEggItem::new,
 				new Item.Properties().spawns(ReticulaEntities.LARGEMOUTH_BASS).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 		BLUEGILL_SPAWN_EGG = registerItem("bluegill_spawn_egg", SpawnEggItem::new,
@@ -4469,6 +4472,7 @@ public final class ReticulaItems {
 					output.insertAfter(MOOBLOOM_SPAWN_EGG, MOOLIP_SPAWN_EGG);
 					output.insertAfter(Items.BAT_SPAWN_EGG, BUTTERFLY_SPAWN_EGG);
 					output.insertAfter(Items.COW_SPAWN_EGG, CRAB_SPAWN_EGG);
+					output.insertAfter(Items.POLAR_BEAR_SPAWN_EGG, BROWN_BEAR_SPAWN_EGG);
 					output.insertAfter(Items.TROPICAL_FISH_SPAWN_EGG, LARGEMOUTH_BASS_SPAWN_EGG);
 					output.insertAfter(LARGEMOUTH_BASS_SPAWN_EGG, BLUEGILL_SPAWN_EGG);
 					output.insertAfter(BLUEGILL_SPAWN_EGG, RAINBOW_TROUT_SPAWN_EGG);

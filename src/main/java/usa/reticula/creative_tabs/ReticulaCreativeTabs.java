@@ -1266,6 +1266,7 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.MOOLIP_SPAWN_EGG);
 			output.accept(ReticulaItems.BUTTERFLY_SPAWN_EGG);
 			output.accept(ReticulaItems.CRAB_SPAWN_EGG);
+			output.accept(ReticulaItems.BROWN_BEAR_SPAWN_EGG);
 			output.accept(ReticulaItems.LARGEMOUTH_BASS_SPAWN_EGG);
 			output.accept(ReticulaItems.BLUEGILL_SPAWN_EGG);
 			output.accept(ReticulaItems.RAINBOW_TROUT_SPAWN_EGG);
