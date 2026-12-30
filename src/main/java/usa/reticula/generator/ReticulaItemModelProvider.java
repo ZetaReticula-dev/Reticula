@@ -276,6 +276,16 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateTrimmableArmorSet(ReticulaItems.CLOTH_HELMET, ReticulaItems.CLOTH_CHESTPLATE, ReticulaItems.CLOTH_LEGGINGS, ReticulaItems.CLOTH_BOOTS, false, Map.of());
 		itemModelGenerator.generateTrimmableArmorSet(ReticulaItems.STEEL_HELMET, ReticulaItems.STEEL_CHESTPLATE, ReticulaItems.STEEL_LEGGINGS, ReticulaItems.STEEL_BOOTS, false,
 				Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_LEATHER_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, true, Map.of());
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_CHAINMAIL_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of());
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_COPPER_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.COPPER, TrimMaterials.Palette.COPPER_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_IRON_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_STEEL_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false,
+				Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_GOLDEN_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_DIAMOND_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_NETHERITE_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_TURTLE_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of());
 		itemModelGenerator.generateFlatItem(ReticulaItems.CRUDE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.WOODEN_TANKARD, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.itemModelOutput.accept(ReticulaItems.BACKPACK, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ReticulaBlocks.BACKPACK)));

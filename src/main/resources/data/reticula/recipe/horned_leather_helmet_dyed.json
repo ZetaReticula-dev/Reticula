@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_dye",
+  "dye": "#minecraft:dyes",
+  "group": "dyed_armor",
+  "result": {
+    "id": "reticula:horned_leather_helmet"
+  },
+  "target": "reticula:horned_leather_helmet"
+}
