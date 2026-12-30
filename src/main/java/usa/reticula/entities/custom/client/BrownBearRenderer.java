@@ -29,12 +29,16 @@ public class BrownBearRenderer extends AgeableMobRenderer<BrownBear, PolarBearRe
 
 	@Override
 	public PolarBearRenderState createRenderState() {
-		return new PolarBearRenderState();
+		return new BrownBearRenderState();
 	}
 
 	@Override
 	public void extractRenderState(final BrownBear entity, final PolarBearRenderState state, final float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
 		state.standScale = entity.getStandingAnimationScale(partialTicks);
+		if (state instanceof final BrownBearRenderState brown) {
+			brown.sit = entity.getSitAmount(partialTicks);
+			brown.scratch = entity.getScratchAmount(partialTicks);
+		}
 	}
 }

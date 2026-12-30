@@ -91,6 +91,11 @@ Modelled on the Minecraft Live 2023 mob-vote crab: blue fiddler crab, one oversi
 
 ### Brown bear
 Vanilla's polar bear in the woods: `BrownBear` extends `PolarBear`, so it is neutral, rears up before it swipes, defends its cubs, and can't be bred or tamed.
+- **Forager** (goals in `entities/custom/bear/`, added 2026-12-29). A bear that is angry, hurt or burning drops all of them; cubs only follow food and eat it.
+  - *Food nose*: follows a player holding `#reticula:brown_bear_food` (fish, berries, honey) and sits down to eat such items off the ground. The item is only used up at the last bite, so it can be snatched back. Fed bears ignore food for a minute.
+  - *Berry raids*: strips ripe sweet berry bushes (vanilla's and ours). Obeys `mob_griefing`. Thorns don't hurt or slow it.
+  - *Fishing*: slaps at open water (10+ source blocks in the 5x5) from the bank; 65% of slaps land a vanilla salmon. It makes the salmon from nothing, whether or not fish live there.
+  - *Back scratching*: rears up against a tree with natural leaves and drops 1-2 `bark`, every 2-5 minutes at most. Player log builds don't count and the tree is unharmed.
 - **Foxes are left alone**: vanilla's fox-hunting goal is removed, or bears would clear the taiga of them.
 - **Spawns** in taiga, both old growth taigas and windswept forest, alone or as an adult with a cub (weight 4).
 - **Drops** 0-2 leather and 0-2 salmon (cooked if it burned).

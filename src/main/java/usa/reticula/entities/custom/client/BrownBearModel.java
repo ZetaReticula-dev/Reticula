@@ -8,6 +8,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.entity.state.PolarBearRenderState;
+import net.minecraft.util.Mth;
 
 /**
  * The adult brown bear: a blocky head with a deep muzzle, and a rump that stands higher than the shoulders. Rearing up works
@@ -56,5 +57,47 @@ public class BrownBearModel extends QuadrupedModel<PolarBearRenderState> {
 			leg.z += stand * 8.5F;
 			leg.xRot -= stand * (float) Math.PI * 0.28F;
 		}
+		if (state instanceof final BrownBearRenderState brown) {
+			this.sit(brown.sit);
+			this.scratch(brown.scratch, state.ageInTicks);
+		}
+	}
+
+	/** Rump on the ground, chest up, hind legs out in front and forepaws hanging. */
+	private void sit(final float amount) {
+		if (amount <= 0.0F) {
+			return;
+		}
+		this.body.xRot -= amount * 0.87F;
+		this.body.y += amount * 6.0F;
+		this.head.y -= amount * 9.0F;
+		this.head.z += amount * 10.0F;
+		for (final ModelPart leg : new ModelPart[] {this.rightFrontLeg, this.leftFrontLeg}) {
+			leg.y -= amount * 6.5F;
+			leg.z += amount * 7.5F;
+			leg.xRot = Mth.lerp(amount, leg.xRot, -0.5F);
+		}
+		for (final ModelPart leg : new ModelPart[] {this.rightHindLeg, this.leftHindLeg}) {
+			leg.y += amount * 6.0F;
+			leg.z -= amount * 5.0F;
+			leg.xRot = Mth.lerp(amount, leg.xRot, -(float) Math.PI * 0.5F);
+		}
+		this.rightHindLeg.x -= amount * 1.5F;
+		this.leftHindLeg.x += amount * 1.5F;
+	}
+
+	/** Side to side and up and down against the trunk. */
+	private void scratch(final float amount, final float age) {
+		if (amount <= 0.0F) {
+			return;
+		}
+		final float side = Mth.sin(age * 0.45F) * amount;
+		final float up = Mth.sin(age * 0.9F) * amount;
+		for (final ModelPart part : new ModelPart[] {this.body, this.head, this.rightFrontLeg, this.leftFrontLeg}) {
+			part.x += side * 1.5F;
+			part.y += up;
+		}
+		this.body.zRot += side * 0.06F;
+		this.head.zRot += side * 0.1F;
 	}
 }
