@@ -172,13 +172,13 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 		registration.addRecipeClickArea(AssemblyAnvilScreen.class, 121, 35, 17, 16, JeiTypes.ASSEMBLY);
 		registration.addRecipeClickArea(FletchingTableScreen.class, 72, 35, 32, 14, JeiTypes.FLETCHING);
 		registration.addGenericGuiContainerHandler(AbstractContainerScreen.class, new ToolBeltArea());
-		// One screen class for every smelter, but the flame moves. The tank itself is taken: clicking a metal there reorders it.
+		// One screen class for every smelter: a bloomery opens recipes from its arrow, like a furnace, and the others from their lava gauge.
 		registration.addGuiContainerHandler(SmelterScreen.class, new IGuiContainerHandler<SmelterScreen>() {
 			@Override
 			public Collection<IGuiClickableArea> getGuiClickableAreas(final SmelterScreen screen, final double mouseX, final double mouseY) {
 				return List.of(screen.getMenu().tier().usesFuelTanks()
-						? IGuiClickableArea.createBasic(SmelterMenu.BUCKET_X, 22, 16, 14, JeiTypes.MELTING, JeiTypes.ALLOYING)
-						: IGuiClickableArea.createBasic(SmelterMenu.FURNACE_FUEL_X, 36, 16, 14, JeiTypes.MELTING));
+						? new LavaGaugeArea()
+						: IGuiClickableArea.createBasic(64, 36, 24, 16, JeiTypes.MELTING));
 			}
 		});
 	}
