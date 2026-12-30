@@ -1,5 +1,6 @@
 package usa.reticula;
 
+import usa.reticula.items.custom.FlowerCrownEvents;
 import usa.reticula.items.custom.HornedHelmetEvents;
 import usa.reticula.commands.ReticulaCommands;
 import usa.reticula.blocks.custom.power_armor.PowerArmor;
@@ -90,6 +91,7 @@ public class Reticula implements ModInitializer {
 		XpTankEvents.bootstrap();
 		FletchingTableEvents.bootstrap();
 		HornedHelmetEvents.bootstrap();
+		FlowerCrownEvents.bootstrap();
 		MelonCarvingEvents.bootstrap();
 		PlayerMaskNetworking.bootstrap();
 		SkinTalismanNetworking.bootstrap();
