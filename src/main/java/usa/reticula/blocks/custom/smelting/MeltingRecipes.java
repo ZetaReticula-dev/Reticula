@@ -9,10 +9,13 @@ import org.jspecify.annotations.Nullable;
 
 import usa.reticula.recipes.ReticulaRecipes;
 
+import usa.reticula.components.ReticulaDataComponents;
+
 /** Looks up {@link MeltingRecipe}s (data, synced to clients) and works out melt time and ore yield for a smelter tier. */
 public final class MeltingRecipes {
 	public static @Nullable MeltingRecipe find(final Level level, final ItemStack stack) {
-		if (stack.isEmpty()) {
+		// A filled can would melt down to its copper and lose what is in it.
+		if (stack.isEmpty() || stack.has(ReticulaDataComponents.CAN_FLUID)) {
 			return null;
 		}
 		return level.recipeAccess().getSynchronizedRecipes().getAllMatches(ReticulaRecipes.MELTING, new SingleRecipeInput(stack), level)

@@ -131,6 +131,7 @@ import usa.reticula.menus.ReticulaMenus;
 public class ReticulaClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		usa.reticula.items.custom.client.CanFluidTint.bootstrap();
 		// Each has to have the same name as its block entity type.
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("motion"),
 				(BlockEntityRendererProvider<MotionBlockEntity, MotionRenderer.State>) MotionRenderer::new);

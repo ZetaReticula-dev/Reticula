@@ -1,0 +1,157 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "component": "reticula:can_fluid",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "reticula:item/copper_can"
+    },
+    "on_true": {
+      "type": "minecraft:select",
+      "cases": [
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_lava"
+          },
+          "when": {
+            "fluid": "minecraft:lava"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_copper"
+          },
+          "when": {
+            "fluid": "reticula:molten_copper"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_gold"
+          },
+          "when": {
+            "fluid": "reticula:molten_gold"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_iron"
+          },
+          "when": {
+            "fluid": "reticula:molten_iron"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_debris"
+          },
+          "when": {
+            "fluid": "reticula:molten_debris"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_netherite"
+          },
+          "when": {
+            "fluid": "reticula:molten_netherite"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_steel"
+          },
+          "when": {
+            "fluid": "reticula:molten_steel"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_glass"
+          },
+          "when": {
+            "fluid": "reticula:molten_glass"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_tin"
+          },
+          "when": {
+            "fluid": "reticula:molten_tin"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_zinc"
+          },
+          "when": {
+            "fluid": "reticula:molten_zinc"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_nickel"
+          },
+          "when": {
+            "fluid": "reticula:molten_nickel"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_bronze"
+          },
+          "when": {
+            "fluid": "reticula:molten_bronze"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_brass"
+          },
+          "when": {
+            "fluid": "reticula:molten_brass"
+          }
+        },
+        {
+          "model": {
+            "type": "minecraft:model",
+            "model": "reticula:item/copper_can_molten_cupronickel"
+          },
+          "when": {
+            "fluid": "reticula:molten_cupronickel"
+          }
+        }
+      ],
+      "component": "reticula:can_fluid",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "reticula:item/copper_can_filled",
+        "tints": [
+          {
+            "type": "minecraft:constant",
+            "value": -1
+          },
+          {
+            "type": "reticula:can_fluid"
+          }
+        ]
+      },
+      "property": "minecraft:component"
+    },
+    "property": "minecraft:has_component"
+  }
+}
