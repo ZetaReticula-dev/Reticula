@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reticula:item/horned_leather_helmet",
+    "layer1": "reticula:item/horned_leather_helmet_overlay"
+  }
+}

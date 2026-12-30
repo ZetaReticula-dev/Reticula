@@ -43,6 +43,9 @@ import net.minecraft.client.color.block.BlockTintSources;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
@@ -123,6 +126,7 @@ import usa.reticula.items.custom.ToolBeltTooltip;
 import usa.reticula.items.custom.client.ClientToolBeltTooltip;
 import usa.reticula.items.custom.client.BackpackLayer;
 import usa.reticula.items.custom.client.GliderLayer;
+import usa.reticula.items.custom.client.RamHornsLayer;
 import usa.reticula.items.custom.client.GliderStaminaHud;
 import usa.reticula.items.custom.client.ToolBeltLayer;
 import usa.reticula.keybind.ReticulaKeybinds;
@@ -372,7 +376,15 @@ public class ReticulaClient implements ClientModInitializer {
 		// A worn tool belt draws on players as a skin-overlay-sized equipment layer - see ToolBeltLayer. A worn backpack
 		// draws its block model on the back - see BackpackLayer. An open glider is held overhead - see GliderLayer.
 		ModelLayerRegistry.registerModelLayer(ToolBeltLayer.LAYER, ToolBeltLayer::createLayer);
+		// Horned helmets: the horns go on anything that can show a helmet - see RamHornsLayer.
+		ModelLayerRegistry.registerModelLayer(RamHornsLayer.LAYER, RamHornsLayer::createLayer);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
+			if (renderer.getModel() instanceof HumanoidModel<?>) {
+				@SuppressWarnings("unchecked")
+				final RenderLayerParent<HumanoidRenderState, HumanoidModel<HumanoidRenderState>> parent =
+						(RenderLayerParent<HumanoidRenderState, HumanoidModel<HumanoidRenderState>>) (Object) renderer;
+				helper.register(new RamHornsLayer<>(parent, context.getModelSet().bakeLayer(RamHornsLayer.LAYER)));
+			}
 			if (renderer instanceof final AvatarRenderer<?> avatar) {
 				helper.register(new ToolBeltLayer(avatar, context.getModelSet(), context.getEquipmentRenderer()));
 				helper.register(new BackpackLayer(avatar));
