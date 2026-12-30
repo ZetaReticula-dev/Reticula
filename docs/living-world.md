@@ -89,6 +89,15 @@ Modelled on the Minecraft Live 2023 mob-vote crab: blue fiddler crab, one oversi
 - **Drops** 1 `crab_claw` and 0–1 seashell. The claw in the offhand gives +3 `block_interaction_range` (placing, mining and using) through a vanilla attribute-modifier component.
 - **Art**: `dev_textures/crab/gen.py`; `render3d.py` there previews the skin on the model.
 
+### Brown bear
+Vanilla's polar bear in the woods: `BrownBear` extends `PolarBear`, so it is neutral, rears up before it swipes, defends its cubs, and can't be bred or tamed.
+- **Foxes are left alone**: vanilla's fox-hunting goal is removed, or bears would clear the taiga of them.
+- **Spawns** in taiga, both old growth taigas and windswept forest, alone or as an adult with a cub (weight 4).
+- **Drops** 0-2 leather and 0-2 salmon (cooked if it burned).
+- **Model**: `BrownBearModel` (blocky head, deep muzzle, rump higher than the shoulders; redone 2026-12-29 after the user's reference picture). The cub is vanilla's baby polar bear model.
+- **Sounds** are the polar bear's.
+- **Art**: `dev_textures/brown_bear/gen.py`; `render3d.py` there previews the skins on the models.
+
 ### Still open
 - **Biome ambient particles**: tried (spore motes in dark forest/swamps, white ash in the pale garden) and removed 2026-12-21 at the user's request. Don't re-add without asking.
 - **Biome ambient sounds** (birdsong, crickets, frogs, wind): no fitting vanilla sounds, so this needs `.ogg` files.

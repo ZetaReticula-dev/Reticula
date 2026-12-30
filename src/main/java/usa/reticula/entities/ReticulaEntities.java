@@ -11,6 +11,7 @@ import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.cow.AbstractCow;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
+import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.illager.Evoker;
 import net.minecraft.world.entity.monster.cubemob.Slime;
@@ -29,6 +30,7 @@ import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRe
 import usa.reticula.Reticula;
 import usa.reticula.blocks.ReticulaBlocks;
 import usa.reticula.entities.custom.BlueIceSnowman;
+import usa.reticula.entities.custom.BrownBear;
 import usa.reticula.entities.custom.Butterfly;
 import usa.reticula.entities.custom.Crab;
 import usa.reticula.entities.custom.FlyingCritter;
@@ -62,6 +64,7 @@ public final class ReticulaEntities {
 	public static final EntityType<CoreBurner> CORE_BURNER;
 	public static final EntityType<Butterfly> BUTTERFLY;
 	public static final EntityType<Crab> CRAB;
+	public static final EntityType<BrownBear> BROWN_BEAR;
 	public static final EntityType<WildFish> LARGEMOUTH_BASS;
 	public static final EntityType<WildFish> BLUEGILL;
 	public static final EntityType<WildFish> RAINBOW_TROUT;
@@ -129,6 +132,13 @@ public final class ReticulaEntities {
 						.eyeHeight(0.4F)
 						.clientTrackingRange(8)
 						.build(crabId));
+
+		ResourceKey<EntityType<?>> brownBearId = ResourceKey.create(Registries.ENTITY_TYPE, Reticula.id("brown_bear"));
+		BROWN_BEAR = Registry.register(BuiltInRegistries.ENTITY_TYPE, brownBearId,
+				EntityType.Builder.of(BrownBear::new, MobCategory.CREATURE)
+						.sized(1.4F, 1.5F)
+						.clientTrackingRange(10)
+						.build(brownBearId));
 
 		ResourceKey<EntityType<?>> iceologerId = ResourceKey.create(Registries.ENTITY_TYPE, Reticula.id("iceologer"));
 		ICEOLOGER = Registry.register(BuiltInRegistries.ENTITY_TYPE, iceologerId,
@@ -427,6 +437,10 @@ public final class ReticulaEntities {
 		FabricDefaultAttributeRegistry.register(CRAB, Crab.createAttributes());
 		SpawnPlacements.register(CRAB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Crab::checkCrabSpawnRules);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.BEACH, Biomes.MANGROVE_SWAMP), MobCategory.CREATURE, CRAB, 6, 2, 4);
+		FabricDefaultAttributeRegistry.register(BROWN_BEAR, PolarBear.createAttributes());
+		SpawnPlacements.register(BROWN_BEAR, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.WINDSWEPT_FOREST),
+				MobCategory.CREATURE, BROWN_BEAR, 4, 1, 2);
 		FabricDefaultAttributeRegistry.register(LARGEMOUTH_BASS, WildFish.createAttributes(4.0));
 		SpawnPlacements.register(LARGEMOUTH_BASS, SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WildFish::checkFreshwaterSpawnRules);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.RIVER),

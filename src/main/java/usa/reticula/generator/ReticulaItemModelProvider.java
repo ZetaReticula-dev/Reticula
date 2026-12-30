@@ -286,6 +286,7 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateFlatItem(ReticulaItems.MOOLIP_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.BUTTERFLY_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.CRAB_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+		itemModelGenerator.generateFlatItem(ReticulaItems.BROWN_BEAR_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.LARGEMOUTH_BASS_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.BLUEGILL_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.RAINBOW_TROUT_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
