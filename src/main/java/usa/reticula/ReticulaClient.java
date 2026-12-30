@@ -98,6 +98,8 @@ import usa.reticula.entities.ReticulaEntities;
 import usa.reticula.entities.custom.client.AnimatedEntityTexture;
 import usa.reticula.entities.custom.client.CoreBurnerRenderer;
 import usa.reticula.entities.custom.client.IceChunkRenderer;
+import usa.reticula.entities.custom.client.BrownBearModel;
+import usa.reticula.entities.custom.client.BrownBearRenderer;
 import usa.reticula.entities.custom.client.ButterflyModel;
 import usa.reticula.entities.custom.client.CrabModel;
 import usa.reticula.entities.custom.client.FishModel;
@@ -278,6 +280,8 @@ public class ReticulaClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(CritterRenderers.CRAB_LAYER, CrabModel::createBodyLayer);
 		EntityRenderers.register(entityRenderers, ReticulaEntities.BUTTERFLY, CritterRenderers.ButterflyRenderer::new);
 		EntityRenderers.register(entityRenderers, ReticulaEntities.CRAB, CritterRenderers.CrabRenderer::new);
+		ModelLayerRegistry.registerModelLayer(BrownBearRenderer.LAYER, BrownBearModel::createBodyLayer);
+		EntityRenderers.register(entityRenderers, ReticulaEntities.BROWN_BEAR, BrownBearRenderer::new);
 		ModelLayerRegistry.registerModelLayer(FishRenderer.layer("largemouth_bass"), FishModels::createLargemouthBass);
 		ModelLayerRegistry.registerModelLayer(FishRenderer.layer("bluegill"), FishModels::createBluegill);
 		ModelLayerRegistry.registerModelLayer(FishRenderer.layer("rainbow_trout"), FishModels::createRainbowTrout);
