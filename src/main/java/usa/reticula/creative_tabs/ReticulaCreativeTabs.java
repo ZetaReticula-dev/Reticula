@@ -619,6 +619,9 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.WILD_TEA_BUSH);
 			output.accept(ReticulaItems.WILD_PEPPERS);
 			output.accept(ReticulaItems.WILD_BLUEBERRIES);
+			output.accept(ReticulaItems.WILD_STRAWBERRIES);
+			output.accept(ReticulaItems.WILD_RASPBERRIES);
+			output.accept(ReticulaItems.WILD_BLACKBERRIES);
 			output.accept(ReticulaItems.SANDY_SHRUB);
 			output.accept(ReticulaItems.TERMITE_MOUND);
 			output.accept(ReticulaItems.TERMITE_NEST);
@@ -696,7 +699,6 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.CUT_BRASS);
 			output.accept(ReticulaItems.CUT_BRASS_STAIRS);
 			output.accept(ReticulaItems.CUT_BRASS_SLAB);
-			output.accept(ReticulaItems.FIRE_BRICKS);
 			output.accept(ReticulaItems.REINFORCED_GLASS);
 			output.accept(ReticulaItems.CASTING_TABLE);
 			output.accept(ReticulaItems.CASTING_BASIN);
@@ -975,6 +977,9 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.ONION);
 			output.accept(ReticulaItems.CHILI_PEPPER);
 			output.accept(ReticulaItems.BLUEBERRIES);
+			output.accept(ReticulaItems.STRAWBERRY);
+			output.accept(ReticulaItems.RASPBERRIES);
+			output.accept(ReticulaItems.BLACKBERRIES);
 			output.accept(ReticulaItems.COFFEE_CHERRIES);
 			output.accept(ReticulaItems.ROASTED_COFFEE_BEANS);
 			output.accept(ReticulaItems.TEA_SEEDS);
