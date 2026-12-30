@@ -804,10 +804,16 @@ public final class ReticulaItems {
 	public static final Item BLACK_TEA_LEAVES;
 	public static final Item WILD_PEPPERS;
 	public static final Item WILD_BLUEBERRIES;
+	public static final Item WILD_STRAWBERRIES;
+	public static final Item WILD_RASPBERRIES;
+	public static final Item WILD_BLACKBERRIES;
 	public static final Item COFFEE_CHERRIES;
 	public static final Item ROASTED_COFFEE_BEANS;
 	public static final Item CHILI_PEPPER;
 	public static final Item BLUEBERRIES;
+	public static final Item STRAWBERRY;
+	public static final Item RASPBERRIES;
+	public static final Item BLACKBERRIES;
 	public static final Item SEASHELL;
 	public static final Item CRAB_CLAW;
 	public static final Item PINECONE;
@@ -2319,6 +2325,9 @@ public final class ReticulaItems {
 		WILD_COFFEE = registerItem("wild_coffee", p -> new BlockItem(ReticulaBlocks.WILD_COFFEE, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		WILD_PEPPERS = registerItem("wild_peppers", p -> new BlockItem(ReticulaBlocks.WILD_PEPPERS, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		WILD_BLUEBERRIES = registerItem("wild_blueberries", p -> new BlockItem(ReticulaBlocks.WILD_BLUEBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		WILD_STRAWBERRIES = registerItem("wild_strawberries", p -> new BlockItem(ReticulaBlocks.WILD_STRAWBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		WILD_RASPBERRIES = registerItem("wild_raspberries", p -> new BlockItem(ReticulaBlocks.WILD_RASPBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		WILD_BLACKBERRIES = registerItem("wild_blackberries", p -> new BlockItem(ReticulaBlocks.WILD_BLACKBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		COFFEE_CHERRIES = registerItem("coffee_cherries", Item::new, new ReticulaItemProperties().meal(1, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		ROASTED_COFFEE_BEANS = registerItem("roasted_coffee_beans", Item::new, new ReticulaItemProperties().meal(1, 0.1F, new MobEffectInstance(MobEffects.SPEED, 600)));
 		WILD_TEA_BUSH = registerItem("wild_tea_bush", p -> new BlockItem(ReticulaBlocks.WILD_TEA_BUSH, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
@@ -2328,6 +2337,9 @@ public final class ReticulaItems {
 		BLACK_TEA_LEAVES = registerItem("black_tea_leaves", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		CHILI_PEPPER = registerItem("chili_pepper", Item::new, new ReticulaItemProperties().meal(2, 0.2F).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 		BLUEBERRIES = registerItem("blueberries", p -> new BlockItem(ReticulaBlocks.WILD_BLUEBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		STRAWBERRY = registerItem("strawberry", p -> new BlockItem(ReticulaBlocks.WILD_STRAWBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		RASPBERRIES = registerItem("raspberries", p -> new BlockItem(ReticulaBlocks.WILD_RASPBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		BLACKBERRIES = registerItem("blackberries", p -> new BlockItem(ReticulaBlocks.WILD_BLACKBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		SEASHELL = registerItem("seashell", Item::new, new Item.Properties());
 		CRAB_CLAW = registerItem("crab_claw", Item::new, new Item.Properties().attributes(ItemAttributeModifiers.builder()
 				.add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(Reticula.id("crab_claw_reach"), 3.0,
@@ -3937,6 +3949,9 @@ public final class ReticulaItems {
 				.register(output -> {
 					output.insertAfter(Items.DRIED_KELP, TERMITE_FUNGUS);
 					output.insertAfter(Items.SWEET_BERRIES, BLUEBERRIES);
+					output.insertAfter(BLUEBERRIES, STRAWBERRY);
+					output.insertAfter(STRAWBERRY, RASPBERRIES);
+					output.insertAfter(RASPBERRIES, BLACKBERRIES);
 					output.insertAfter(Items.COOKED_COD, COD_FILLET);
 					output.insertAfter(Items.BEETROOT, CHILI_PEPPER);
 					output.insertAfter(CHILI_PEPPER, COFFEE_CHERRIES);
@@ -4125,6 +4140,9 @@ public final class ReticulaItems {
 					output.insertAfter(WILD_COFFEE, WILD_TEA_BUSH);
 					output.insertAfter(WILD_TEA_BUSH, WILD_PEPPERS);
 					output.insertAfter(WILD_PEPPERS, WILD_BLUEBERRIES);
+					output.insertAfter(WILD_BLUEBERRIES, WILD_STRAWBERRIES);
+					output.insertAfter(WILD_STRAWBERRIES, WILD_RASPBERRIES);
+					output.insertAfter(WILD_RASPBERRIES, WILD_BLACKBERRIES);
 					output.insertAfter(WILD_RICE, SANDY_SHRUB);
 					output.insertAfter(SANDY_SHRUB, RED_MUSHROOM_COLONY);
 					output.insertAfter(RED_MUSHROOM_COLONY, BROWN_MUSHROOM_COLONY);

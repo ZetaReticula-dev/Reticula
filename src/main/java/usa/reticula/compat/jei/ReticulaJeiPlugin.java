@@ -19,7 +19,6 @@ import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
@@ -171,7 +170,6 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 		registration.addRecipeClickArea(TeaPotScreen.class, 90, 27, 24, 16, JeiTypes.STEEPING);
 		registration.addRecipeClickArea(AssemblyAnvilScreen.class, 121, 35, 17, 16, JeiTypes.ASSEMBLY);
 		registration.addRecipeClickArea(FletchingTableScreen.class, 72, 35, 32, 14, JeiTypes.FLETCHING);
-		registration.addGenericGuiContainerHandler(AbstractContainerScreen.class, new ToolBeltArea());
 		// One screen class for every smelter: a bloomery opens recipes from its arrow, like a furnace, and the others from their lava gauge.
 		registration.addGuiContainerHandler(SmelterScreen.class, new IGuiContainerHandler<SmelterScreen>() {
 			@Override

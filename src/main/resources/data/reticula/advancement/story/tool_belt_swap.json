@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:story/smelt_iron",
+  "criteria": {
+    "swap": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.reticula.story.tool_belt_swap.description",
+      "with": [
+        {
+          "keybind": "keybind.reticula.tool_belt_swap"
+        }
+      ]
+    },
+    "icon": {
+      "id": "reticula:tool_belt"
+    },
+    "title": {
+      "translate": "advancements.reticula.story.tool_belt_swap.title"
+    }
+  },
+  "requirements": [
+    [
+      "swap"
+    ]
+  ]
+}

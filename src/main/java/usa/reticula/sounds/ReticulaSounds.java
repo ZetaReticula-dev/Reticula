@@ -22,6 +22,8 @@ public final class ReticulaSounds {
 	public static final SoundEvent ELECTRIC_ASSEMBLER = register("electric.assembler");
 
 	public static final SoundEvent STOVE_PLACE_ITEM = register("block.stove.place_item");
+	/** Plays vanilla's horse saddle audio, a buckle and leather (see sounds.json), under our own subtitle - see ToolBeltNetworking. */
+	public static final SoundEvent TOOL_BELT_SWAP = register("item.tool_belt.swap");
 	/** Plays vanilla's bundle insert audio (see sounds.json) under our own subtitle - see PackingTapeItem. */
 	public static final SoundEvent PACKAGED_BLOCK_PACK = register("block.packaged_block.pack");
 	/** Plays vanilla's bundle remove-one audio (see sounds.json) under our own subtitle - see PackagedBlock. */
