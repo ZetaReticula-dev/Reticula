@@ -14,15 +14,14 @@ import usa.reticula.entities.PlayerWornItems;
 import usa.reticula.items.ReticulaItems;
 
 /**
- * The 9 slots of whichever tool belt is worn in the belt slot, as a {@link Container} so {@code InventoryMenu} can show
- * them as ordinary slots ({@link ToolBeltContentSlot}). The belt's {@code CONTAINER} component stays the only saved
+ * The 9 slots of whichever tool belt is worn in the belt slot, as a {@link Container} so {@code InvseeMenu} can show
+ * them as ordinary slots. The belt's {@code CONTAINER} component stays the only saved
  * copy: the stacks are re-read whenever the worn belt or its component object changes (a different belt, the hotbar
  * swap, bundle-style clicks on the belt item), and written back on every {@link #setChanged()}. Holding real stacks
  * between those points matters because vanilla's slot code grows/shrinks {@code getItem()}'s stack in place before
  * calling {@code setChanged}, the way it would with a {@link SimpleContainer}.
  * <p>
- * Holds nothing while no tool belt is worn; {@link ToolBeltContentSlot#mayPlace} keeps anything from being put in
- * then, so nothing can be written into thin air.
+ * Holds nothing while no tool belt is worn. Check {@link #hasBelt} before putting anything in, or it's written into thin air.
  */
 public class ToolBeltContainer implements Container {
 	private final Container worn;

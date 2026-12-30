@@ -1,10 +1,18 @@
 package usa.reticula.items.custom;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -17,7 +25,12 @@ import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.level.Level;
+
+import usa.reticula.entities.PlayerWornItems;
 
 /**
  * A second hotbar worn in the belt slot. Its 9 slots live in the vanilla {@code CONTAINER} component, same as
@@ -28,13 +41,29 @@ import net.minecraft.world.item.component.ItemContainerContents;
  * the hotbar slot-for-slot, so inserting tops up matching stacks first and then fills the leftmost empty slot, and
  * removing takes the rightmost filled one - the bundle's last-in-first-out, as far as positions allow. Hovering shows
  * {@link ToolBeltTooltip} (a hotbar) in place of the container's text list, which the item hides by default.
- * <p>
- * While worn, its 9 slots also show as a column of real inventory slots beside the survival inventory
- * ({@link ToolBeltContentSlot}).
  */
 public class ToolBeltItem extends Item {
 	public ToolBeltItem(final Item.Properties properties) {
 		super(properties);
+	}
+
+	/** Puts the belt on, or trades it for the one being worn, by the same rules as {@code Equippable.swapWithEquipmentSlot} does armor. */
+	@Override
+	public InteractionResult use(final Level level, final Player player, final InteractionHand hand) {
+		final ItemStack held = player.getItemInHand(hand);
+		final SimpleContainer slots = PlayerWornItems.of(player);
+		final ItemStack worn = slots.getItem(PlayerWornItems.BELT);
+		if (ItemStack.isSameItemSameComponents(held, worn)) {
+			return InteractionResult.FAIL;
+		}
+		final ItemStack toHand = worn.isEmpty() ? held : worn.copyAndClear();
+		slots.setItem(PlayerWornItems.BELT, player.isCreative() ? held.copy() : held.copyAndClear());
+		if (player instanceof final ServerPlayer serverPlayer) {
+			player.awardStat(Stats.ITEM_USED.get(this));
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_LEATHER, player.getSoundSource(), 1.0F, 1.0F);
+			ToolBeltLessons.remind(serverPlayer);
+		}
+		return InteractionResult.SUCCESS.heldItemTransformedTo(toHand);
 	}
 
 	/** Carrying the belt and clicking a slot. */
@@ -159,6 +188,13 @@ public class ToolBeltItem extends Item {
 			}
 		}
 		return -1;
+	}
+
+	@Override
+	public void appendHoverText(final ItemStack stack, final Item.TooltipContext context, final TooltipDisplay display, final Consumer<Component> lines,
+			final TooltipFlag flag) {
+		lines.accept(Component.translatable("item.reticula.tool_belt.tooltip", ToolBeltLessons.swapKey()).withStyle(ChatFormatting.GRAY));
+		super.appendHoverText(stack, context, display, lines, flag);
 	}
 
 	@Override

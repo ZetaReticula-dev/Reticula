@@ -9,7 +9,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,12 +18,13 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import usa.reticula.Reticula;
 import usa.reticula.entities.PlayerWornItems;
 import usa.reticula.items.ReticulaItems;
+import usa.reticula.sounds.ReticulaSounds;
 
 /**
  * {@link SwapHotbarPayload} is the tool belt keybind: the client only says "swap", and the server re-checks that a
  * tool belt is actually worn in the belt slot before trading its 9 slots with the hotbar slot-for-slot. A hotbar item
  * that couldn't be put in a container (shulker boxes, backpacks, another tool belt) stays put, so the belt never holds
- * anything its bundle-style insertion would have refused.
+ * anything its bundle-style insertion would have refused. Works with any menu open, since they all show the hotbar.
  */
 public final class ToolBeltNetworking {
 	private ToolBeltNetworking() {}
@@ -41,12 +41,13 @@ public final class ToolBeltNetworking {
 	}
 
 	public static void bootstrap() {
+		ToolBeltLessons.bootstrap();
 		PayloadTypeRegistry.serverboundPlay().register(SwapHotbarPayload.TYPE, SwapHotbarPayload.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(SwapHotbarPayload.TYPE, (payload, context) -> swap(context.player()));
 	}
 
 	private static void swap(final ServerPlayer player) {
-		if (player.isSpectator() || player.containerMenu != player.inventoryMenu) {
+		if (player.isSpectator()) {
 			return;
 		}
 		final SimpleContainer worn = PlayerWornItems.of(player);
@@ -58,18 +59,24 @@ public final class ToolBeltNetworking {
 		final Inventory inventory = player.getInventory();
 		final NonNullList<ItemStack> stored = NonNullList.withSize(Inventory.getSelectionSize(), ItemStack.EMPTY);
 		belt.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY).copyInto(stored);
+		final boolean wasEmpty = stored.stream().allMatch(ItemStack::isEmpty);
+		boolean moved = !wasEmpty;
 		for (int slot = 0; slot < stored.size(); slot++) {
 			final ItemStack hotbar = inventory.getItem(slot);
 			if (!hotbar.getItem().canFitInsideContainerItems()) {
 				continue;
 			}
+			moved |= !hotbar.isEmpty();
 			inventory.setItem(slot, stored.get(slot));
 			stored.set(slot, hotbar);
 		}
 		belt.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(stored));
 		worn.setChanged();
 
-		player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_LEATHER.value(),
-				SoundSource.PLAYERS, 0.6F, 1.2F);
+		player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ReticulaSounds.TOOL_BELT_SWAP,
+				SoundSource.PLAYERS, 0.6F, 1.3F);
+		if (moved) {
+			ToolBeltLessons.onSwap(player, wasEmpty);
+		}
 	}
 }
