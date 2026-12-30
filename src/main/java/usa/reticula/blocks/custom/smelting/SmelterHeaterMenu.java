@@ -13,15 +13,15 @@ import net.minecraft.world.item.ItemStack;
 import usa.reticula.menus.ReticulaMenus;
 
 /**
- * The heater's screen: one fuel slot under a flame, laid out where a furnace's would be but centred. {@code data} is the heater's burn
+ * The heater's screen: one fuel slot under a flame, as in a furnace but centred, with the inventory moved up to it. {@code data} is the heater's burn
  * state, laid out like {@code AbstractFurnaceMenu}'s first two values (burn ticks left, burn ticks of the last fuel), so the
  * flame burns down the same way.
  */
 public class SmelterHeaterMenu extends AbstractContainerMenu {
 	public static final int SLOT_X = 80;
-	public static final int SLOT_Y = 53;
+	public static final int SLOT_Y = 35;
 	public static final int INVENTORY_X = 8;
-	public static final int INVENTORY_Y = 84;
+	public static final int INVENTORY_Y = 68;
 	public static final int DATA_SIZE = 2;
 
 	private final Container container;

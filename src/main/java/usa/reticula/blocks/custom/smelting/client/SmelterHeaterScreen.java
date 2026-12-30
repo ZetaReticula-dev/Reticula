@@ -12,17 +12,16 @@ import usa.reticula.Reticula;
 import usa.reticula.blocks.custom.smelting.SmelterHeaterMenu;
 
 /**
- * The bloomery heater: the brick furnace screen cut down to its fuel slot and flame (see
- * {@code blockbench/smelter_heater_gui.py}). The flame burns down exactly as in {@code AbstractFurnaceScreen}.
+ * The bloomery heater: the bloomery's fuel slot and flame on a screen of their own. The flame burns down exactly as in {@code AbstractFurnaceScreen}.
  */
 public class SmelterHeaterScreen extends AbstractContainerScreen<SmelterHeaterMenu> {
 	private static final Identifier TEXTURE = Reticula.id("textures/gui/container/smelter_heater.png");
 	private static final Identifier LIT_SPRITE = Identifier.withDefaultNamespace("container/furnace/lit_progress");
-	private static final int FLAME_X = 80;
-	private static final int FLAME_Y = 36;
+	private static final int FLAME_X = 81;
+	private static final int FLAME_Y = 18;
 
 	public SmelterHeaterScreen(final SmelterHeaterMenu menu, final Inventory inventory, final Component title) {
-		super(menu, inventory, title, 176, 166);
+		super(menu, inventory, title, 176, 150);
 	}
 
 	@Override

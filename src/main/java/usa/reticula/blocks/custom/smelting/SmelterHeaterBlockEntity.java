@@ -85,6 +85,11 @@ public class SmelterHeaterBlockEntity extends BaseContainerBlockEntity implement
 		return this.litTime;
 	}
 
+	/** How long the fuel now burning lasts in all, in ticks. */
+	public int litDuration() {
+		return this.litDuration;
+	}
+
 	/** Lights the next fuel item if the fire is out. Returns whether the heater is burning afterwards. */
 	public boolean ignite(final ServerLevel level) {
 		if (this.litTime > 0) {
