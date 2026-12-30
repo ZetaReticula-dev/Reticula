@@ -1,5 +1,7 @@
 package usa.reticula.items.custom;
 
+import com.mojang.serialization.Codec;
+
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 
@@ -13,14 +15,15 @@ import usa.reticula.entities.PlayerWornItems;
 import usa.reticula.items.ReticulaItems;
 
 /**
- * Tells a player how to swap a worn tool belt, above the hotbar, until they've done it once. The advancement for doing it
- * is what remembers that they have.
+ * Tells a player how to swap a worn tool belt, above the hotbar, each time they put one on. The first swap earns an
+ * advancement, and until then a swap into an empty belt also says how to get the hotbar back.
  */
 public final class ToolBeltLessons {
 	private static final Identifier ADVANCEMENT = Reticula.id("story/tool_belt_swap");
 	private static final String CRITERION = "swap";
-	/** Set while wearing a belt they've already been told about. */
-	private static final AttachmentType<Boolean> TOLD = AttachmentRegistry.create(Reticula.id("told_about_tool_belt"));
+	/** Set while wearing a belt they've already been told about. Saved, or rejoining would count as putting it on again. */
+	private static final AttachmentType<Boolean> TOLD = AttachmentRegistry.create(Reticula.id("told_about_tool_belt"),
+			builder -> builder.persistent(Codec.BOOL).copyOnDeath());
 
 	private ToolBeltLessons() {}
 
@@ -32,6 +35,12 @@ public final class ToolBeltLessons {
 		return Component.keybind("keybind.reticula.tool_belt_swap");
 	}
 
+	/** A belt was just put on by hand, which counts even if it was traded for the one already worn. */
+	static void equipped(final ServerPlayer player) {
+		player.removeAttached(TOLD);
+		remind(player);
+	}
+
 	/**
 	 * Called when a belt may have just been put on. When that was in the inventory, only once it has closed, since it covers
 	 * the message.
@@ -39,7 +48,7 @@ public final class ToolBeltLessons {
 	public static void remind(final ServerPlayer player) {
 		if (!PlayerWornItems.of(player).getItem(PlayerWornItems.BELT).is(ReticulaItems.TOOL_BELT)) {
 			player.removeAttached(TOLD);
-		} else if (player.setAttached(TOLD, true) == null && !hasSwapped(player)) {
+		} else if (player.setAttached(TOLD, true) == null) {
 			player.sendOverlayMessage(Component.translatable("item.reticula.tool_belt.swap", swapKey()));
 		}
 	}
