@@ -494,6 +494,7 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.TALL_CHAIR);
 			output.accept(ReticulaItems.WOODEN_BUCKET);
 			output.accept(ReticulaItems.WOODEN_WATER_BUCKET);
+			output.accept(ReticulaItems.COPPER_CAN);
 			output.accept(ReticulaItems.BARK);
 		});
 	}

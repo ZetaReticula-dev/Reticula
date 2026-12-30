@@ -4,6 +4,7 @@ import usa.reticula.blocks.custom.power_armor.PowerArmor;
 import usa.reticula.blocks.custom.power_armor.PowerSuit;
 import net.minecraft.world.item.ItemStack;
 import usa.reticula.blocks.custom.belt.BeltItem;
+import usa.reticula.items.custom.CopperCanItem;
 import usa.reticula.items.custom.PartItem;
 import java.util.List;
 import java.util.function.Function;
@@ -118,6 +119,7 @@ public final class ReticulaItems {
 	public static final Item GLOW_SQUID_BUCKET;
 	public static final Item WOODEN_BUCKET;
 	public static final Item WOODEN_WATER_BUCKET;
+	public static final Item COPPER_CAN;
 	public static final Item BUILDER_WRENCH;
 	public static final Item REDSTONE_STRIKER;
 	public static final Item FLINT_STRIKER;
@@ -1385,6 +1387,8 @@ public final class ReticulaItems {
 		WOODEN_BUCKET = registerItem("wooden_bucket", p -> new WoodenBucketItem(false, p), new Item.Properties().stacksTo(16));
 		WOODEN_WATER_BUCKET = registerItem("wooden_water_bucket", p -> new WoodenBucketItem(true, p),
 				new Item.Properties().craftRemainder(WOODEN_BUCKET).stacksTo(1));
+
+		COPPER_CAN = registerItem("copper_can", CopperCanItem::new, new Item.Properties().stacksTo(16));
 
 		BUILDER_WRENCH = registerItem("builder_wrench", BuilderWrenchItem::new, new Item.Properties()
 				.stacksTo(1)
@@ -3216,6 +3220,7 @@ public final class ReticulaItems {
 	}
 
 	public static void bootstrap() {
+		CopperCanItem.registerStorage(COPPER_CAN);
 		FluidStorage.combinedItemApiProvider(WOODEN_BUCKET)
 				.register(context -> new EmptyItemFluidStorage(context, WOODEN_WATER_BUCKET, Fluids.WATER, FluidConstants.BUCKET));
 		FluidStorage.combinedItemApiProvider(WOODEN_WATER_BUCKET)
@@ -3380,6 +3385,7 @@ public final class ReticulaItems {
 					output.insertAfter(EEL_BUCKET, CAVEFISH_BUCKET);
 					output.insertBefore(Items.BUCKET, WOODEN_BUCKET);
 					output.insertAfter(Items.WATER_BUCKET, WOODEN_WATER_BUCKET);
+					output.insertBefore(Items.BUCKET, COPPER_CAN);
 					output.insertBefore(Items.BUNDLE, BARK_BASKET);
 					output.insertAfter(BARK_BASKET, TABLE_CLOTH);
 					output.insertAfter(Items.LAVA_BUCKET, VOID_BRINE_BUCKET);

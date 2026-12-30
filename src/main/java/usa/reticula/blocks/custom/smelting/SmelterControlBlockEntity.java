@@ -606,6 +606,16 @@ public class SmelterControlBlockEntity extends BaseContainerBlockEntity {
 		return drained;
 	}
 
+	/** Pours a copper can's worth in by hand, if all of it fits. */
+	public boolean pourIn(final MoltenMetal metal, final int amount) {
+		if (this.tank.total() + amount > this.capacity()) {
+			return false;
+		}
+		this.tank.add(metal, amount);
+		this.markForSync();
+		return true;
+	}
+
 	public void moveToBottom(final MoltenMetal metal) {
 		this.tank.moveToBottom(metal);
 		this.markForSync();

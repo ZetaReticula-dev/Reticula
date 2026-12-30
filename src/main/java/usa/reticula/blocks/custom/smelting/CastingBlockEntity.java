@@ -1,5 +1,7 @@
 package usa.reticula.blocks.custom.smelting;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,6 +22,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 import usa.reticula.blocks.ReticulaBlockEntities;
+import usa.reticula.items.custom.CopperCanItem;
 import usa.reticula.items.custom.forging.ForgePartShape;
 import usa.reticula.recipes.ReticulaRecipes;
 
@@ -79,7 +82,7 @@ public class CastingBlockEntity extends BlockEntity {
 		return this.pending;
 	}
 
-	/** Whether the pour is full and setting. A one-tick "cooling" is a bucket being filled, which never cools. */
+	/** Whether the pour is full and setting. A one-tick "cooling" is a bucket or can being filled, which never cools. */
 	private boolean isCooling() {
 		return this.metal != null && this.amount >= this.required && this.cooling > 0 && this.coolingTime > 1;
 	}
@@ -111,6 +114,11 @@ public class CastingBlockEntity extends BlockEntity {
 	private @Nullable Pour findPour(final MoltenMetal incoming) {
 		if (!(this.level instanceof final ServerLevel serverLevel)) {
 			return null;
+		}
+		// A can takes any metal that has a fluid, so it needs no recipe per metal. Like a bucket, it never cools.
+		if (!this.isBasin() && Casts.isEmptyCan(this.onTable)) {
+			final FluidVariant fluid = CopperCanItem.fluidOf(incoming);
+			return fluid.isBlank() ? null : new Pour(CopperCanItem.with(this.onTable, fluid), CopperCanItem.MB, 1);
 		}
 		final CastingInput input = new CastingInput(this.isBasin() ? ItemStack.EMPTY : this.onTable, incoming);
 		if (this.isBasin()) {

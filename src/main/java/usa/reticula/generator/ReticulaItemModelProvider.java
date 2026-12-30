@@ -6,6 +6,7 @@ import java.util.Map;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -21,11 +22,15 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import usa.reticula.Reticula;
 import usa.reticula.blocks.ReticulaBlocks;
+import usa.reticula.blocks.custom.smelting.MoltenMetal;
 import usa.reticula.components.ReticulaDataComponents;
 import usa.reticula.items.ReticulaItems;
+import usa.reticula.items.custom.CopperCanItem;
+import usa.reticula.items.custom.client.CanFluidTint;
 import usa.reticula.items.custom.forging.HandleWood;
 
 public class ReticulaItemModelProvider extends FabricModelProvider {
@@ -40,6 +45,7 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerators itemModelGenerator) {
 		handledTool(itemModelGenerator, ReticulaItems.IRON_DOLABRA, "iron_dolabra");
+		copperCan(itemModelGenerator);
 		itemModelGenerator.generateFlatItem(ReticulaItems.BUILDER_WRENCH, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.REDSTONE_STRIKER, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.FLINT_STRIKER, ModelTemplates.FLAT_ITEM);
@@ -341,6 +347,31 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 	@Override
 	public String getName() {
 		return "ReticulaItemModelProvider";
+	}
+
+	/**
+	 * Lava and each of our molten metals have a whole can sprite of their own. Any other fluid (water, another mod's metal)
+	 * is the empty can under a greyscale fluid layer tinted to its colour.
+	 */
+	private static void copperCan(final ItemModelGenerators generator) {
+		final Item can = ReticulaItems.COPPER_CAN;
+		final Identifier layered = ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(can, "_filled"),
+				TextureMapping.layered(TextureMapping.getItemTexture(can), TextureMapping.getItemTexture(can, "_fluid")), generator.modelOutput);
+		final ItemModel.Unbaked tinted = ItemModelUtils.tintedModel(layered, ItemModelUtils.constantTint(-1), CanFluidTint.INSTANCE);
+		final List<SelectItemModel.SwitchCase<FluidVariant>> cases = new ArrayList<>();
+		cases.add(canCase(generator, FluidVariant.of(Fluids.LAVA), "_lava"));
+		for (final MoltenMetal metal : MoltenMetal.all()) {
+			if (metal.id().getNamespace().equals(Reticula.MOD_ID)) {
+				cases.add(canCase(generator, CopperCanItem.fluidOf(metal), "_molten_" + metal.getName()));
+			}
+		}
+		generator.itemModelOutput.accept(can, ItemModelUtils.conditional(ItemModelUtils.hasComponent(ReticulaDataComponents.CAN_FLUID),
+				ItemModelUtils.select(new ComponentContents<>(ReticulaDataComponents.CAN_FLUID), tinted, cases),
+				ItemModelUtils.plainModel(generator.createFlatItemModel(can, ModelTemplates.FLAT_ITEM))));
+	}
+
+	private static SelectItemModel.SwitchCase<FluidVariant> canCase(final ItemModelGenerators generator, final FluidVariant fluid, final String suffix) {
+		return ItemModelUtils.when(fluid, ItemModelUtils.plainModel(generator.createFlatItemModel(ReticulaItems.COPPER_CAN, suffix, ModelTemplates.FLAT_ITEM)));
 	}
 
 	private static void handledTool(final ItemModelGenerators generator, final Item item, final String tool) {

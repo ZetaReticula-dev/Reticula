@@ -79,7 +79,7 @@ public class FaucetBlockEntity extends BlockEntity {
 		return false;
 	}
 
-	private static @Nullable SmelterControlBlockEntity findControlBlock(final Level level, final BlockPos drain) {
+	static @Nullable SmelterControlBlockEntity findControlBlock(final Level level, final BlockPos drain) {
 		for (final BlockPos pos : BlockPos.betweenClosed(drain.offset(-SEARCH_HORIZONTAL, -SEARCH_VERTICAL, -SEARCH_HORIZONTAL),
 				drain.offset(SEARCH_HORIZONTAL, SEARCH_VERTICAL, SEARCH_HORIZONTAL))) {
 			if (level.getBlockState(pos).getBlock() instanceof SmelterControlBlock

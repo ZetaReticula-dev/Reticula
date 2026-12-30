@@ -29,6 +29,7 @@ Molten metal inside a smelter is never a real fluid: the control block keeps amo
 invisible, metal-less `smelter_molten_metal` block (16 one-pixel layers; burns and slows like lava). Smelter interiors
 accept air or that block. Units: nugget 10 / ingot 90 / block 810 / bucket 1000 mB. Molten metal buckets are
 filled only by pouring onto an empty bucket on a casting table; the liquid they place can't be bucketed back up.
+A copper can (`CopperCanItem`, Tinkers'-style: three copper ingots in a V make 3) holds 90 mB of any one fluid. It fills and empties at anything taking a bucket through the transfer API (the copper fluid tank, for one), at a smelter drain or fuel tank (lava only), and on a casting table under a faucet. It melts back to one ingot when empty, and can't place its fluid.
 The **tool bench** (`ToolBenchMenu`) cuts blank sand casts into the eight tool part casts, the four armor casts, ingot, nugget and bottle (armor sand casts can also be pressed from worn armor on a casting table); its material slot is unused since stone parts were removed. There are no wooden or stone parts. Casts are one item per shape and tier. Sand casts (`pickaxe_head_sand_cast`, ...; blank casts from sand or red sand) come from blank casts at the
 tool bench or by pressing a part into a blank cast on a casting table; they only pour copper, gold and glass (and what other mods add) and are used up.
 Iron casts (`*_iron_cast`, unlimited, any metal) are poured (iron) around a copper/gold part, ingot or nugget lying on the table.

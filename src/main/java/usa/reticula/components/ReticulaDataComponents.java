@@ -4,6 +4,7 @@ import net.minecraft.core.GlobalPos;
 import java.util.function.UnaryOperator;
 
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -31,6 +32,10 @@ public final class ReticulaDataComponents {
 			b -> b.persistent(FluidTankContents.CODEC).networkSynchronized(FluidTankContents.STREAM_CODEC));
 	public static final DataComponentType<StoredExperience> STORED_EXPERIENCE = register("stored_experience",
 			b -> b.persistent(StoredExperience.CODEC).networkSynchronized(StoredExperience.STREAM_CODEC));
+
+	/** The fluid in a copper can; absent when it is empty. */
+	public static final DataComponentType<FluidVariant> CAN_FLUID = register("can_fluid",
+			b -> b.persistent(FluidVariant.CODEC).networkSynchronized(FluidVariant.PACKET_CODEC));
 
 	static {
 		// Custom components aren't in vanilla's tooltip list; Fabric's registry adds the handle line to finished tools.

@@ -686,6 +686,12 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                         .save(this.output);
 
+                shaped(RecipeCategory.TOOLS, ReticulaItems.COPPER_CAN, 3)
+                        .define('#', Items.COPPER_INGOT)
+                        .pattern("# #")
+                        .pattern(" # ")
+                        .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                        .save(this.output);
                 shapeless(RecipeCategory.TOOLS, ReticulaItems.WOODEN_BUCKET)
                         .requires(ReticulaItems.BARK, 3)
                         .unlockedBy(getHasName(ReticulaItems.BARK), has(ReticulaItems.BARK))
@@ -5027,6 +5033,7 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 infusing(Enchantments.UNBREAKING);
                 infusing(Enchantments.WIND_BURST);
 
+                melting("copper_can", Ingredient.of(ReticulaItems.COPPER_CAN), MoltenMetal.COPPER, MoltenMetal.INGOT, false);
                 melting("copper_nugget", Ingredient.of(Items.COPPER_NUGGET), MoltenMetal.COPPER, MoltenMetal.NUGGET, false);
                 melting("copper_ingot", Ingredient.of(Items.COPPER_INGOT), MoltenMetal.COPPER, MoltenMetal.INGOT, false);
                 melting("copper_block", Ingredient.of(Items.COPPER_BLOCK.weathering().unaffected()), MoltenMetal.COPPER, MoltenMetal.BLOCK, false);

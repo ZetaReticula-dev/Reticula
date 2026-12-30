@@ -22,6 +22,10 @@ public class MoltenMetalFluid extends LavaFluid {
 		this.metal = metal;
 	}
 
+	public MoltenMetal metal() {
+		return this.metal;
+	}
+
 	@Override
 	public int getDropOff(final LevelReader level) {
 		return 3;
