@@ -23,6 +23,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
@@ -320,18 +321,50 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 		});
 	}
 
-	/** Ingots (blocks for glass), to a tenth while there are fewer than a hundred. Rounded down, so it never promises more than can be poured. */
+	/**
+	 * For a list button, which is narrow: "91+6" is 91 ingots and 6 nuggets (blocks and panes for glass), just "91" if
+	 * there are none left over. The tooltip spells it out. From a thousand ingots up there's only room for the ingots.
+	 */
 	private static String shortAmount(final MoltenMetal metal, final int amount) {
-		final int unit = unit(metal);
-		if (amount % unit == 0 || amount >= 100 * unit) {
-			return Integer.toString(amount / unit);
-		}
-		final int tenths = amount * 10 / unit;
-		return tenths / 10 + "." + tenths % 10;
+		final boolean glass = metal == MoltenMetal.GLASS;
+		final int big = glass ? MoltenMetal.GLASS_BLOCK : MoltenMetal.INGOT;
+		final int whole = amount / big;
+		final int rest = amount % big / (glass ? MoltenMetal.GLASS_PANE : MoltenMetal.NUGGET);
+		return rest == 0 || whole >= 1000 ? Integer.toString(whole) : whole + "+" + rest;
 	}
 
-	private static int unit(final MoltenMetal metal) {
-		return metal == MoltenMetal.GLASS ? MoltenMetal.GLASS_BLOCK : MoltenMetal.INGOT;
+	/** "91 ingots, 6 nuggets", or blocks and panes for glass. */
+	private static Component heldText(final MoltenMetal metal, final int amount) {
+		return metal == MoltenMetal.GLASS ? amountText(amount, MoltenMetal.GLASS_BLOCK, "glass_block", MoltenMetal.GLASS_PANE, "pane")
+				: amountText(amount, MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget");
+	}
+
+	/**
+	 * As many of the big unit as fit, then the rest in the small one, leaving out whichever is zero. Glass can be left part
+	 * way through a pane by stopping a pour; that rest is shown in mB.
+	 */
+	private static Component amountText(final int amount, final int bigSize, final String big, final int smallSize, final String small) {
+		final List<Component> parts = new ArrayList<>();
+		addCount(parts, amount / bigSize, big);
+		addCount(parts, amount % bigSize / smallSize, small);
+		final int rest = amount % bigSize % smallSize;
+		if (rest > 0) {
+			parts.add(Component.translatable("container.reticula.smelter.amount.mb", rest));
+		}
+		if (parts.isEmpty()) {
+			return Component.translatable("container.reticula.smelter.amount." + big + "s", 0);
+		}
+		final MutableComponent text = parts.getFirst().copy();
+		for (int i = 1; i < parts.size(); i++) {
+			text.append(", ").append(parts.get(i));
+		}
+		return text;
+	}
+
+	private static void addCount(final List<Component> parts, final int count, final String unit) {
+		if (count > 0) {
+			parts.add(Component.translatable("container.reticula.smelter.amount." + unit + (count == 1 ? "" : "s"), count));
+		}
 	}
 
 	/**
@@ -391,14 +424,15 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 		final MoltenMetal metal = this.metalAt(mouseX, mouseY);
 		if (metal != null) {
 			final int amount = this.menu.amount(metal);
-			return List.of(Component.translatable("container.reticula.smelter." + (metal == MoltenMetal.GLASS ? "glass" : "metal"), metal.displayName(), amount,
-					shortAmount(metal, amount)), Component.translatable("container.reticula.smelter." + (this.menu.order(metal) == 0 ? "pours_next" : "pour_first"))
+			return List.of(Component.translatable("container.reticula.smelter.metal", metal.displayName(), heldText(metal, amount)),
+					Component.translatable("container.reticula.smelter." + (this.menu.order(metal) == 0 ? "pours_next" : "pour_first"))
 							.withStyle(ChatFormatting.GRAY));
 		}
 		if (!this.over(this.tankArea(), mouseX, mouseY)) {
 			return List.of();
 		}
-		final Component capacity = Component.translatable("container.reticula.smelter.capacity", this.menu.capacity());
+		final Component capacity = Component.translatable("container.reticula.smelter.capacity",
+				amountText(this.menu.capacity(), MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget"));
 		return this.furnaceLayout() || this.menu.interiorHeight() == 0 ? List.of(capacity)
 				: List.of(capacity, Component.translatable("container.reticula.smelter.interior", this.menu.interiorAcross(), this.menu.interiorDepth(),
 						this.menu.interiorHeight()).withStyle(ChatFormatting.GRAY));
