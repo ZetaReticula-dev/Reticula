@@ -9,6 +9,16 @@
     ],
     "subtitle": "subtitles.reticula.block.stove.place_item"
   },
+  "item.tool_belt.swap": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "minecraft:entity.horse.saddle",
+        "type": "event"
+      }
+    ],
+    "subtitle": "subtitles.reticula.item.tool_belt.swap"
+  },
   "block.packaged_block.pack": {
     "category": "block",
     "sounds": [

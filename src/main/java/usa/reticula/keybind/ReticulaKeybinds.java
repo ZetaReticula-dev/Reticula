@@ -25,6 +25,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 
@@ -32,7 +33,7 @@ import usa.reticula.Reticula;
 import usa.reticula.entities.PlayerWornItems;
 import usa.reticula.items.ReticulaItems;
 import usa.reticula.items.custom.BackpackNetworking;
-import usa.reticula.items.custom.ToolBeltNetworking;
+import usa.reticula.items.custom.client.ToolBeltSwap;
 
 public final class ReticulaKeybinds {
 	private static final Path CONFIG = FabricLoader.getInstance().getConfigDir().resolve(Reticula.MOD_ID + "_keybinds.properties");
@@ -45,12 +46,12 @@ public final class ReticulaKeybinds {
 	public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Reticula.id("keybinds"));
 
 	public static final Keybind TOOL_BELT_SWAP = register(new Keybind("tool_belt_swap",
-			Keybind.Input.key("key.keyboard.left.alt"), Keybind.Input.SCROLL,
+			Keybind.Input.key("key.keyboard.left.alt"), Keybind.Input.SCROLL, true,
 			() -> PlayerWornItems.of(Minecraft.getInstance().player).getItem(PlayerWornItems.BELT).is(ReticulaItems.TOOL_BELT),
-			() -> ClientPlayNetworking.send(ToolBeltNetworking.SwapHotbarPayload.INSTANCE)));
+			ToolBeltSwap::start));
 
 	public static final Keybind OPEN_BACKPACK = register(new Keybind("open_backpack",
-			Keybind.Input.key("key.keyboard.b"), null,
+			Keybind.Input.key("key.keyboard.b"), null, false,
 			() -> PlayerWornItems.of(Minecraft.getInstance().player).getItem(PlayerWornItems.BACK).is(ReticulaItems.BACKPACK),
 			() -> ClientPlayNetworking.send(BackpackNetworking.OpenWornPayload.INSTANCE)));
 
@@ -152,7 +153,13 @@ public final class ReticulaKeybinds {
 		if (captureInput(window, event.isEscape() ? null : new Keybind.Input(InputConstants.getKey(event)))) {
 			return true;
 		}
-		return onPress(window, InputConstants.getKey(event));
+		// With a menu open, the screen gets a say first: see onMenuKey.
+		return Minecraft.getInstance().gui.screen() == null && onPress(window, InputConstants.getKey(event));
+	}
+
+	/** A key pressed in a container screen, when nobody's typing in it. */
+	public static boolean onMenuKey(final KeyEvent event) {
+		return !event.repeat() && onPress(Minecraft.getInstance().getWindow().handle(), InputConstants.getKey(event));
 	}
 
 	public static boolean onMouseButton(final long window, final MouseButtonInfo button, final int action) {
@@ -171,11 +178,8 @@ public final class ReticulaKeybinds {
 		if (captureInput(window, Keybind.Input.SCROLL)) {
 			return true;
 		}
-		if (!inWorld(window)) {
-			return false;
-		}
 		for (final Keybind keybind : KEYBINDS) {
-			if (keybind.onScroll(ReticulaKeybinds::isHeld)) {
+			if (works(keybind, window) && keybind.onScroll(ReticulaKeybinds::isHeld)) {
 				return true;
 			}
 		}
@@ -183,22 +187,19 @@ public final class ReticulaKeybinds {
 	}
 
 	private static boolean onPress(final long window, final InputConstants.Key key) {
-		if (!inWorld(window)) {
-			return false;
-		}
 		for (final Keybind keybind : KEYBINDS) {
-			if (keybind.onPress(key, ReticulaKeybinds::isHeld)) {
+			if (works(keybind, window) && keybind.onPress(key, ReticulaKeybinds::isHeld)) {
 				return true;
 			}
 		}
 		return false;
 	}
 
-	private static boolean inWorld(final long window) {
+	private static boolean works(final Keybind keybind, final long window) {
 		final Minecraft minecraft = Minecraft.getInstance();
 		return window == minecraft.getWindow().handle()
 				&& minecraft.player != null
-				&& minecraft.gui.screen() == null
+				&& (minecraft.gui.screen() == null || keybind.inMenus && minecraft.gui.screen() instanceof AbstractContainerScreen)
 				&& minecraft.gui.overlay() == null;
 	}
 
