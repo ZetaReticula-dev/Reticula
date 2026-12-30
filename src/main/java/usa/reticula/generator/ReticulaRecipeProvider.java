@@ -2083,6 +2083,16 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ReticulaItems.COFFEE_CHERRIES), RecipeCategory.FOOD, ReticulaItems.ROASTED_COFFEE_BEANS, 0.1F, 600)
                         .unlockedBy(getHasName(ReticulaItems.COFFEE_CHERRIES), has(ReticulaItems.COFFEE_CHERRIES))
                         .save(this.output, "roasted_coffee_beans_from_campfire_cooking");
+                shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 3)
+                        .requires(ReticulaItems.CRAB_SHELL)
+                        .unlockedBy(getHasName(ReticulaItems.CRAB_SHELL), has(ReticulaItems.CRAB_SHELL))
+                        .save(this.output, "bone_meal_from_crab_shell");
+                shaped(RecipeCategory.COMBAT, ReticulaItems.CRAB_SHELL_HELMET)
+                        .pattern("###")
+                        .pattern("# #")
+                        .define('#', ReticulaItems.CRAB_SHELL)
+                        .unlockedBy(getHasName(ReticulaItems.CRAB_SHELL), has(ReticulaItems.CRAB_SHELL))
+                        .save(this.output);
                 shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 2)
                         .requires(ReticulaItems.SEASHELL)
                         .unlockedBy(getHasName(ReticulaItems.SEASHELL), has(ReticulaItems.SEASHELL))

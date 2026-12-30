@@ -828,6 +828,10 @@ public final class ReticulaItems {
 	public static final Item BLACKBERRIES;
 	public static final Item SEASHELL;
 	public static final Item CRAB_CLAW;
+	public static final Item CRAB_EGGS;
+	public static final Item CRAB_SHELL;
+	public static final Item CRAB_SHELL_HELMET;
+	public static final Item CRAB_BUCKET;
 	public static final Item PINECONE;
 	public static final Item TERMITES;
 	public static final Item TERMITE_FUNGUS;
@@ -2364,6 +2368,13 @@ public final class ReticulaItems {
 		RASPBERRIES = registerItem("raspberries", p -> new BlockItem(ReticulaBlocks.WILD_RASPBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		BLACKBERRIES = registerItem("blackberries", p -> new BlockItem(ReticulaBlocks.WILD_BLACKBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		SEASHELL = registerItem("seashell", Item::new, new Item.Properties());
+		CRAB_EGGS = registerBlockItem("crab_eggs", ReticulaBlocks.CRAB_EGGS);
+		CRAB_SHELL = registerItem("crab_shell", Item::new, new Item.Properties());
+		CRAB_SHELL_HELMET = registerItem("crab_shell_helmet", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.CRAB_SHELL, ArmorType.HELMET));
+		CRAB_BUCKET = registerItem("crab_bucket",
+				p -> new MobBucketItem(ReticulaEntities.CRAB, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, p),
+				new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
+						.dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 		CRAB_CLAW = registerItem("crab_claw", Item::new, new Item.Properties().attributes(ItemAttributeModifiers.builder()
 				.add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(Reticula.id("crab_claw_reach"), 3.0,
 						AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
