@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "reticula:horned_diamond_helmet",
+  "addition": "#minecraft:netherite_tool_materials",
+  "result": {
+    "id": "reticula:horned_netherite_helmet"
+  }
+}

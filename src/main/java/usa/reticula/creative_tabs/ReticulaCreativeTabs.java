@@ -1163,6 +1163,15 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.CLOTH_CHESTPLATE);
 			output.accept(ReticulaItems.CLOTH_LEGGINGS);
 			output.accept(ReticulaItems.CLOTH_BOOTS);
+			output.accept(ReticulaItems.HORNED_LEATHER_HELMET);
+			output.accept(ReticulaItems.HORNED_CHAINMAIL_HELMET);
+			output.accept(ReticulaItems.HORNED_COPPER_HELMET);
+			output.accept(ReticulaItems.HORNED_IRON_HELMET);
+			output.accept(ReticulaItems.HORNED_STEEL_HELMET);
+			output.accept(ReticulaItems.HORNED_GOLDEN_HELMET);
+			output.accept(ReticulaItems.HORNED_DIAMOND_HELMET);
+			output.accept(ReticulaItems.HORNED_NETHERITE_HELMET);
+			output.accept(ReticulaItems.HORNED_TURTLE_HELMET);
 			output.accept(ReticulaItems.STEEL_HELMET);
 			output.accept(ReticulaItems.STEEL_CHESTPLATE);
 			output.accept(ReticulaItems.STEEL_LEGGINGS);

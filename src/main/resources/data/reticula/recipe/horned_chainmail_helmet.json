@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "minecraft:chainmail_helmet",
+  "material": "minecraft:goat_horn",
+  "result": {
+    "id": "reticula:horned_chainmail_helmet"
+  }
+}
