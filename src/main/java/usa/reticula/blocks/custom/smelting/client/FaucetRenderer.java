@@ -24,7 +24,7 @@ import usa.reticula.blocks.custom.smelting.MoltenMetal;
 /**
  * The stream while pouring, laid out on the faucet model (facing north: a 4-wide channel x 6-10 whose floor tops out at
  * y 6, open end at z 10). Metal runs along the channel 2 pixels deep, carries on 2 pixels past the spout, and falls from
- * there as a 4x2 column that stops at the metal's surface in the casting block below: the top of the cast's hole on a
+ * there as a 4x2 column that stops at the metal's surface in the casting block below: the top of the mold's hole on a
  * table, the current fill level in a basin, the metal running through a casting channel.
  */
 public class FaucetRenderer implements BlockEntityRenderer<FaucetBlockEntity, FaucetRenderState> {

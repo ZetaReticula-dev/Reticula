@@ -12,7 +12,6 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import usa.reticula.Reticula;
-import usa.reticula.blocks.custom.AssemblyAnvilMenu;
 import usa.reticula.blocks.custom.BarkBasketMenu;
 import usa.reticula.blocks.custom.FletchingTableMenu;
 import usa.reticula.blocks.custom.ToolBenchMenu;
@@ -38,8 +37,6 @@ public final class ReticulaMenus {
 			new MenuType<>(ToolBenchMenu::new, FeatureFlags.VANILLA_SET));
 	public static final MenuType<SawmillMenu> SAWMILL = Registry.register(BuiltInRegistries.MENU, Reticula.id("sawmill"),
 			new MenuType<>(SawmillMenu::new, FeatureFlags.VANILLA_SET));
-	public static final MenuType<AssemblyAnvilMenu> ASSEMBLY_ANVIL = Registry.register(BuiltInRegistries.MENU, Reticula.id("assembly_anvil"),
-			new MenuType<>(AssemblyAnvilMenu::new, FeatureFlags.VANILLA_SET));
 	public static final MenuType<SmelterMenu> BRICK_FURNACE = Registry.register(BuiltInRegistries.MENU, Reticula.id("brick_furnace"),
 			new MenuType<>((containerId, inventory) -> new SmelterMenu(containerId, inventory, SmelterTier.BRICK), FeatureFlags.VANILLA_SET));
 	public static final MenuType<SmelterMenu> MUD_BRICK_FURNACE = Registry.register(BuiltInRegistries.MENU, Reticula.id("mud_brick_furnace"),

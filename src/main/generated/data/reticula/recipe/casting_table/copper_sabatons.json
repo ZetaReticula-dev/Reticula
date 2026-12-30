@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 360,
   "cast": [
-    "reticula:boots_plate_sand_cast",
-    "reticula:boots_plate_iron_cast"
+    "reticula:boots_plate_clay_mold",
+    "reticula:boots_plate_fireclay_mold",
+    "reticula:boots_plate_netherite_scrap_mold"
   ],
   "cooling_time": 120,
   "metal": "copper",

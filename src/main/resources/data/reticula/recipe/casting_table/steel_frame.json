@@ -7,7 +7,7 @@
 	],
 	"type": "reticula:casting_table",
 	"amount": 360,
-	"cast": "reticula:steel_frame_iron_cast",
+	"cast": "reticula:steel_frame_iron_mold",
 	"cooling_time": 163,
 	"metal": "steel",
 	"result": {

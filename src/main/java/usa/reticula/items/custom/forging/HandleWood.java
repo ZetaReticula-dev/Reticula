@@ -20,7 +20,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 import usa.reticula.Reticula;
 
 /**
- * The wood a {@link ToolHandleItem} was sawn from, carried onto the tool the assembly anvil builds with it. Stored as a
+ * The wood a {@link ToolHandleItem} was sawn from, carried onto the tool the tool bench builds with it. Stored as a
  * bare id ({@code minecraft:oak}, {@code reticula:maple}) rather than an enum so every look is data: the item
  * model picks the texture with a {@code minecraft:select} on this component, the name comes from the lang key
  * {@code handle_wood.<namespace>.<path>}, and the sawmill recipe that makes it sets the id. A new wood needs no code

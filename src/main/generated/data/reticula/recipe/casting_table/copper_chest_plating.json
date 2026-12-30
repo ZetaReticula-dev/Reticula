@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 720,
   "cast": [
-    "reticula:chestplate_plate_sand_cast",
-    "reticula:chestplate_plate_iron_cast"
+    "reticula:chestplate_plate_clay_mold",
+    "reticula:chestplate_plate_fireclay_mold",
+    "reticula:chestplate_plate_netherite_scrap_mold"
   ],
   "cooling_time": 170,
   "metal": "copper",

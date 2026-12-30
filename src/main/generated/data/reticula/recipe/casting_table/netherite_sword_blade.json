@@ -1,7 +1,7 @@
 {
   "type": "reticula:casting_table",
   "amount": 90,
-  "cast": "reticula:sword_blade_iron_cast",
+  "cast": "reticula:sword_blade_netherite_scrap_mold",
   "cooling_time": 94,
   "metal": "netherite",
   "result": {

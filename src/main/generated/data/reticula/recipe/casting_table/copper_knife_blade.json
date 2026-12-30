@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 90,
   "cast": [
-    "reticula:knife_blade_sand_cast",
-    "reticula:knife_blade_iron_cast"
+    "reticula:knife_blade_clay_mold",
+    "reticula:knife_blade_fireclay_mold",
+    "reticula:knife_blade_netherite_scrap_mold"
   ],
   "cooling_time": 60,
   "metal": "copper",

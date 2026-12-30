@@ -62,7 +62,6 @@ import usa.reticula.blocks.ReticulaBlockEntities;
 import usa.reticula.blocks.ReticulaBlocks;
 import usa.reticula.fluids.ReticulaFluids;
 import usa.reticula.blocks.custom.client.FletchingTableScreen;
-import usa.reticula.blocks.custom.client.AssemblyAnvilScreen;
 import usa.reticula.blocks.custom.client.ToolBenchScreen;
 import usa.reticula.blocks.custom.sawmill.client.SawmillScreen;
 import usa.reticula.blocks.custom.enchanting.client.EnchantingInfuserRenderer;
@@ -224,7 +223,6 @@ public class ReticulaClient implements ClientModInitializer {
 		MenuScreens.register(menuScreens, ReticulaMenus.FLETCHING_TABLE, FletchingTableScreen::new);
 		MenuScreens.register(menuScreens, ReticulaMenus.TOOL_BENCH, ToolBenchScreen::new);
 		MenuScreens.register(menuScreens, ReticulaMenus.SAWMILL, SawmillScreen::new);
-		MenuScreens.register(menuScreens, ReticulaMenus.ASSEMBLY_ANVIL, AssemblyAnvilScreen::new);
 		MenuScreens.register(menuScreens, ReticulaMenus.ENCHANTING_INFUSER, EnchantingInfuserScreen::new);
 		MenuScreens.register(menuScreens, ReticulaMenus.SPELL_BOOK, SpellBookScreen::new);
 		MenuScreens.register(menuScreens, ReticulaMenus.BRICK_FURNACE, SmelterScreen::new);

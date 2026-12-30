@@ -11,18 +11,16 @@ import usa.reticula.blocks.custom.smelting.MoltenMetal;
 import usa.reticula.items.ReticulaItems;
 
 /**
- * The tool bench's shapes, like the patterns of Tinkers' Construct's part builder. A blank sand cast at the bench takes the
- * eight tool part shapes, {@link #INGOT}, {@link #NUGGET} and {@link #BOTTLE} (for molten glass) - those three exist only as casts and have no part item - and the
- * four armor shapes, whose sand casts can also be pressed from a worn armor piece into a blank cast on a casting table.
- * {@link #HAMMER_HEAD} and {@link #DOLABRA_HEAD} are iron-cast only ({@link #ironCastOnly}): the bench never offers them,
- * there is no sand cast; the first head of each is put
- * together from two heads at the assembly anvil (see {@code AssemblyTool}), then an iron cast is poured around it. This
- * keeps both tools out of reach until the player can pour iron, and their cost (6 ingots) is the two heads they replace.
+ * The shapes metal is cast in. Clay at the tool bench takes the
+ * eight tool part shapes, {@link #INGOT}, {@link #NUGGET} and {@link #BOTTLE} (for molten glass) - those three exist only as molds and have no part item - and the
+ * four armor shapes, whose clay molds can also be pressed from a worn armor piece into clay on a casting table.
+ * {@link #HAMMER_HEAD} and {@link #DOLABRA_HEAD} have no clay mold ({@link #noClayMold}): the first head of each is put
+ * together from two heads at the tool bench (see {@code AssemblyTool}), then copied in a fireclay or netherite scrap mold.
+ * Their cost (6 ingots) is the two heads they replace.
  * The four armor shapes are metal only, one item per metal like the metal tool heads ({@code iron_helm},
- * {@code iron_chest_plating}, {@code iron_greaves}, {@code iron_sabatons}): no stone version, since there is no stone armor. Enum order is the order of the bench's shape buttons, and {@code id} doubles as the
- * menu button id. {@code materialCost} mirrors how many units the matching vanilla recipe uses (pickaxe head = 3,
+ * {@code iron_chest_plating}, {@code iron_greaves}, {@code iron_sabatons}): no stone version, since there is no stone armor. {@code materialCost} mirrors how many units the matching vanilla recipe uses (pickaxe head = 3,
  * chestplate = 8, ...); the sword is split into a blade and a guard (guard and pommel) at 1 each, vanilla's 2 in all; the spear head is vanilla's 1, and so is our knife blade. Item lookups are methods rather than constructor fields because the enum is loaded before
- * {@link ReticulaItems} finishes registering.
+ * {@link ReticulaItems} finishes registering. Enum order is the order of the bench's mold buttons.
  */
 public enum ForgePartShape {
 	PICKAXE_HEAD(0, "pickaxe_head", 3),
@@ -57,6 +55,11 @@ public enum ForgePartShape {
 		return this.id;
 	}
 
+	/** The start of this shape's mold ids ({@code pickaxe_head_clay_mold}). */
+	public String serializedName() {
+		return this.name;
+	}
+
 	public int materialCost() {
 		return this.materialCost;
 	}
@@ -65,13 +68,13 @@ public enum ForgePartShape {
 		return Component.translatable("forge_shape.reticula." + this.name);
 	}
 
-	/** Millibuckets of molten metal a cast of this shape takes. */
+	/** Millibuckets of molten metal a mold of this shape takes. */
 	public int castAmount() {
 		return this == NUGGET ? MoltenMetal.NUGGET : this.materialCost * MoltenMetal.INGOT;
 	}
 
-	/** Whether only an iron cast takes this shape: no sand cast, and the tool bench never makes it. */
-	public boolean ironCastOnly() {
+	/** Whether clay can't take this shape: its mold starts at fireclay, which needs a real head to copy. */
+	public boolean noClayMold() {
 		return this == HAMMER_HEAD || this == DOLABRA_HEAD;
 	}
 
@@ -79,7 +82,7 @@ public enum ForgePartShape {
 		return this == HELMET_PLATE || this == CHESTPLATE_PLATE || this == LEGGINGS_PLATE || this == BOOTS_PLATE;
 	}
 
-	/** What the tool bench's shape button shows. */
+	/** What the tool bench's mold list shows: the thing the mold makes, in iron. */
 	public ItemStack icon() {
 		return switch (this) {
 			case INGOT -> new ItemStack(Items.IRON_INGOT);
@@ -102,49 +105,69 @@ public enum ForgePartShape {
 		};
 	}
 
-
-	/** Null for the {@link #ironCastOnly} shapes. */
-	public @Nullable Item sandCast() {
+	/** Null for the {@link #noClayMold} shapes. */
+	public @Nullable Item clayMold() {
 		return switch (this) {
-			case PICKAXE_HEAD -> ReticulaItems.PICKAXE_HEAD_SAND_CAST;
-			case AXE_HEAD -> ReticulaItems.AXE_HEAD_SAND_CAST;
-			case SHOVEL_HEAD -> ReticulaItems.SHOVEL_HEAD_SAND_CAST;
-			case HOE_HEAD -> ReticulaItems.HOE_HEAD_SAND_CAST;
-			case SWORD_BLADE -> ReticulaItems.SWORD_BLADE_SAND_CAST;
-			case SWORD_GUARD -> ReticulaItems.SWORD_GUARD_SAND_CAST;
-			case SPEAR_HEAD -> ReticulaItems.SPEAR_HEAD_SAND_CAST;
-			case KNIFE_BLADE -> ReticulaItems.KNIFE_BLADE_SAND_CAST;
-			case HELMET_PLATE -> ReticulaItems.HELMET_PLATE_SAND_CAST;
-			case CHESTPLATE_PLATE -> ReticulaItems.CHESTPLATE_PLATE_SAND_CAST;
-			case LEGGINGS_PLATE -> ReticulaItems.LEGGINGS_PLATE_SAND_CAST;
-			case BOOTS_PLATE -> ReticulaItems.BOOTS_PLATE_SAND_CAST;
-			case INGOT -> ReticulaItems.INGOT_SAND_CAST;
-			case NUGGET -> ReticulaItems.NUGGET_SAND_CAST;
-			case BOTTLE -> ReticulaItems.BOTTLE_SAND_CAST;
+			case PICKAXE_HEAD -> ReticulaItems.PICKAXE_HEAD_CLAY_MOLD;
+			case AXE_HEAD -> ReticulaItems.AXE_HEAD_CLAY_MOLD;
+			case SHOVEL_HEAD -> ReticulaItems.SHOVEL_HEAD_CLAY_MOLD;
+			case HOE_HEAD -> ReticulaItems.HOE_HEAD_CLAY_MOLD;
+			case SWORD_BLADE -> ReticulaItems.SWORD_BLADE_CLAY_MOLD;
+			case SWORD_GUARD -> ReticulaItems.SWORD_GUARD_CLAY_MOLD;
+			case SPEAR_HEAD -> ReticulaItems.SPEAR_HEAD_CLAY_MOLD;
+			case KNIFE_BLADE -> ReticulaItems.KNIFE_BLADE_CLAY_MOLD;
+			case HELMET_PLATE -> ReticulaItems.HELMET_PLATE_CLAY_MOLD;
+			case CHESTPLATE_PLATE -> ReticulaItems.CHESTPLATE_PLATE_CLAY_MOLD;
+			case LEGGINGS_PLATE -> ReticulaItems.LEGGINGS_PLATE_CLAY_MOLD;
+			case BOOTS_PLATE -> ReticulaItems.BOOTS_PLATE_CLAY_MOLD;
+			case INGOT -> ReticulaItems.INGOT_CLAY_MOLD;
+			case NUGGET -> ReticulaItems.NUGGET_CLAY_MOLD;
+			case BOTTLE -> ReticulaItems.BOTTLE_CLAY_MOLD;
 			case HAMMER_HEAD, DOLABRA_HEAD -> null;
 		};
 	}
 
-
-	public Item ironCast() {
+	public Item fireclayMold() {
 		return switch (this) {
-			case PICKAXE_HEAD -> ReticulaItems.PICKAXE_HEAD_IRON_CAST;
-			case AXE_HEAD -> ReticulaItems.AXE_HEAD_IRON_CAST;
-			case SHOVEL_HEAD -> ReticulaItems.SHOVEL_HEAD_IRON_CAST;
-			case HOE_HEAD -> ReticulaItems.HOE_HEAD_IRON_CAST;
-			case SWORD_BLADE -> ReticulaItems.SWORD_BLADE_IRON_CAST;
-			case SWORD_GUARD -> ReticulaItems.SWORD_GUARD_IRON_CAST;
-			case SPEAR_HEAD -> ReticulaItems.SPEAR_HEAD_IRON_CAST;
-			case KNIFE_BLADE -> ReticulaItems.KNIFE_BLADE_IRON_CAST;
-			case HELMET_PLATE -> ReticulaItems.HELMET_PLATE_IRON_CAST;
-			case CHESTPLATE_PLATE -> ReticulaItems.CHESTPLATE_PLATE_IRON_CAST;
-			case LEGGINGS_PLATE -> ReticulaItems.LEGGINGS_PLATE_IRON_CAST;
-			case BOOTS_PLATE -> ReticulaItems.BOOTS_PLATE_IRON_CAST;
-			case INGOT -> ReticulaItems.INGOT_IRON_CAST;
-			case NUGGET -> ReticulaItems.NUGGET_IRON_CAST;
-			case BOTTLE -> ReticulaItems.BOTTLE_IRON_CAST;
-			case HAMMER_HEAD -> ReticulaItems.HAMMER_HEAD_IRON_CAST;
-			case DOLABRA_HEAD -> ReticulaItems.DOLABRA_HEAD_IRON_CAST;
+			case PICKAXE_HEAD -> ReticulaItems.PICKAXE_HEAD_FIRECLAY_MOLD;
+			case AXE_HEAD -> ReticulaItems.AXE_HEAD_FIRECLAY_MOLD;
+			case SHOVEL_HEAD -> ReticulaItems.SHOVEL_HEAD_FIRECLAY_MOLD;
+			case HOE_HEAD -> ReticulaItems.HOE_HEAD_FIRECLAY_MOLD;
+			case SWORD_BLADE -> ReticulaItems.SWORD_BLADE_FIRECLAY_MOLD;
+			case SWORD_GUARD -> ReticulaItems.SWORD_GUARD_FIRECLAY_MOLD;
+			case SPEAR_HEAD -> ReticulaItems.SPEAR_HEAD_FIRECLAY_MOLD;
+			case KNIFE_BLADE -> ReticulaItems.KNIFE_BLADE_FIRECLAY_MOLD;
+			case HELMET_PLATE -> ReticulaItems.HELMET_PLATE_FIRECLAY_MOLD;
+			case CHESTPLATE_PLATE -> ReticulaItems.CHESTPLATE_PLATE_FIRECLAY_MOLD;
+			case LEGGINGS_PLATE -> ReticulaItems.LEGGINGS_PLATE_FIRECLAY_MOLD;
+			case BOOTS_PLATE -> ReticulaItems.BOOTS_PLATE_FIRECLAY_MOLD;
+			case INGOT -> ReticulaItems.INGOT_FIRECLAY_MOLD;
+			case NUGGET -> ReticulaItems.NUGGET_FIRECLAY_MOLD;
+			case BOTTLE -> ReticulaItems.BOTTLE_FIRECLAY_MOLD;
+			case HAMMER_HEAD -> ReticulaItems.HAMMER_HEAD_FIRECLAY_MOLD;
+			case DOLABRA_HEAD -> ReticulaItems.DOLABRA_HEAD_FIRECLAY_MOLD;
+		};
+	}
+
+	public Item netheriteScrapMold() {
+		return switch (this) {
+			case PICKAXE_HEAD -> ReticulaItems.PICKAXE_HEAD_NETHERITE_SCRAP_MOLD;
+			case AXE_HEAD -> ReticulaItems.AXE_HEAD_NETHERITE_SCRAP_MOLD;
+			case SHOVEL_HEAD -> ReticulaItems.SHOVEL_HEAD_NETHERITE_SCRAP_MOLD;
+			case HOE_HEAD -> ReticulaItems.HOE_HEAD_NETHERITE_SCRAP_MOLD;
+			case SWORD_BLADE -> ReticulaItems.SWORD_BLADE_NETHERITE_SCRAP_MOLD;
+			case SWORD_GUARD -> ReticulaItems.SWORD_GUARD_NETHERITE_SCRAP_MOLD;
+			case SPEAR_HEAD -> ReticulaItems.SPEAR_HEAD_NETHERITE_SCRAP_MOLD;
+			case KNIFE_BLADE -> ReticulaItems.KNIFE_BLADE_NETHERITE_SCRAP_MOLD;
+			case HELMET_PLATE -> ReticulaItems.HELMET_PLATE_NETHERITE_SCRAP_MOLD;
+			case CHESTPLATE_PLATE -> ReticulaItems.CHESTPLATE_PLATE_NETHERITE_SCRAP_MOLD;
+			case LEGGINGS_PLATE -> ReticulaItems.LEGGINGS_PLATE_NETHERITE_SCRAP_MOLD;
+			case BOOTS_PLATE -> ReticulaItems.BOOTS_PLATE_NETHERITE_SCRAP_MOLD;
+			case INGOT -> ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD;
+			case NUGGET -> ReticulaItems.NUGGET_NETHERITE_SCRAP_MOLD;
+			case BOTTLE -> ReticulaItems.BOTTLE_NETHERITE_SCRAP_MOLD;
+			case HAMMER_HEAD -> ReticulaItems.HAMMER_HEAD_NETHERITE_SCRAP_MOLD;
+			case DOLABRA_HEAD -> ReticulaItems.DOLABRA_HEAD_NETHERITE_SCRAP_MOLD;
 		};
 	}
 

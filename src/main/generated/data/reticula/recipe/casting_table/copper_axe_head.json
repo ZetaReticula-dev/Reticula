@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 270,
   "cast": [
-    "reticula:axe_head_sand_cast",
-    "reticula:axe_head_iron_cast"
+    "reticula:axe_head_clay_mold",
+    "reticula:axe_head_fireclay_mold",
+    "reticula:axe_head_netherite_scrap_mold"
   ],
   "cooling_time": 104,
   "metal": "copper",

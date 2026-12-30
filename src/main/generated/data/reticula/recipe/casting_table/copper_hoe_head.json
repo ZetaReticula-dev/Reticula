@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 180,
   "cast": [
-    "reticula:hoe_head_sand_cast",
-    "reticula:hoe_head_iron_cast"
+    "reticula:hoe_head_clay_mold",
+    "reticula:hoe_head_fireclay_mold",
+    "reticula:hoe_head_netherite_scrap_mold"
   ],
   "cooling_time": 85,
   "metal": "copper",

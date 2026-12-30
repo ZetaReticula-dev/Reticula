@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 630,
   "cast": [
-    "reticula:leggings_plate_sand_cast",
-    "reticula:leggings_plate_iron_cast"
+    "reticula:leggings_plate_clay_mold",
+    "reticula:leggings_plate_fireclay_mold",
+    "reticula:leggings_plate_netherite_scrap_mold"
   ],
   "cooling_time": 152,
   "metal": "gold",

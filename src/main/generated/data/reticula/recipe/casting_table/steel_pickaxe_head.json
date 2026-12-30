@@ -1,7 +1,10 @@
 {
   "type": "reticula:casting_table",
   "amount": 270,
-  "cast": "reticula:pickaxe_head_iron_cast",
+  "cast": [
+    "reticula:pickaxe_head_fireclay_mold",
+    "reticula:pickaxe_head_netherite_scrap_mold"
+  ],
   "cooling_time": 142,
   "metal": "steel",
   "result": {

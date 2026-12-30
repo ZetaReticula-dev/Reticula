@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 90,
   "cast": [
-    "reticula:ingot_sand_cast",
-    "reticula:ingot_iron_cast"
+    "reticula:ingot_clay_mold",
+    "reticula:ingot_fireclay_mold",
+    "reticula:ingot_netherite_scrap_mold"
   ],
   "cooling_time": 25,
   "metal": "reticula:zinc",

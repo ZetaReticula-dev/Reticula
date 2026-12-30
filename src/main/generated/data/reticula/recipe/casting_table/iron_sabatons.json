@@ -1,7 +1,10 @@
 {
   "type": "reticula:casting_table",
   "amount": 360,
-  "cast": "reticula:boots_plate_iron_cast",
+  "cast": [
+    "reticula:boots_plate_fireclay_mold",
+    "reticula:boots_plate_netherite_scrap_mold"
+  ],
   "cooling_time": 166,
   "metal": "iron",
   "result": {

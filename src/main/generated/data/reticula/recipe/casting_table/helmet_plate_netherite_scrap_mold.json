@@ -1,0 +1,15 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:copper_helm",
+    "reticula:iron_helm",
+    "reticula:golden_helm",
+    "reticula:steel_helm"
+  ],
+  "cooling_time": 89,
+  "metal": "debris",
+  "result": {
+    "id": "reticula:helmet_plate_netherite_scrap_mold"
+  }
+}

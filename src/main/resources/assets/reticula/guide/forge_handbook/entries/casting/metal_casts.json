@@ -1,13 +1,13 @@
 {
   "name": "guide.reticula.metal_casts.title",
-  "icon": "reticula:pickaxe_head_iron_cast",
+  "icon": "reticula:pickaxe_head_netherite_scrap_mold",
   "sort": 5,
   "pages": [
     {
       "type": "recipe",
       "recipes": [
-        "reticula:casting_table/pickaxe_head_iron_cast",
-        "reticula:casting_table/sword_blade_iron_cast"
+        "reticula:casting_table/pickaxe_head_netherite_scrap_mold",
+        "reticula:casting_table/sword_blade_netherite_scrap_mold"
       ],
       "text": "guide.reticula.metal_casts.text"
     }

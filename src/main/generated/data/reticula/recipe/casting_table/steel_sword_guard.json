@@ -1,7 +1,10 @@
 {
   "type": "reticula:casting_table",
   "amount": 90,
-  "cast": "reticula:sword_guard_iron_cast",
+  "cast": [
+    "reticula:sword_guard_fireclay_mold",
+    "reticula:sword_guard_netherite_scrap_mold"
+  ],
   "cooling_time": 82,
   "metal": "steel",
   "result": {

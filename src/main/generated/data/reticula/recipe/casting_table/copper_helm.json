@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 450,
   "cast": [
-    "reticula:helmet_plate_sand_cast",
-    "reticula:helmet_plate_iron_cast"
+    "reticula:helmet_plate_clay_mold",
+    "reticula:helmet_plate_fireclay_mold",
+    "reticula:helmet_plate_netherite_scrap_mold"
   ],
   "cooling_time": 134,
   "metal": "copper",

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:book",
-    "reticula:blank_template"
+    "minecraft:clay_ball"
   ],
   "result": {
     "id": "reticula:forge_handbook"

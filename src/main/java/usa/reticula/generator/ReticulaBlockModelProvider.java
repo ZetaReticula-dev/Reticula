@@ -109,9 +109,6 @@ public class ReticulaBlockModelProvider extends FabricModelProvider {
         blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ReticulaBlocks.CRAFTING_BENCH,
                 BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(ReticulaBlocks.CRAFTING_BENCH))));
         blockModelGenerators.registerSimpleItemModel(ReticulaBlocks.CRAFTING_BENCH, ModelLocationUtils.getModelLocation(ReticulaBlocks.CRAFTING_BENCH));
-        blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ReticulaBlocks.ASSEMBLY_ANVIL,
-                BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(ReticulaBlocks.ASSEMBLY_ANVIL))).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
-        blockModelGenerators.registerSimpleItemModel(ReticulaBlocks.ASSEMBLY_ANVIL, ModelLocationUtils.getModelLocation(ReticulaBlocks.ASSEMBLY_ANVIL));
         blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ReticulaBlocks.SAWMILL,
                 BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(ReticulaBlocks.SAWMILL))).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         blockModelGenerators.registerSimpleItemModel(ReticulaBlocks.SAWMILL, ModelLocationUtils.getModelLocation(ReticulaBlocks.SAWMILL));

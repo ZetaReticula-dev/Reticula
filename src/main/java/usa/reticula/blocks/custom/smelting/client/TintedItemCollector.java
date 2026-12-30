@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Passes everything through to {@code delegate} except items, which it draws itself, see-through and tinted by
- * {@code color} (ARGB, multiplied into each quad's own tint), so a cooling cast's result can fade in glowing hot. This is
+ * {@code color} (ARGB, multiplied into each quad's own tint), so a cooling mold's result can fade in glowing hot. This is
  * how Tinkers' Construct does it ({@code CastingItemRenderTypeBuffer} wraps the buffer an item renders into); since
  * 26.x items are submitted as quads rather than drawn into a buffer, the wrap moves up to the collector. Each quad keeps
  * its texture atlas but switches to {@code RenderTypes.itemTranslucent} so the alpha takes effect. Fabric mesh quads

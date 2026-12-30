@@ -42,7 +42,6 @@ public class ReticulaBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ReticulaBlocks.TOOL_BENCH);
         dropSelf(ReticulaBlocks.CRAFTING_BENCH);
         dropSelf(ReticulaBlocks.SAWMILL);
-        dropSelf(ReticulaBlocks.ASSEMBLY_ANVIL);
         dropSelf(ReticulaBlocks.ENCHANTING_INFUSER);
         dropSelf(ReticulaBlocks.CORE_BURNER);
         dropSelf(ReticulaBlocks.RAW_COB);

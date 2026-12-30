@@ -3,6 +3,7 @@ package usa.reticula.blocks.custom.smelting.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -23,18 +24,19 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 
+import usa.reticula.Reticula;
 import usa.reticula.blocks.custom.smelting.CastingBlockEntity;
-import usa.reticula.blocks.custom.smelting.Casts;
+import usa.reticula.blocks.custom.smelting.Molds;
 import usa.reticula.blocks.custom.smelting.MoltenMetal;
-import usa.reticula.items.custom.forging.CastItem;
+import usa.reticula.items.custom.forging.MoldItem;
 import usa.reticula.items.custom.forging.ForgePartShape;
 
 /**
- * Table: whatever lies in the top's 2-pixel-deep hole (cast, blank cast, bucket or part) is drawn flat and exactly
- * one pixel thick, resting on the hole's floor. Casts span the hole; parts, ingots and nuggets are drawn at the same scale
- * and moved so they lie exactly over their shape's hole ({@link TableItemHoles#shift}); anything else is smaller. A part pressed into a
- * blank cast sits in it, flush with the sand (the blank is drawn already imprinted underneath); a finished result sits
- * the same way in a cast that survived the pour, level with its top.
+ * Table: whatever lies in the top's 2-pixel-deep hole (mold, clay, bucket or part) is drawn flat and exactly
+ * one pixel thick, resting on the hole's floor. Molds span the hole; parts, ingots and nuggets are drawn at the same scale
+ * and moved so they lie exactly over their shape's hole ({@link TableItemHoles#shift}); anything else is smaller. A part pressed into
+ * clay sits in it, flush with the clay (the clay is drawn already imprinted underneath); a finished result sits
+ * the same way in a mold that survived the pour, level with its top.
  * Poured metal fills only the see-through pixels of what's in the hole, one pixel deep ({@link #submitPour}); a bucket
  * hides it. While a full pour cools, the result fades in
  * just above its surface, and over the last quarter the pour fades out, as in Tinkers' Construct. The molten textures already glow
@@ -51,8 +53,8 @@ public class CastingRenderer implements BlockEntityRenderer<CastingBlockEntity, 
 	/**
 	 * Lifts a cooling result just above the pour's surface: under it, the opaque metal would hide it for most of the
 	 * cooling time. Above, it fades in over the metal, which shows through it until it is solid. A finished result in a
-	 * surviving cast keeps the same hairline lift, because gold and copper nuggets and netherite scrap don't have quite
-	 * their hole's outline and would z-fight with the cast where they overlap it.
+	 * surviving mold keeps the same hairline lift, because gold and copper nuggets and netherite scrap don't have quite
+	 * their hole's outline and would z-fight with the mold where they overlap it.
 	 */
 	private static final float OVER_POUR = 0.002F;
 	private static final float BASIN_FLOOR = 4 * PX;
@@ -84,15 +86,15 @@ public class CastingRenderer implements BlockEntityRenderer<CastingBlockEntity, 
 		// display transform, tipping an item back puts its texture's top edge north, so from the south it reads exactly as
 		// in the inventory. A basin's block stands upright, which is what FIXED is for.
 		final ItemDisplayContext outputContext = blockEntity.isBasin() ? ItemDisplayContext.FIXED : ItemDisplayContext.NONE;
-		// While a part is pressed in, the sand under it already shows its hole, so the part sits flush in the sand.
-		final ForgePartShape pressedShape = Casts.pressShape(blockEntity.pressed());
-		final ItemStack onTable = pressedShape != null && Casts.isBlankCast(blockEntity.onTable())
-				? Casts.imprint(blockEntity.onTable(), pressedShape) : blockEntity.onTable();
+		// While a part is pressed in, the clay under it already shows its hole, so the part sits flush in the clay. Clay with
+		// nothing pressed in yet is drawn as a slab of clay rather than a ball.
+		final ForgePartShape pressedShape = Molds.pressShape(blockEntity.pressed());
+		final ItemStack onTable = !Molds.isClay(blockEntity.onTable()) ? blockEntity.onTable() : pressedShape != null ? Molds.imprint(pressedShape) : claySlab();
 		this.itemModelResolver.updateForTopItem(state.onTable, onTable, ItemDisplayContext.NONE, blockEntity.getLevel(), null, seed);
 		this.itemModelResolver.updateForTopItem(state.output, blockEntity.output(), outputContext, blockEntity.getLevel(), null, seed + 1);
 		this.itemModelResolver.updateForTopItem(state.pressed, blockEntity.pressed(), ItemDisplayContext.NONE, blockEntity.getLevel(), null, seed + 2);
 		this.itemModelResolver.updateForTopItem(state.pending, blockEntity.pending(), outputContext, blockEntity.getLevel(), null, seed + 3);
-		state.castFillsHole = blockEntity.onTable().getItem() instanceof CastItem || Casts.isBlankCast(blockEntity.onTable());
+		state.moldFillsHole = blockEntity.onTable().getItem() instanceof MoldItem || Molds.isClay(blockEntity.onTable());
 		state.metalHidden = blockEntity.onTable().is(Items.BUCKET);
 		state.basin = blockEntity.isBasin();
 		state.metal = blockEntity.metal();
@@ -108,14 +110,21 @@ public class CastingRenderer implements BlockEntityRenderer<CastingBlockEntity, 
 		// so it never turns muddy in shade or at night (Tinkers' uses world light, which only shows in the daytime).
 		state.pendingLight = glowLight(state.lightCoords, heat);
 		state.pendingShift = shiftOf(blockEntity.pending());
-		state.pendingFullSize = Casts.shapeOf(blockEntity.pending()) != null || blockEntity.pending().getItem() instanceof CastItem || isCube(state.pending);
+		state.pendingFullSize = Molds.shapeOf(blockEntity.pending()) != null || blockEntity.pending().getItem() instanceof MoldItem || isCube(state.pending);
 		state.onTableShift = shiftOf(blockEntity.onTable());
 		state.outputShift = shiftOf(blockEntity.output());
 		state.pressedShift = pressedShape == null ? TableItemHoles.NO_SHIFT : TableItemHoles.shift(blockEntity.pressed(), pressedShape);
-		state.onTableFullSize = state.castFillsHole || Casts.shapeOf(blockEntity.onTable()) != null;
-		state.outputFullSize = Casts.shapeOf(blockEntity.output()) != null || blockEntity.output().getItem() instanceof CastItem || isCube(state.output);
+		state.onTableFullSize = state.moldFillsHole || Molds.shapeOf(blockEntity.onTable()) != null;
+		state.outputFullSize = Molds.shapeOf(blockEntity.output()) != null || blockEntity.output().getItem() instanceof MoldItem || isCube(state.output);
 		state.holes = state.metal == null || state.basin || state.metalHidden ? null
 				: shifted(TableItemHoles.of(blockEntity.onTable()), state.onTableShift);
+	}
+
+	/** Clay wearing the flat, full-size {@code blank_clay_mold} item model (there is no such item). */
+	private static ItemStack claySlab() {
+		final ItemStack slab = new ItemStack(Items.CLAY_BALL);
+		slab.set(DataComponents.ITEM_MODEL, Reticula.id("blank_clay_mold"));
+		return slab;
 	}
 
 	/** Whether this is drawn as a full block rather than a flat item. */
@@ -129,7 +138,7 @@ public class CastingRenderer implements BlockEntityRenderer<CastingBlockEntity, 
 	}
 
 	private static int[] shiftOf(final ItemStack stack) {
-		final ForgePartShape shape = Casts.shapeOf(stack);
+		final ForgePartShape shape = Molds.shapeOf(stack);
 		return shape == null ? TableItemHoles.NO_SHIFT : TableItemHoles.shift(stack, shape);
 	}
 
@@ -166,7 +175,7 @@ public class CastingRenderer implements BlockEntityRenderer<CastingBlockEntity, 
 			return;
 		}
 
-		// A cast that survives the pour stays in the hole and the result sits in it, level with its top.
+		// A mold that survives the pour stays in the hole and the result sits in it, level with its top.
 		if (!state.onTable.isEmpty()) {
 			submitFlat(state.onTable, state.onTableFullSize ? HOLE_WIDTH : ITEM_WIDTH, state.onTableShift, HOLE_FLOOR, poseStack, collector,
 					state.lightCoords);
@@ -205,7 +214,7 @@ public class CastingRenderer implements BlockEntityRenderer<CastingBlockEntity, 
 
 	/**
 	 * The pour rises one pixel, from the hole's floor to the top of what lies in it, and only where that item is
-	 * see-through: the shape's hole in a cast, or around a part a metal cast is being poured over (plus the strip of hole
+	 * see-through: the shape's hole in a mold, or around a part a netherite scrap mold is being poured over (plus the strip of hole
 	 * the smaller part leaves bare). Pixels map the way {@link #submitFlat} lays the item down: texture row 0 north,
 	 * column 0 west. One box per run of see-through pixels in a row.
 	 */

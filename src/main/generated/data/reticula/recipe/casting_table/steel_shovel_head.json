@@ -1,7 +1,10 @@
 {
   "type": "reticula:casting_table",
   "amount": 90,
-  "cast": "reticula:shovel_head_iron_cast",
+  "cast": [
+    "reticula:shovel_head_fireclay_mold",
+    "reticula:shovel_head_netherite_scrap_mold"
+  ],
   "cooling_time": 82,
   "metal": "steel",
   "result": {

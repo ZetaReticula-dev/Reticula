@@ -28,8 +28,8 @@ import usa.reticula.recipes.ReticulaRecipes;
  * matching {@code cast} makes {@code result} once it has cooled for {@code cooling_time} ticks. With {@code keep_components}
  * the result keeps every component of the item on the table, as the smithing table's netherite upgrade does: that is how
  * steel is poured over iron gear and keeps its enchantments, handle wood, name and trim. Without a {@code cast} the table
- * has to be bare: that is how molten glass sets into a pane. Which casts a recipe
- * lists is what limits the cast tiers (sand casts only appear in copper and gold recipes, iron casts in all of them).
+ * has to be bare: that is how molten glass sets into a pane. Which molds a recipe
+ * lists is what limits the mold tiers (clay molds are left out of iron and steel recipes, and only netherite scrap molds are in netherite's).
  * What happens to the item on the table afterwards isn't the recipe's business: see {@link CastingBlockEntity}. Laid
  * out like vanilla's {@code BrewingRecipe}, the other recipe that never shows in a recipe book.
  */

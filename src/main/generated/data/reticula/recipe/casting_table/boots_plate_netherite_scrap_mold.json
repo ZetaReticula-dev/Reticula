@@ -1,0 +1,15 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:copper_sabatons",
+    "reticula:iron_sabatons",
+    "reticula:golden_sabatons",
+    "reticula:steel_sabatons"
+  ],
+  "cooling_time": 89,
+  "metal": "debris",
+  "result": {
+    "id": "reticula:boots_plate_netherite_scrap_mold"
+  }
+}

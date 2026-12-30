@@ -14,17 +14,16 @@ import usa.reticula.components.ReticulaDataComponents;
 import usa.reticula.items.ReticulaItems;
 
 /**
- * What the assembly anvil can put together, like the tool buttons of Tinkers' Construct's tinker station. Each tool
- * lists its parts in slot order, with where that slot sits on the anvil's screen (item position, screen-relative):
- * Tinkers'-style, the slots trace the tool's shape (head top-right, handle bottom-left). The result is always the
+ * What the tool bench can put together, like the tool buttons of Tinkers' Construct's tinker station. Each tool
+ * lists its parts in slot order, top to bottom: head, then handle. The result is always the
  * vanilla item of the parts' {@link ForgeMaterial} (our own {@code steel_*} item for steel, which vanilla lacks), so its stats come straight from vanilla; a {@link ToolHandleItem}'s
  * wood rides along on it as {@link ReticulaDataComponents#HANDLE_WOOD}. Enum order is the order of
  * the screen's buttons and {@code id} doubles as the menu button id.
  *
  * <p>{@link #HAMMER_HEAD} and {@link #DOLABRA_HEAD} make a part rather than a tool: two heads of one metal welded into the
  * bigger head (pickaxe + pickaxe, pickaxe + axe). It's the only way to get a first hammer or dolabra head, since those
- * have no sand cast (see {@link ForgePartShape#ironCastOnly}); once a player has one they pour an iron cast around it.
- * The metal adds up: two 3-ingot heads make the 6-ingot head the iron cast takes.
+ * have no clay mold (see {@link ForgePartShape#noClayMold}); once a player has one they copy it in a fireclay or netherite scrap mold.
+ * The metal adds up: two 3-ingot heads make the 6-ingot head those molds take.
  */
 public enum AssemblyTool {
 	PICKAXE(0, "pickaxe", ForgePartShape.PICKAXE_HEAD),
@@ -39,29 +38,11 @@ public enum AssemblyTool {
 	BOOTS(9, "boots", ForgePartShape.BOOTS_PLATE),
 	HAMMER(10, "hammer", ForgePartShape.HAMMER_HEAD),
 	DOLABRA(11, "dolabra", ForgePartShape.DOLABRA_HEAD),
-	HAMMER_HEAD(12, "hammer_head", List.of(new Part(ForgePartShape.PICKAXE_HEAD, AssemblyTool.WELD_LEFT_X, AssemblyTool.WELD_Y),
-			new Part(ForgePartShape.PICKAXE_HEAD, AssemblyTool.WELD_RIGHT_X, AssemblyTool.WELD_Y))),
-	DOLABRA_HEAD(13, "dolabra_head", List.of(new Part(ForgePartShape.PICKAXE_HEAD, AssemblyTool.WELD_LEFT_X, AssemblyTool.WELD_Y),
-			new Part(ForgePartShape.AXE_HEAD, AssemblyTool.WELD_RIGHT_X, AssemblyTool.WELD_Y))),
+	HAMMER_HEAD(12, "hammer_head", List.of(new Part(ForgePartShape.PICKAXE_HEAD),
+			new Part(ForgePartShape.PICKAXE_HEAD))),
+	DOLABRA_HEAD(13, "dolabra_head", List.of(new Part(ForgePartShape.PICKAXE_HEAD),
+			new Part(ForgePartShape.AXE_HEAD))),
 	KNIFE(14, "knife", ForgePartShape.KNIFE_BLADE);
-
-	private static final int HEAD_X = 95;
-	private static final int HEAD_Y = 23;
-	private static final int TOOL_HANDLE_X = 75;
-	private static final int TOOL_HANDLE_Y = 43;
-	private static final int BLADE_X = 99;
-	private static final int BLADE_Y = 19;
-	private static final int GUARD_X = 83;
-	private static final int GUARD_Y = 35;
-	private static final int SWORD_HANDLE_X = 67;
-	private static final int SWORD_HANDLE_Y = 51;
-	private static final int PLATE_X = 83;
-	private static final int PLATE_Y = 35;
-	private static final int ARMOR_CLOTH_X = 73;
-	private static final int ARMOR_PLATE_X = 93;
-	private static final int WELD_LEFT_X = 73;
-	private static final int WELD_RIGHT_X = 93;
-	private static final int WELD_Y = 35;
 
 	private final int id;
 	private final String name;
@@ -72,12 +53,12 @@ public enum AssemblyTool {
 		this.id = id;
 		this.name = name;
 		if (main == null) {
-			this.parts = List.of(new Part(ForgePartShape.SWORD_BLADE, BLADE_X, BLADE_Y), new Part(ForgePartShape.SWORD_GUARD, GUARD_X, GUARD_Y),
-					new Part(null, SWORD_HANDLE_X, SWORD_HANDLE_Y));
+			this.parts = List.of(new Part(ForgePartShape.SWORD_BLADE), new Part(ForgePartShape.SWORD_GUARD),
+					new Part(null));
 		} else if (main.isArmorPlate()) {
-			this.parts = List.of(new Part(main, ARMOR_PLATE_X, PLATE_Y), new Part(null, ARMOR_CLOTH_X, PLATE_Y, this.clothPiece(main)));
+			this.parts = List.of(new Part(main), new Part(null, this.clothPiece(main)));
 		} else {
-			this.parts = List.of(new Part(main, HEAD_X, HEAD_Y), new Part(null, TOOL_HANDLE_X, TOOL_HANDLE_Y));
+			this.parts = List.of(new Part(main), new Part(null));
 		}
 	}
 
@@ -90,7 +71,7 @@ public enum AssemblyTool {
 		};
 	}
 
-	/** A tool whose slots don't follow the head + handle shape: the head welds, two heads side by side. */
+	/** A tool that isn't a head and a handle: the head welds, two heads. */
 	AssemblyTool(final int id, final String name, final List<Part> parts) {
 		this.id = id;
 		this.name = name;
@@ -116,7 +97,7 @@ public enum AssemblyTool {
 
 	/**
 	 * The vanilla item these parts make in {@code material}; null where there is none (stone armor, a stone knife). The
-	 * hammer and dolabra (and their heads) are ours and only come in the metals an iron cast pours; the
+	 * hammer and dolabra (and their heads) are ours and only come in the metals their molds pour; the
 	 * knife is ours too, in every metal.
 	 */
 	public @Nullable Item result(final ForgeMaterial material) {
@@ -281,12 +262,11 @@ public enum AssemblyTool {
 
 	/**
 	 * One slot of a tool: a {@link ForgePartItem} of {@code shape}, or a handle (a stick or a {@link ToolHandleItem}) when
-	 * {@code shape} is null. {@code x}
-	 * and {@code y} are the slot's item position on the anvil's screen.
+	 * {@code shape} is null, unless {@code required} names the one item it takes.
 	 */
-	public record Part(@Nullable ForgePartShape shape, int x, int y, @Nullable Item required) {
-		public Part(final @Nullable ForgePartShape shape, final int x, final int y) {
-			this(shape, x, y, null);
+	public record Part(@Nullable ForgePartShape shape, @Nullable Item required) {
+		public Part(final @Nullable ForgePartShape shape) {
+			this(shape, null);
 		}
 
 		public boolean accepts(final ItemStack stack) {
