@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.state.HoldingEntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 
 import usa.reticula.Reticula;
 import usa.reticula.entities.custom.Butterfly;
@@ -69,6 +70,9 @@ public final class CritterRenderers {
 		public float pinch;
 		public boolean angry;
 		public boolean clawless;
+		public boolean raving;
+		/** World time, so crabs at the same party move together. */
+		public float danceTime;
 	}
 
 	public static class CrabRenderer extends MobRenderer<Crab, CrabRenderState, CrabModel> {
@@ -95,6 +99,8 @@ public final class CritterRenderers {
 			state.pinch = entity.getSwingAnimation(partialTicks);
 			state.angry = entity.isAggressive();
 			state.clawless = entity.isClawless();
+			state.raving = entity.isRaving();
+			state.danceTime = entity.level().getGameTime() % 24000L + partialTicks;
 			HoldingEntityRenderState.extractHoldingEntityRenderState(entity, state, this.itemModelResolver);
 		}
 
@@ -114,6 +120,9 @@ public final class CritterRenderers {
 		protected void setupRotations(final CrabRenderState state, final PoseStack poseStack, final float bodyRot, final float scale) {
 			super.setupRotations(state, poseStack, bodyRot, scale);
 			poseStack.rotate(Axis.YP.rotationDegrees(90.0F * state.sideways));
+			if (state.raving) {
+				poseStack.rotate(Axis.ZP.rotationDegrees(Mth.sin(state.danceTime * 0.35F) * 10.0F));
+			}
 		}
 	}
 }

@@ -1129,6 +1129,9 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.SEASHELL);
 			output.accept(ReticulaItems.CRAB_CLAW);
 			output.accept(ReticulaItems.CRAB_EGGS);
+			output.accept(ReticulaItems.CRAB_SHELL);
+			output.accept(ReticulaItems.CRAB_SHELL_HELMET);
+			output.accept(ReticulaItems.CRAB_BUCKET);
 		});
 	}
 

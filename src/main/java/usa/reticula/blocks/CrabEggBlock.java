@@ -4,12 +4,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TurtleEggBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -45,7 +43,7 @@ public class CrabEggBlock extends TurtleEggBlock {
 	@Override
 	protected void randomTick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
 		final BlockState ground = level.getBlockState(pos.below());
-		if (!(ground.is(BlockTags.SAND) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.MUD)) || random.nextInt(HATCH_CHANCE) != 0) {
+		if (!Crab.isCrabGround(ground) || random.nextInt(HATCH_CHANCE) != 0) {
 			return;
 		}
 		final int hatch = state.getValue(HATCH);

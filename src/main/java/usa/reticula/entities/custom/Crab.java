@@ -1,11 +1,23 @@
 package usa.reticula.entities.custom;
 
 import java.util.EnumSet;
+import java.util.function.Predicate;
 
 import org.jspecify.annotations.Nullable;
 
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.Item;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.entity.Bucketable;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -65,6 +77,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
+import usa.reticula.Reticula;
 import usa.reticula.blocks.ReticulaBlocks;
 import usa.reticula.entities.ReticulaEntities;
 import usa.reticula.items.ReticulaItems;
@@ -79,13 +92,22 @@ import usa.reticula.sounds.ReticulaSounds;
  * <p>It also sneaks up and snatches whatever a player holds, running off with it until hit. Pinching someone in armor
  * breaks its big claw off (the only source of the claw item); the claw grows back. Fed seagrass, two crabs breed and
  * one lays {@code crab_eggs} on a beach, like vanilla's turtles.
+ *
+ * <p>Gold and gems tempt it most. Seagrass buys it back, and
+ * speeds up a regrowing claw. Adults shed {@code crab_shell}s now and then, can be carried in a water bucket, and dance to
+ * jukeboxes.
  */
-public class Crab extends Animal implements NeutralMob {
+public class Crab extends Animal implements NeutralMob, Bucketable {
+	public static final TagKey<Item> SHINIES = TagKey.create(Registries.ITEM, Reticula.id("crab_shinies"));
 	private static final EntityDataAccessor<Boolean> DATA_WAVING = SynchedEntityData.defineId(Crab.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<Boolean> DATA_CLAWLESS = SynchedEntityData.defineId(Crab.class, EntityDataSerializers.BOOLEAN);
 	/** One Minecraft day. */
 	private static final int CLAW_REGROW_TIME = 24000;
 	private static final int STEAL_COOLDOWN = 1200;
+	private static final EntityDataAccessor<Boolean> DATA_RAVING = SynchedEntityData.defineId(Crab.class, EntityDataSerializers.BOOLEAN);
+	/** Ticks a seagrass takes off a regrowing claw. */
+	private static final int CLAW_FEED_BOOST = CLAW_REGROW_TIME / 4;
+	private static final UniformInt SHED_INTERVAL = UniformInt.of(24000, 72000);
 	private static final UniformInt PERSISTENT_ANGER_TIME = TimeUtil.rangeOfSeconds(10, 20);
 	/** Blocks walked between step sounds; vanilla's 1 is too slow for six pattering legs. */
 	private static final float STEP_SOUND_DISTANCE = 0.35F;
@@ -98,6 +120,8 @@ public class Crab extends Animal implements NeutralMob {
 	private int clawRegrowIn;
 	private int stealCooldown;
 	private boolean hasEgg;
+	private boolean fromBucket;
+	private int shedIn;
 	private float sidewaysO;
 	private float sideways;
 	private float waveO;
@@ -127,6 +151,7 @@ public class Crab extends Animal implements NeutralMob {
 		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.5, true));
 		this.goalSelector.addGoal(3, new CrabBreedGoal());
 		this.goalSelector.addGoal(3, new LayEggsGoal());
+		this.goalSelector.addGoal(4, new RaveGoal());
 		this.goalSelector.addGoal(4, new TemptGoal(this, 1.2, this::isFood, false));
 		this.goalSelector.addGoal(5, new FollowParentGoal(this, 1.2));
 		this.goalSelector.addGoal(5, new SnatchGoal());
@@ -144,6 +169,7 @@ public class Crab extends Animal implements NeutralMob {
 		super.defineSynchedData(entityData);
 		entityData.define(DATA_WAVING, false);
 		entityData.define(DATA_CLAWLESS, false);
+		entityData.define(DATA_RAVING, false);
 	}
 
 	public boolean isWaving() {
@@ -152,6 +178,86 @@ public class Crab extends Animal implements NeutralMob {
 
 	public boolean isClawless() {
 		return this.entityData.get(DATA_CLAWLESS);
+	}
+
+	public boolean isRaving() {
+		return this.entityData.get(DATA_RAVING);
+	}
+
+	/** Sand, gravel or mud: what crabs live and lay on. */
+	public static boolean isCrabGround(final BlockState state) {
+		return state.is(BlockTags.SAND) || state.is(Blocks.GRAVEL) || state.is(Blocks.MUD);
+	}
+
+	/** Seagrass buys stolen things back or hurries a claw along; a water bucket picks the crab up. */
+	@Override
+	public InteractionResult mobInteract(final Player player, final InteractionHand hand) {
+		final ItemStack stack = player.getItemInHand(hand);
+		if (!this.getMainHandItem().isEmpty()) {
+			if (!this.isFood(stack)) {
+				return super.mobInteract(player, hand);
+			}
+			if (this.level() instanceof final ServerLevel level) {
+				stack.consume(1, player);
+				this.dropLoot(level);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (this.isClawless() && this.isFood(stack)) {
+			if (this.level() instanceof final ServerLevel level) {
+				stack.consume(1, player);
+				this.clawRegrowIn = Math.max(this.clawRegrowIn - CLAW_FEED_BOOST, 0);
+				this.entityData.set(DATA_CLAWLESS, this.clawRegrowIn > 0);
+				level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 0.5, this.getZ(), 5, 0.3, 0.2, 0.3, 0.0);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		return Bucketable.bucketMobPickup(player, hand, this).orElseGet(() -> super.mobInteract(player, hand));
+	}
+
+	private void dropLoot(final ServerLevel level) {
+		this.spawnAtLocation(level, this.getMainHandItem().copy());
+		this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+		this.stealCooldown = STEAL_COOLDOWN;
+	}
+
+	@Override
+	public boolean fromBucket() {
+		return this.fromBucket;
+	}
+
+	@Override
+	public void setFromBucket(final boolean fromBucket) {
+		this.fromBucket = fromBucket;
+	}
+
+	@Override
+	public ItemStack getBucketItemStack() {
+		return new ItemStack(ReticulaItems.CRAB_BUCKET);
+	}
+
+	@Override
+	public SoundEvent getPickupSound() {
+		return SoundEvents.BUCKET_FILL_FISH;
+	}
+
+	@Override
+	public void saveToBucketTag(final ItemStack bucket) {
+		Bucketable.saveDefaultDataToBucketTag(this, bucket);
+		CustomData.update(DataComponents.BUCKET_ENTITY_DATA, bucket, tag -> {
+			tag.putInt("Age", this.getAge());
+			tag.putInt("ClawRegrowIn", this.clawRegrowIn);
+			tag.putBoolean("HasEgg", this.hasEgg);
+		});
+	}
+
+	@Override
+	public void loadFromBucketTag(final CompoundTag tag) {
+		Bucketable.loadDefaultDataFromBucketTag(this, tag);
+		this.setAge(tag.getIntOr("Age", 0));
+		this.clawRegrowIn = tag.getIntOr("ClawRegrowIn", 0);
+		this.hasEgg = tag.getBooleanOr("HasEgg", false);
+		this.entityData.set(DATA_CLAWLESS, this.clawRegrowIn > 0);
 	}
 
 	@Override
@@ -189,9 +295,7 @@ public class Crab extends Animal implements NeutralMob {
 	public boolean hurtServer(final ServerLevel level, final DamageSource source, final float damage) {
 		final boolean hurt = super.hurtServer(level, source, damage);
 		if (hurt && this.isAlive() && !this.getMainHandItem().isEmpty()) {
-			this.spawnAtLocation(level, this.getMainHandItem().copy());
-			this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-			this.stealCooldown = STEAL_COOLDOWN;
+			this.dropLoot(level);
 		}
 		return hurt;
 	}
@@ -206,7 +310,7 @@ public class Crab extends Animal implements NeutralMob {
 			this.waveO = this.wave;
 			final boolean scuttling = this.walkAnimation.speed() > 0.1F && !this.isSwinging();
 			this.sideways = Mth.approach(this.sideways, scuttling ? 1.0F : 0.0F, 0.2F);
-			this.wave = Mth.approach(this.wave, this.isWaving() ? 1.0F : 0.0F, 0.15F);
+			this.wave = Mth.approach(this.wave, this.isWaving() || this.isRaving() ? 1.0F : 0.0F, 0.15F);
 		}
 	}
 
@@ -226,6 +330,8 @@ public class Crab extends Animal implements NeutralMob {
 		this.addPersistentAngerSaveData(output);
 		output.putInt("ClawRegrowIn", this.clawRegrowIn);
 		output.putBoolean("HasEgg", this.hasEgg);
+		output.putBoolean("FromBucket", this.fromBucket);
+		output.putInt("ShedIn", this.shedIn);
 	}
 
 	@Override
@@ -234,6 +340,8 @@ public class Crab extends Animal implements NeutralMob {
 		this.readPersistentAngerSaveData(this.level(), input);
 		this.clawRegrowIn = input.getIntOr("ClawRegrowIn", 0);
 		this.hasEgg = input.getBooleanOr("HasEgg", false);
+		this.fromBucket = input.getBooleanOr("FromBucket", false);
+		this.shedIn = input.getIntOr("ShedIn", 0);
 		this.entityData.set(DATA_CLAWLESS, this.clawRegrowIn > 0);
 	}
 
@@ -280,6 +388,14 @@ public class Crab extends Animal implements NeutralMob {
 		if (this.stealCooldown > 0) {
 			this.stealCooldown--;
 		}
+		if (!this.isBaby()) {
+			if (this.shedIn <= 0) {
+				this.shedIn = SHED_INTERVAL.sample(this.random);
+			} else if (--this.shedIn == 0) {
+				this.spawnAtLocation(level, new ItemStack(ReticulaItems.CRAB_SHELL));
+				this.playSound(SoundEvents.TURTLE_EGG_CRACK, 0.5F, 1.5F);
+			}
+		}
 		if (this.angerSoundIn > 0 && --this.angerSoundIn == 0 && this.getTarget() != null) {
 			this.makeSound(ReticulaSounds.CRAB_ANGRY);
 		}
@@ -325,7 +441,7 @@ public class Crab extends Animal implements NeutralMob {
 	public static boolean checkCrabSpawnRules(final EntityType<Crab> type, final LevelAccessor level, final EntitySpawnReason spawnReason,
 			final BlockPos pos, final RandomSource random) {
 		final BlockState below = level.getBlockState(pos.below());
-		return (below.is(BlockTags.SAND) || below.is(Blocks.GRAVEL) || below.is(Blocks.MUD))
+		return isCrabGround(below)
 				&& level.getRawBrightness(pos, 0) > 8
 				&& checkMobSpawnRules(type, level, spawnReason, pos, random);
 	}
@@ -393,6 +509,8 @@ public class Crab extends Animal implements NeutralMob {
 	private class SnatchGoal extends Goal {
 		private static final double RANGE = 8.0;
 		private static final int CHANCE = 100;
+		/** Gold and gems are much harder to resist. */
+		private static final int SHINY_CHANCE = 20;
 
 		private @Nullable Player victim;
 		private int ticksLeft;
@@ -403,11 +521,24 @@ public class Crab extends Animal implements NeutralMob {
 
 		@Override
 		public boolean canUse() {
-			if (Crab.this.stealCooldown > 0 || !this.ableToSteal() || Crab.this.getRandom().nextInt(reducedTickDelay(CHANCE)) != 0) {
+			if (Crab.this.stealCooldown > 0 || !this.ableToSteal()) {
 				return false;
 			}
-			this.victim = Crab.this.level().getNearestPlayer(Crab.this.getX(), Crab.this.getY(), Crab.this.getZ(), RANGE, this::worthRobbing);
+			if (Crab.this.getRandom().nextInt(reducedTickDelay(SHINY_CHANCE)) == 0) {
+				this.victim = this.nearest(entity -> this.worthRobbing(entity) && ((Player) entity).getMainHandItem().is(SHINIES));
+				if (this.victim != null && Crab.this.getSensing().hasLineOfSight(this.victim)) {
+					return true;
+				}
+			}
+			if (Crab.this.getRandom().nextInt(reducedTickDelay(CHANCE)) != 0) {
+				return false;
+			}
+			this.victim = this.nearest(this::worthRobbing);
 			return this.victim != null && Crab.this.getSensing().hasLineOfSight(this.victim);
+		}
+
+		private @Nullable Player nearest(final Predicate<Entity> wanted) {
+			return Crab.this.level().getNearestPlayer(Crab.this.getX(), Crab.this.getY(), Crab.this.getZ(), RANGE, wanted);
 		}
 
 		private boolean ableToSteal() {
@@ -539,7 +670,7 @@ public class Crab extends Animal implements NeutralMob {
 		@Override
 		protected boolean isValidTarget(final LevelReader level, final BlockPos pos) {
 			final BlockState ground = level.getBlockState(pos);
-			return (ground.is(BlockTags.SAND) || ground.is(Blocks.GRAVEL) || ground.is(Blocks.MUD)) && level.isEmptyBlock(pos.above());
+			return isCrabGround(ground) && level.isEmptyBlock(pos.above());
 		}
 
 		@Override
@@ -559,6 +690,56 @@ public class Crab extends Animal implements NeutralMob {
 						.setValue(TurtleEggBlock.EGGS, Crab.this.getRandom().nextInt(3) + 1));
 				Crab.this.hasEgg = false;
 			}
+		}
+	}
+
+	/** Stops whatever it is doing to dance while a jukebox plays nearby. */
+	private class RaveGoal extends Goal {
+		private static final int RANGE = 8;
+
+		private @Nullable BlockPos jukebox;
+
+		private RaveGoal() {
+			this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK, Goal.Flag.JUMP));
+		}
+
+		@Override
+		public boolean canUse() {
+			if (Crab.this.getTarget() != null || !Crab.this.getMainHandItem().isEmpty() || Crab.this.getRandom().nextInt(reducedTickDelay(40)) != 0) {
+				return false;
+			}
+			this.jukebox = null;
+			for (final BlockPos pos : BlockPos.betweenClosed(Crab.this.blockPosition().offset(-RANGE, -2, -RANGE),
+					Crab.this.blockPosition().offset(RANGE, 2, RANGE))) {
+				if (this.playing(pos)) {
+					this.jukebox = pos.immutable();
+					break;
+				}
+			}
+			return this.jukebox != null;
+		}
+
+		private boolean playing(final BlockPos pos) {
+			return Crab.this.level().getBlockState(pos).is(Blocks.JUKEBOX)
+					&& Crab.this.level().getBlockEntity(pos) instanceof final JukeboxBlockEntity box && box.getSongPlayer().isPlaying();
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return this.jukebox != null && Crab.this.getTarget() == null && this.playing(this.jukebox)
+					&& this.jukebox.closerToCenterThan(Crab.this.position(), RANGE * 1.5);
+		}
+
+		@Override
+		public void start() {
+			Crab.this.getNavigation().stop();
+			Crab.this.entityData.set(DATA_RAVING, true);
+		}
+
+		@Override
+		public void stop() {
+			this.jukebox = null;
+			Crab.this.entityData.set(DATA_RAVING, false);
 		}
 	}
 }

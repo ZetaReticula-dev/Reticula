@@ -23,6 +23,11 @@ public final class ReticulaArmorMaterials {
 			TagKey.create(Registries.ITEM, Reticula.id("repairs_cloth_armor")),
 			ResourceKey.create(EquipmentAssets.ROOT_ID, Reticula.id("cloth")));
 
+	/** Turtle-scute strength. */
+	public static final ArmorMaterial CRAB_SHELL = new ArmorMaterial(15, defense(1, 3, 4, 2, 3), 9, SoundEvents.ARMOR_EQUIP_TURTLE, 0.0F, 0.0F,
+			TagKey.create(Registries.ITEM, Reticula.id("repairs_crab_shell_armor")),
+			ResourceKey.create(EquipmentAssets.ROOT_ID, Reticula.id("crab_shell")));
+
 	private static Map<ArmorType, Integer> defense(final int boots, final int legs, final int chest, final int helm, final int body) {
 		return new EnumMap<>(Map.of(ArmorType.BOOTS, boots, ArmorType.LEGGINGS, legs, ArmorType.CHESTPLATE, chest, ArmorType.HELMET, helm, ArmorType.BODY, body));
 	}

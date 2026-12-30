@@ -90,7 +90,10 @@ Modelled on the Minecraft Live 2023 mob-vote crab: blue fiddler crab, one oversi
 - **Claw**: only source of `crab_claw`. A pinch that hurts a player wearing armor snaps it off; the crab calms down, shows a stub and regrows it in one Minecraft day.
 - **Thieving**: now and then an adult snatches a survival player's main-hand stack, shows it in its claw and keeps away. Any hit (or death) drops it.
 - **Breeding**: seagrass. One parent lays 1–3 `crab_eggs` (`CrabEggBlock`, a turtle egg subclass) on sand, gravel or mud; they hatch in about ten minutes.
-- **Art**: `dev_textures/crab/gen.py`; `render3d.py` there previews the skin on the model.
+- **Shinies** (`#reticula:crab_shinies`) are stolen far more eagerly. Seagrass buys held loot back, or takes a quarter off claw regrowth.
+- **Shells**: adults shed `crab_shell` every 1–3 days; 3 bone meal, or 5 make a `crab_shell_helmet` (turtle-helmet stats).
+- **Bucket of Crab** with a water bucket (keeps age, claw and eggs). **Crab rave**: they dance near a playing jukebox.
+- **Art**: `dev_textures/crab/gen.py` (shell, helmet and bucket: `goods_final.py`); `render3d.py` there previews the skin on the model.
 
 ### Still open
 - **Biome ambient particles**: tried (spore motes in dark forest/swamps, white ash in the pale garden) and removed 2026-12-21 at the user's request. Don't re-add without asking.

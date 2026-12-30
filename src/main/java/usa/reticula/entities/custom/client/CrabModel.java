@@ -94,6 +94,14 @@ public class CrabModel extends EntityModel<CritterRenderers.CrabRenderState> {
 			this.lowerFinger.zRot -= state.wave * 0.12F;
 		}
 
+		if (state.raving) {
+			// Both claws up, pumping to a shared beat, legs tapping.
+			final float beat = Mth.sin(state.danceTime * 0.7F);
+			this.bigClaw.zRot = 1.15F + beat * 0.35F;
+			this.smallClaw.zRot -= 1.0F - beat * 0.35F;
+			this.animateLegs(state.danceTime * 0.7F, 0.6F);
+		}
+
 		if (state.clawless) {
 			// A stub while the new claw grows.
 			this.bigClaw.xScale = 0.3F;
