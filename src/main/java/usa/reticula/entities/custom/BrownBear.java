@@ -14,9 +14,12 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.animal.polarbear.PolarBear;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,7 +34,7 @@ import usa.reticula.entities.custom.bear.ScratchBackGoal;
 
 /**
  * A nosy forager. Fights like vanilla's {@link PolarBear} (neutral, rears up before it swipes, defends cubs), leaves foxes
- * alone, and on top of that eats dropped food, follows a player holding some, raids berry bushes, fishes from the bank and
+ * alone, breeds when fed salmon, and on top of that eats dropped food, follows a player holding some, raids berry bushes, fishes from the bank and
  * scratches its back on trees.
  */
 public class BrownBear extends PolarBear {
@@ -57,6 +60,7 @@ public class BrownBear extends PolarBear {
 		super.registerGoals();
 		// Brown bears share the taiga with foxes, and polar bears hunt every fox they see, which would empty it of them.
 		this.targetSelector.getAvailableGoals().removeIf(goal -> goal.getPriority() == FOX_HUNT_PRIORITY);
+		this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
 		this.goalSelector.addGoal(2, new EatFoodGoal(this));
 		this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, stack -> stack.is(FOOD), false, 3.0) {
 			@Override
@@ -145,6 +149,12 @@ public class BrownBear extends PolarBear {
 		if (!(state.getBlock() instanceof SweetBerryBushBlock)) {
 			super.makeStuckInBlock(state, speedMultiplier);
 		}
+	}
+
+	/** Unlike polar bears, they breed: feed two adults a raw salmon each. */
+	@Override
+	public boolean isFood(final ItemStack stack) {
+		return stack.is(Items.SALMON);
 	}
 
 	@Override

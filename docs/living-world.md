@@ -90,7 +90,7 @@ Modelled on the Minecraft Live 2023 mob-vote crab: blue fiddler crab, one oversi
 - **Art**: `dev_textures/crab/gen.py`; `render3d.py` there previews the skin on the model.
 
 ### Brown bear
-Vanilla's polar bear in the woods: `BrownBear` extends `PolarBear`, so it is neutral, rears up before it swipes, defends its cubs, and can't be bred or tamed.
+Vanilla's polar bear in the woods: `BrownBear` extends `PolarBear`, so it is neutral, rears up before it swipes, defends its cubs, and can't be tamed. Unlike a polar bear it breeds: feed two adults a raw salmon each.
 - **Forager** (goals in `entities/custom/bear/`, added 2026-12-29). A bear that is angry, hurt or burning drops all of them; cubs only follow food and eat it.
   - *Food nose*: follows a player holding `#reticula:brown_bear_food` (fish, berries, honey) and sits down to eat such items off the ground. The item is only used up at the last bite, so it can be snatched back. Fed bears ignore food for a minute.
   - *Berry raids*: strips ripe sweet berry bushes (vanilla's and ours). Obeys `mob_griefing`. Thorns don't hurt or slow it.
