@@ -45,7 +45,8 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import usa.reticula.Reticula;
-import usa.reticula.items.custom.ToolBeltContentSlot;
+import usa.reticula.entities.PlayerWornItems;
+import usa.reticula.items.custom.ToolBeltContainer;
 
 /**
  * Who took what from which container, written to {@code container_logs/} in the server folder, and read back by
@@ -157,18 +158,15 @@ final class ContainerLog {
 	}
 
 	private static Map<Item, Integer> inside(final ServerPlayer player, final AbstractContainerMenu menu) {
-		return contents(menu, slot -> !theirs(player, slot));
+		return contents(menu, slot -> slot.container != player.getInventory());
 	}
 
 	private static Map<Item, Integer> held(final ServerPlayer player, final AbstractContainerMenu menu) {
-		final Map<Item, Integer> held = contents(menu, slot -> theirs(player, slot));
+		final Map<Item, Integer> held = contents(menu, slot -> slot.container == player.getInventory());
+		// So trading the hotbar with it doesn't look like taking things or putting them in.
+		new ToolBeltContainer(PlayerWornItems.of(player)).forEach(stack -> count(held, stack));
 		count(held, menu.getCarried());
 		return held;
-	}
-
-	/** Their inventory, or their tool belt's slots beside it. */
-	private static boolean theirs(final ServerPlayer player, final Slot slot) {
-		return slot.container == player.getInventory() || slot instanceof ToolBeltContentSlot;
 	}
 
 	private static Map<Item, Integer> contents(final AbstractContainerMenu menu, final Predicate<Slot> which) {

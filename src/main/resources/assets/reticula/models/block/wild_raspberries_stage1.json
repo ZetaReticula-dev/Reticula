@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "reticula:block/wild_raspberries_stage1"
+  }
+}

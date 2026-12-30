@@ -97,7 +97,7 @@ public class SmelterControlBlockEntity extends BaseContainerBlockEntity {
 	/**
 	 * Each melt slot's state is synced in 4 bits, four slots to a 16-bit value, so a cinder smelter's 441 slots cost 111
 	 * values rather than 441 and a value is only resent when one of its slots changes: 0 idle, 1-{@value #PROGRESS_STEPS}
-	 * melting, or (tank tiers only, drawn as Tinkers' Construct's full status bars) one of the stall states below.
+	 * melting, or one of the stall states below.
 	 */
 	public static final int PROGRESS_SLOTS_PER_VALUE = 4;
 	public static final int PROGRESS_STEPS = 12;
@@ -148,7 +148,7 @@ public class SmelterControlBlockEntity extends BaseContainerBlockEntity {
 				return half(be.displayedFuel(), index - DATA_FUEL);
 			}
 			if (index < DATA_METALS) {
-				return half(be.fuelCapacity, index - DATA_FUEL_CAPACITY);
+				return half(be.displayedFuelCapacity(), index - DATA_FUEL_CAPACITY);
 			}
 			if (index < DATA_SLOT_COUNT) {
 				final MoltenMetal metal = MoltenMetal.byIndex((index - DATA_METALS) / DATA_PER_METAL);
@@ -191,9 +191,9 @@ public class SmelterControlBlockEntity extends BaseContainerBlockEntity {
 		this.status = new int[this.tier.maxMeltSlots()];
 	}
 
-	/** 0 while idle, 1-{@value #PROGRESS_STEPS} as the slot melts, or on a tank tier the {@code STATUS_*} the slot is stalled on. */
+	/** 0 while idle, 1-{@value #PROGRESS_STEPS} as the slot melts, or the {@code STATUS_*} the slot is stalled on. */
 	private int progressStep(final int slot) {
-		if (this.tier.usesFuelTanks() && this.status[slot] != 0) {
+		if (this.status[slot] != 0) {
 			return this.status[slot];
 		}
 		return this.meltTime[slot] <= 0 ? 0 : 1 + Math.min(PROGRESS_STEPS - 1, this.progress[slot] * (PROGRESS_STEPS - 1) / this.meltTime[slot]);
@@ -238,13 +238,22 @@ public class SmelterControlBlockEntity extends BaseContainerBlockEntity {
 				&& this.level.getBlockEntity(below) instanceof final SmelterHeaterBlockEntity heater ? heater : null;
 	}
 
-	/** Lava left in the fuel tanks in mB, or for a bloomery seconds of burn left in its heater. */
+	/** Lava left in the fuel tanks in mB, or for a bloomery ticks of burn left in its heater. */
 	private int displayedFuel() {
 		if (this.tier.usesFuelTanks()) {
 			return this.displayedFuel;
 		}
 		final SmelterHeaterBlockEntity heater = this.heater();
-		return heater == null ? 0 : heater.litTime() / 20;
+		return heater == null ? 0 : heater.litTime();
+	}
+
+	/** What {@link #displayedFuel} was when full: the tanks' capacity, or for a bloomery how long the fuel now burning lasts in all. */
+	private int displayedFuelCapacity() {
+		if (this.tier.usesFuelTanks()) {
+			return this.fuelCapacity;
+		}
+		final SmelterHeaterBlockEntity heater = this.heater();
+		return heater == null ? 0 : heater.litDuration();
 	}
 
 	public int capacity() {
@@ -676,7 +685,7 @@ public class SmelterControlBlockEntity extends BaseContainerBlockEntity {
 
 	@Override
 	protected Component getDefaultName() {
-		return Component.translatable("container.reticula.smelter");
+		return this.getBlockState().getBlock().getName();
 	}
 
 	@Override

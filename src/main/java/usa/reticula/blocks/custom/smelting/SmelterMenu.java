@@ -14,29 +14,29 @@ import net.minecraft.world.item.Items;
 
 /**
  * One menu class for every smelter. Each tier has its own {@link MenuType} so the client knows the container size without
- * extra opening data. A bloomery lays out like a furnace: a row of three melt slots, each with a progress bar beside it,
- * above a fuel slot. Tiers 2 and 3 have one tall screen: from the left, the melt slots (one per interior block, see
- * {@link SmelterControlBlockEntity}) three to a row with a scroll bar, the molten tank, a lava bucket slot over the slot
- * its empty bucket goes to, and the lava fuel gauge on the far right; the player inventory is below. How many melt slots
+ * extra opening data. A bloomery lays out like a furnace: a row of three melt slots above a fuel slot, then the molten
+ * tank and the list of metals in it. Tiers 2 and 3 have one bigger screen: from the left, a lava bucket slot over the lava
+ * gauge over the slot its empty bucket goes to, the melt slots (one per interior block, see
+ * {@link SmelterControlBlockEntity}) four to a row with a scroll bar, the molten tank and the metal list; the player inventory is below. How many melt slots
  * are in use arrives through the menu data; the screen places and hides those slots' widgets as the grid scrolls, so
  * their own {@link Slot#x}/{@link Slot#y} are unused. Clicking a molten metal in the screen sends its index as a menu
  * button, which moves that metal to the bottom so drains pour it first.
  */
 public class SmelterMenu extends AbstractContainerMenu {
-	public static final int FURNACE_SLOTS_X = 33;
-	/** A slot and its 5 px progress bar, with the next slot right against that bar: the bloomery's melt slots are spread out for the bars. */
-	public static final int FURNACE_SLOT_SPACING = 23;
+	public static final int FURNACE_SCREEN_WIDTH = 176;
+	public static final int FURNACE_SCREEN_HEIGHT = 168;
+	public static final int FURNACE_SLOTS_X = 8;
 	public static final int FURNACE_SLOTS_Y = 17;
-	public static final int FURNACE_FUEL_X = 56;
-	public static final int FURNACE_FUEL_Y = 53;
-	public static final int FURNACE_INVENTORY_Y = 84;
+	public static final int FURNACE_FUEL_X = 26;
+	public static final int FURNACE_FUEL_Y = 55;
 	public static final int FURNACE_INVENTORY_X = 8;
-	/** Tank tiers' screen: vanilla's width, and tall like Tinkers' smeltery so six rows of melt slots fit above the inventory. */
-	public static final int TANK_SCREEN_WIDTH = 176;
+	public static final int FURNACE_INVENTORY_Y = 86;
+	/** Tank tiers' screen: as wide as vanilla's beacon, and tall enough for six rows of melt slots above the inventory. */
+	public static final int TANK_SCREEN_WIDTH = 230;
 	public static final int TANK_SCREEN_HEIGHT = 220;
-	public static final int BUCKET_X = 127;
-	public static final int BUCKET_INPUT_Y = 46;
-	public static final int BUCKET_OUTPUT_Y = 100;
+	public static final int BUCKET_X = 8;
+	public static final int BUCKET_INPUT_Y = 17;
+	public static final int BUCKET_OUTPUT_Y = 107;
 	public static final int TANK_INVENTORY_X = (TANK_SCREEN_WIDTH - 9 * 18) / 2 + 1;
 	public static final int TANK_INVENTORY_Y = TANK_SCREEN_HEIGHT - 82;
 
@@ -62,7 +62,7 @@ public class SmelterMenu extends AbstractContainerMenu {
 
 		for (int slot = 0; slot < tier.maxMeltSlots(); slot++) {
 			final int slotIndex = slot;
-			final int x = tier.usesFuelTanks() ? 0 : FURNACE_SLOTS_X + slot * FURNACE_SLOT_SPACING;
+			final int x = tier.usesFuelTanks() ? 0 : FURNACE_SLOTS_X + slot * 18;
 			final int y = tier.usesFuelTanks() ? 0 : FURNACE_SLOTS_Y;
 			this.addSlot(new Slot(container, slot, x, y, Slot.Section.INPUT) {
 				@Override
@@ -116,11 +116,12 @@ public class SmelterMenu extends AbstractContainerMenu {
 		return SmelterControlBlockEntity.join(this.data.get(SmelterControlBlockEntity.DATA_CAPACITY), this.data.get(SmelterControlBlockEntity.DATA_CAPACITY + 1));
 	}
 
+	/** Lava left in mB, or for a bloomery the ticks its heater still burns. */
 	public int fuel() {
 		return SmelterControlBlockEntity.join(this.data.get(SmelterControlBlockEntity.DATA_FUEL), this.data.get(SmelterControlBlockEntity.DATA_FUEL + 1));
 	}
 
-	/** Lava the fuel tanks hold when full; 0 for a bloomery. */
+	/** Lava the fuel tanks hold when full, or for a bloomery how many ticks the fuel now burning lasts in all. */
 	public int fuelCapacity() {
 		return SmelterControlBlockEntity.join(this.data.get(SmelterControlBlockEntity.DATA_FUEL_CAPACITY),
 				this.data.get(SmelterControlBlockEntity.DATA_FUEL_CAPACITY + 1));
@@ -164,7 +165,7 @@ public class SmelterMenu extends AbstractContainerMenu {
 		return (short) this.data.get(SmelterControlBlockEntity.DATA_METALS + metal.index() * SmelterControlBlockEntity.DATA_PER_METAL + 2);
 	}
 
-	/** 0 while idle, else 1-{@value SmelterControlBlockEntity#PROGRESS_STEPS} as the slot melts. */
+	/** 0 while idle, 1-{@value SmelterControlBlockEntity#PROGRESS_STEPS} as the slot melts, or the {@code STATUS_*} it is stalled on. */
 	public int progressStep(final int slot) {
 		final int packed = this.data.get(SmelterControlBlockEntity.DATA_PROGRESS + slot / SmelterControlBlockEntity.PROGRESS_SLOTS_PER_VALUE);
 		return packed >>> slot % SmelterControlBlockEntity.PROGRESS_SLOTS_PER_VALUE * 4 & 0xF;

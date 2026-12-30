@@ -2,8 +2,12 @@ package usa.reticula.blocks.custom.smelting.client;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+
+import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -15,12 +19,20 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import org.jspecify.annotations.Nullable;
 
@@ -30,107 +42,92 @@ import usa.reticula.blocks.custom.smelting.SmelterControlBlockEntity;
 import usa.reticula.blocks.custom.smelting.SmelterMenu;
 
 /**
- * Every tier shows its molten contents in a gauge, filled from the bottom in pour order (bottom = poured first). Each
- * metal is drawn with its own animated molten texture, tiled in 16-pixel steps up from the gauge's floor like a liquid,
- * so a layer that ends partway up a tile shows only that tile's lower part. Hover a metal for its amount, click it to
- * pour it first.
+ * Every tier shows its molten contents twice: in a tank, filled from the bottom in pour order (bottom = poured first), and
+ * in a list beside it, one button per metal with its ingot and how many ingots there are. The list stacks up from the
+ * bottom like the tank, so the lowest button, drawn pressed in, is what pours next. Clicking another one (or its layer in
+ * the tank) makes it pour first.
  *
- * <p>A bloomery lays out like a furnace (three melt slots with a progress bar beside each, a flame over the fuel slot,
- * and the gauge on the right).
+ * <p>A melting item has a bar like a worn tool's, going from cold blue to red. One that is stuck has a badge instead, and
+ * its tooltip says why.
  *
- * <p>Tiers 2 and 3 have one tall screen (Tinkers' Construct's smeltery size, 176 x 220), left to right: the melt slots,
- * three to a row, each the bloomery's slot with its progress bar trough on the right (copied from {@code brick_furnace.png}).
- * Up to 3 x 6 they're centred in the grid area (each row on its own, so a short last row sits in the middle) with no
- * scroll bar; past that they fill the area from the top left, six rows in view and the rest scrolled to (wheel, or the
- * scroll bar right against the last column); the molten tank, two molten textures (32 px) wide; the lava bucket slot over
- * the slot its empty bucket goes to, with the flame above them; and the lava fuel gauge on the far right, as tall as the
- * tank. Each bar rises through the bloomery's blue-to-red ramp as its item melts, or is full blue (no heat - no fuel, or
- * too hot a metal for this tier), full red (no room in the tank) or full grey (nothing melts it).
+ * <p>A bloomery lays out like a furnace: melt slots, flame and fuel, arrow, tank. Its tank has a mark every 3 px, which is
+ * exactly one ingot. Tiers 2 and 3 have a bigger screen: the lava gauge between the bucket slots, melt slots four to a row and
+ * six rows in view (the rest are scrolled to), and a tank with a long mark for every block of the interior's height.
  *
- * <p>The frame and scroll bar are nine-sliced from Tinkers' own MIT-licensed {@code generic.png} (7 px corners and edges,
- * scroll bar pieces), copied into {@code textures/gui/container/tinkers/} for testing; it looks like vanilla's frame. Everything inside the frame is drawn here in vanilla's slot colours.
- * The melt slots' widgets are moved and hidden here as the grid scrolls; {@link SlotWidget} is a positioned widget in
- * 26.4, so no mixin is needed for that.
+ * <p>The backgrounds come from {@code dev_textures/smelter_gui_v2/gen.py}. The melt slots' widgets are moved and hidden here
+ * as the grid scrolls; {@link SlotWidget} is a positioned widget in 26.4, so no mixin is needed for that.
  */
 public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 	private static final Identifier FURNACE_TEXTURE = Reticula.id("textures/gui/container/brick_furnace.png");
-	private static final Identifier FRAME_TEXTURE = Reticula.id("textures/gui/container/tinkers/generic.png");
+	private static final Identifier TANK_TEXTURE = Reticula.id("textures/gui/container/smelter.png");
 	private static final Identifier LIT_SPRITE = Identifier.withDefaultNamespace("container/furnace/lit_progress");
+	private static final Identifier ARROW_SPRITE = Identifier.withDefaultNamespace("container/furnace/burn_progress");
+	private static final Identifier ERROR_SPRITE = Identifier.withDefaultNamespace("container/smithing/error");
+	private static final Identifier SLOT_SPRITE = Identifier.withDefaultNamespace("container/slot");
+	private static final Identifier SCROLLER_SPRITE = Identifier.withDefaultNamespace("container/stonecutter/scroller");
+	private static final Identifier SCROLLER_DISABLED_SPRITE = Identifier.withDefaultNamespace("container/stonecutter/scroller_disabled");
+	private static final Identifier METAL_SPRITE = Reticula.id("container/smelter/metal");
+	private static final Identifier METAL_HIGHLIGHTED_SPRITE = Reticula.id("container/smelter/metal_highlighted");
+	private static final Identifier METAL_NEXT_SPRITE = Reticula.id("container/smelter/metal_next");
+	private static final Identifier NO_HEAT_SPRITE = Reticula.id("container/smelter/no_heat");
+	private static final Identifier NO_ROOM_SPRITE = Reticula.id("container/smelter/no_room");
+	private static final Identifier CANT_MELT_SPRITE = Reticula.id("container/smelter/cant_melt");
 	private static final SpriteId LAVA_SPRITE = new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.withDefaultNamespace("block/lava_still"));
 	private static final int TEXTURE_SIZE = 256;
-	private static final int PANEL_TEXTURE_SIZE = 64;
 	private static final int TILE = 16;
+	private static final int SLOT_SIZE = 18;
 	private static final int WARNING_COLOR = 0xFFAA0000;
+	private static final int TEXT_COLOR = 0xFF404040;
+	private static final int MARK_COLOR = 0xFF373737;
+	private static final int MARK_LENGTH = 4;
+	private static final int LONG_MARK_LENGTH = 10;
 
-	// Bloomery (furnace layout), drawn straight from brick_furnace.png.
-	private static final int FURNACE_WIDTH = 176;
-	private static final int FURNACE_HEIGHT = 166;
-	private static final int FURNACE_GAUGE_X = 117;
-	private static final int FURNACE_GAUGE_Y = 17;
-	private static final int FURNACE_GAUGE_WIDTH = 16;
-	private static final int FURNACE_GAUGE_HEIGHT = 52;
-	private static final int FLAME_X = 56;
-	private static final int FLAME_Y = 36;
+	// Bloomery. Tank and list positions are the space inside their borders.
+	private static final int FLAME_X = 27;
+	private static final int FLAME_Y = 37;
 	private static final int FLAME_SIZE = 14;
-	/** One colour per pixel row of a 16 px bar, bottom first: cold blue, then yellow, orange and red, ending dark red. */
-	private static final int[] BAR_RAMP = {0xFF285AE6, 0xFF3773F5, 0xFF4B91FF, 0xFF6EB4FF, 0xFFAAD7EB, 0xFFF5EB78, 0xFFFFDC3C, 0xFFFFC328,
-			0xFFFFA51E, 0xFFFA8719, 0xFFF06914, 0xFFE14B14, 0xFFCD2D19, 0xFFAF1916, 0xFF910F12, 0xFF700810};
-	private static final int BAR_HEIGHT = 16;
-	/** From a bloomery slot's item position to its bar. */
-	private static final int BAR_OFFSET = 18;
-	private static final int BAR_WIDTH = 3;
+	private static final int ARROW_X = 64;
+	private static final int ARROW_Y = 36;
+	private static final int ARROW_WIDTH = 24;
+	private static final int ARROW_HEIGHT = 16;
+	private static final int ERROR_WIDTH = 28;
+	private static final int ERROR_HEIGHT = 21;
+	private static final Area FURNACE_TANK = new Area(92, 17, 32, 54);
+	private static final Area FURNACE_LIST = new Area(128, 17, 40, 54);
+	/** The bloomery's tank holds 18 ingots in 54 px. */
+	private static final int INGOT_HEIGHT = 3;
+	private static final int INGOTS_PER_BLOCK = 9;
 
 	// Tiers 2 and 3, left to right.
-	private static final int GRID_X = 7;
-	private static final int GRID_Y = 16;
-	private static final int COLUMNS = 3;
-	/** The bloomery's slot and the 5 px bar trough right of it, copied from brick_furnace.png (its first melt slot). */
-	private static final int UNIT_U = 32;
-	private static final int UNIT_V = 16;
-	private static final int UNIT_WIDTH = 23;
-	private static final int UNIT_HEIGHT = 18;
+	private static final Area LAVA = new Area(8, 37, 16, 66);
+	/** The slots' borders included. */
+	private static final Area GRID = new Area(29, 16, 72, 108);
+	private static final int COLUMNS = 4;
 	private static final int VISIBLE_ROWS = 6;
-	/** From a unit's left edge to its slot's item position (past the slot's bevel). */
-	private static final int UNIT_ITEM_X = 1;
-	private static final int GRID_HEIGHT = VISIBLE_ROWS * UNIT_HEIGHT;
-	/** Right against the last column's bar trough. */
-	private static final int SCROLL_X = GRID_X + COLUMNS * UNIT_WIDTH;
-	private static final int SCROLL_WIDTH = 12;
-	/** The whole grid area, scroll bar space included: the slots are centred across this while there's nothing to scroll. */
-	private static final int AREA_WIDTH = SCROLL_X + SCROLL_WIDTH - GRID_X;
-	/** The molten tank: two molten textures wide, as tall as the slot grid (the space inside its sunken border). */
-	private static final int TANK_X = SCROLL_X + SCROLL_WIDTH + 3;
-	private static final int TANK_WIDTH = 2 * TILE;
-	private static final int FUEL_X = 150;
-	private static final int FUEL_WIDTH = TILE;
-	private static final int FLAME_TANK_Y = 22;
-	private static final int STATUS_NO_HEAT_COLOR = 0xFF4B91FF;
-	private static final int STATUS_NO_SPACE_COLOR = 0xFFCD2D19;
-	private static final int STATUS_UNMELTABLE_COLOR = 0xFF6F6F6F;
-	/** The down arrow between the bucket slot and the output slot. */
-	private static final int ARROW_TOP = SmelterMenu.BUCKET_INPUT_Y + 20;
-	private static final int ARROW_BOTTOM = SmelterMenu.BUCKET_OUTPUT_Y - 4;
-	private static final int BORDER = 7;
-	private static final int KNOB_U = 7;
-	private static final int KNOB_V = 25;
-	private static final int KNOB_WIDTH = 10;
+	private static final Area SCROLL = new Area(103, 17, 12, 106);
 	private static final int KNOB_HEIGHT = 15;
-	private static final int SLIDER_U = 43;
-	private static final int BACKGROUND = 0xFFC6C6C6;
-	private static final int SLOT_DARK = 0xFF373737;
-	private static final int SLOT_FILL = 0xFF8B8B8B;
-	private static final int SLOT_LIGHT = 0xFFFFFFFF;
+	private static final Area TANK = new Area(122, 17, 48, 106);
+	private static final Area LIST = new Area(176, 17, 46, 106);
+	private static final int ROW_HEIGHT = 18;
 
+	/** One colour per step of a melting item's bar: cold blue, then yellow, orange and red. */
+	private static final int[] BAR_RAMP = {0xFF3773F5, 0xFF4B91FF, 0xFF6EB4FF, 0xFFF5EB78, 0xFFFFDC3C, 0xFFFFC328, 0xFFFFA51E, 0xFFFA8719, 0xFFF06914,
+			0xFFE14B14, 0xFFCD2D19, 0xFFCD2D19};
+	/** The same place and size as an item's durability bar. */
+	private static final int BAR_WIDTH = 13;
+	private static final int BADGE_SIZE = 7;
+
+	private final Map<MoltenMetal, ItemStack> icons = new HashMap<>();
 	private final List<SlotWidget> meltWidgets = new ArrayList<>();
-	/** Shown melt slots' unit positions (screen-relative), in slot order; rows scrolled out of view are left out. */
-	private final List<int[]> units = new ArrayList<>();
 	private int scrollRow;
-	private boolean scrolling;
 	private int maxScroll;
+	private boolean scrolling;
+	/** How many metals are scrolled out below the list. */
+	private int listScroll;
 
 	public SmelterScreen(final SmelterMenu menu, final Inventory inventory, final Component title) {
-		super(menu, inventory, title, menu.tier().usesFuelTanks() ? SmelterMenu.TANK_SCREEN_WIDTH : FURNACE_WIDTH,
-				menu.tier().usesFuelTanks() ? SmelterMenu.TANK_SCREEN_HEIGHT : FURNACE_HEIGHT);
+		super(menu, inventory, title, menu.tier().usesFuelTanks() ? SmelterMenu.TANK_SCREEN_WIDTH : SmelterMenu.FURNACE_SCREEN_WIDTH,
+				menu.tier().usesFuelTanks() ? SmelterMenu.TANK_SCREEN_HEIGHT : SmelterMenu.FURNACE_SCREEN_HEIGHT);
 		if (menu.tier().usesFuelTanks()) {
 			this.inventoryLabelX = SmelterMenu.TANK_INVENTORY_X;
 		}
@@ -138,6 +135,14 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 
 	private boolean furnaceLayout() {
 		return !this.menu.tier().usesFuelTanks();
+	}
+
+	private Area tankArea() {
+		return this.furnaceLayout() ? FURNACE_TANK : TANK;
+	}
+
+	private Area listArea() {
+		return this.furnaceLayout() ? FURNACE_LIST : LIST;
 	}
 
 	@Override
@@ -148,10 +153,6 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 
 	@Override
 	protected void updateSlotWidgets() {
-		if (this.furnaceLayout()) {
-			super.updateSlotWidgets();
-			return;
-		}
 		final List<SlotWidget> widgets = new ArrayList<>();
 		this.meltWidgets.clear();
 		for (final Slot slot : this.menu.slots) {
@@ -167,13 +168,16 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 	}
 
 	/**
-	 * Puts the shown melt slots (those in use, plus any still holding an item) three to a row, in slot order: centred in
-	 * the grid area while they fit in six rows, otherwise from the top left with the rows scrolled out of view hidden. Run
-	 * every frame, since the slot count arrives with the menu data and changes when the
-	 * smelter is rebuilt.
+	 * Puts the melt slots where they belong. A bloomery's stay put. Bigger smelters' (those in use, plus any still holding an
+	 * item) go four to a row, with the rows scrolled out of view hidden. Run every frame, since the slot count arrives with the
+	 * menu data and changes when the smelter is rebuilt.
 	 */
 	private void layout() {
 		if (this.furnaceLayout()) {
+			for (final SlotWidget widget : this.meltWidgets) {
+				widget.setPosition(this.leftPos + widget.slot().x - 1, this.topPos + widget.slot().y - 1);
+			}
+			this.updateScreenPositions();
 			return;
 		}
 		final List<SlotWidget> shown = new ArrayList<>();
@@ -183,30 +187,16 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 				shown.add(widget);
 			}
 		}
-		final int rows = (shown.size() + COLUMNS - 1) / COLUMNS;
-		this.maxScroll = Math.max(0, rows - VISIBLE_ROWS);
+		this.maxScroll = Math.max(0, Mth.positiveCeilDiv(shown.size(), COLUMNS) - VISIBLE_ROWS);
 		this.scrollRow = Math.clamp(this.scrollRow, 0, this.maxScroll);
-		final boolean centred = this.maxScroll == 0;
-		final int top = GRID_Y + (centred ? (GRID_HEIGHT - rows * UNIT_HEIGHT) / 2 : 0);
-		this.units.clear();
 		for (int i = 0; i < shown.size(); i++) {
 			final int row = i / COLUMNS - this.scrollRow;
 			if (row < 0 || row >= VISIBLE_ROWS) {
 				continue;
 			}
-			final int column = i % COLUMNS;
-			final int x;
-			if (centred) {
-				final int inRow = Math.min(COLUMNS, shown.size() - i / COLUMNS * COLUMNS);
-				x = GRID_X + (AREA_WIDTH - inRow * UNIT_WIDTH) / 2 + column * UNIT_WIDTH;
-			} else {
-				x = GRID_X + column * UNIT_WIDTH;
-			}
-			final int y = top + row * UNIT_HEIGHT;
 			final SlotWidget widget = shown.get(i);
-			widget.setPosition(this.leftPos + x + UNIT_ITEM_X - 1, this.topPos + y);
+			widget.setPosition(this.leftPos + GRID.x + i % COLUMNS * SLOT_SIZE, this.topPos + GRID.y + row * SLOT_SIZE);
 			widget.setVisible(true);
-			this.units.add(new int[] {widget.slot().index, x, y});
 		}
 		// Refreshes the slot groups' bounds (used for keyboard navigation) around the moved widgets.
 		this.updateScreenPositions();
@@ -215,216 +205,143 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 	@Override
 	public void extractBackground(final GuiGraphicsExtractor graphics) {
 		super.extractBackground(graphics);
+		this.layout();
+		graphics.blit(GuiPipeline.TEXTURED, this.furnaceLayout() ? FURNACE_TEXTURE : TANK_TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth,
+				this.imageHeight, TEXTURE_SIZE, TEXTURE_SIZE);
 		if (this.furnaceLayout()) {
 			this.extractFurnace(graphics);
 		} else {
-			this.layout();
-			this.extractTankScreen(graphics);
+			this.extractGridAndLava(graphics);
 		}
+		final Area tank = this.tankArea();
 		for (final Segment segment : this.segments()) {
 			final TextureAtlasSprite sprite = this.minecraft.getAtlasManager().get(MoltenGeometry.spriteId(segment.metal));
-			tile(graphics, sprite, this.gaugeLeft(), this.gaugeRight(), segment.top, segment.bottom, this.gaugeBottom());
+			this.tile(graphics, sprite, tank, segment.top, segment.bottom);
 		}
+		this.extractMarks(graphics);
+		this.extractList(graphics);
 	}
 
 	private void extractFurnace(final GuiGraphicsExtractor graphics) {
-		graphics.blit(GuiPipeline.TEXTURED, FURNACE_TEXTURE, this.leftPos, this.topPos, 0.0F, 0.0F, this.imageWidth, this.imageHeight, TEXTURE_SIZE,
-				TEXTURE_SIZE);
 		if (this.menu.fuel() > 0) {
-			graphics.blitSprite(GuiPipeline.TEXTURED, LIT_SPRITE, FLAME_SIZE, FLAME_SIZE, 0, 0, this.leftPos + FLAME_X, this.topPos + FLAME_Y, FLAME_SIZE,
-					FLAME_SIZE);
+			// As in AbstractFurnaceScreen: the flame burns down with the fuel.
+			final float left = this.menu.fuelCapacity() > 0 ? Math.min(1.0F, (float) this.menu.fuel() / this.menu.fuelCapacity()) : 1.0F;
+			final int height = Mth.ceil(left * (FLAME_SIZE - 1)) + 1;
+			graphics.blitSprite(GuiPipeline.TEXTURED, LIT_SPRITE, FLAME_SIZE, FLAME_SIZE, 0, FLAME_SIZE - height, this.leftPos + FLAME_X,
+					this.topPos + FLAME_Y + FLAME_SIZE - height, FLAME_SIZE, height);
 		}
+		if (!this.menu.isStructureValid()) {
+			graphics.blitSprite(GuiPipeline.TEXTURED, ERROR_SPRITE, this.leftPos + ARROW_X - 2, this.topPos + ARROW_Y - 2, ERROR_WIDTH, ERROR_HEIGHT);
+			return;
+		}
+		// The arrow follows whichever item is furthest along.
+		int step = 0;
 		for (int slot = 0; slot < this.menu.tier().maxMeltSlots(); slot++) {
-			final Slot menuSlot = this.menu.slots.get(slot);
-			// The bar trough beside each slot (drawn in the background texture) fills from the bottom one pixel row at a
-			// time, each row its own step of a blue, yellow, orange, red ramp.
-			this.extractBar(graphics, slot, this.leftPos + menuSlot.x + BAR_OFFSET, this.topPos + menuSlot.y);
-		}
-	}
-
-	private void extractTankScreen(final GuiGraphicsExtractor graphics) {
-		final int x = this.leftPos;
-		final int y = this.topPos;
-		this.extractFrame(graphics, x, y, this.imageWidth, this.imageHeight);
-
-		for (final int[] unit : this.units) {
-			final int ux = x + unit[1];
-			final int uy = y + unit[2];
-			graphics.blit(GuiPipeline.TEXTURED, FURNACE_TEXTURE, ux, uy, UNIT_U, UNIT_V, UNIT_WIDTH, UNIT_HEIGHT, TEXTURE_SIZE, TEXTURE_SIZE);
-			this.extractBar(graphics, unit[0], ux + UNIT_ITEM_X + BAR_OFFSET, uy + UNIT_ITEM_X);
-		}
-		// Only once the slots run past six rows; until then the slots are centred over its space instead.
-		if (this.maxScroll > 0) {
-			final int sliderTop = y + GRID_Y;
-			this.panelPiece(graphics, x + SCROLL_X, sliderTop, SLIDER_U, 7, SCROLL_WIDTH, 1);
-			this.panelTiled(graphics, x + SCROLL_X, sliderTop + 1, SCROLL_WIDTH, GRID_HEIGHT - 2, SLIDER_U, 8, SCROLL_WIDTH, 30);
-			this.panelPiece(graphics, x + SCROLL_X, sliderTop + GRID_HEIGHT - 1, SLIDER_U, 38, SCROLL_WIDTH, 1);
-			final int knobY = sliderTop + (GRID_HEIGHT - KNOB_HEIGHT) * this.scrollRow / this.maxScroll;
-			this.panelPiece(graphics, x + SCROLL_X + 1, knobY, KNOB_U, KNOB_V, KNOB_WIDTH, KNOB_HEIGHT);
-		}
-
-		final int bucketX = x + SmelterMenu.BUCKET_X;
-		inset(graphics, bucketX, y + SmelterMenu.BUCKET_INPUT_Y, bucketX + 16, y + SmelterMenu.BUCKET_INPUT_Y + 16);
-		inset(graphics, bucketX, y + SmelterMenu.BUCKET_OUTPUT_Y, bucketX + 16, y + SmelterMenu.BUCKET_OUTPUT_Y + 16);
-		final int arrowMiddle = bucketX + 8;
-		graphics.fill(arrowMiddle - 2, y + ARROW_TOP, arrowMiddle + 2, y + ARROW_BOTTOM - 5, SLOT_FILL);
-		for (int row = 0; row < 5; row++) {
-			graphics.fill(arrowMiddle - 5 + row, y + ARROW_BOTTOM - 5 + row, arrowMiddle + 5 - row, y + ARROW_BOTTOM - 4 + row, SLOT_FILL);
-		}
-		if (this.menu.isLit()) {
-			graphics.blitSprite(GuiPipeline.TEXTURED, LIT_SPRITE, FLAME_SIZE, FLAME_SIZE, 0, 0, bucketX + 1, y + FLAME_TANK_Y, FLAME_SIZE, FLAME_SIZE);
-		}
-		for (int row = 0; row < 4; row++) {
-			for (int column = 0; column < 9; column++) {
-				final int slotX = x + SmelterMenu.TANK_INVENTORY_X + column * 18;
-				final int slotY = y + SmelterMenu.TANK_INVENTORY_Y + row * 18 + (row == 3 ? 4 : 0);
-				inset(graphics, slotX, slotY, slotX + 16, slotY + 16);
+			final int slotStep = this.menu.progressStep(slot);
+			if (slotStep <= SmelterControlBlockEntity.PROGRESS_STEPS) {
+				step = Math.max(step, slotStep);
 			}
 		}
-
-		inset(graphics, this.gaugeLeft(), this.gaugeTop(), this.gaugeRight(), this.gaugeBottom());
-		final int fuelLeft = x + FUEL_X;
-		final int fuelTop = y + GRID_Y;
-		final int floor = fuelTop + GRID_HEIGHT;
-		inset(graphics, fuelLeft, fuelTop, fuelLeft + FUEL_WIDTH, floor);
-		final int fuelCapacity = this.menu.fuelCapacity();
-		if (fuelCapacity > 0 && this.menu.fuel() > 0) {
-			final int height = Math.max(1, (int) Math.min(GRID_HEIGHT, (long) this.menu.fuel() * GRID_HEIGHT / fuelCapacity));
-			tile(graphics, this.minecraft.getAtlasManager().get(LAVA_SPRITE), fuelLeft, fuelLeft + FUEL_WIDTH, floor - height, floor, floor);
+		final int width = step * ARROW_WIDTH / SmelterControlBlockEntity.PROGRESS_STEPS;
+		if (width > 0) {
+			graphics.blitSprite(GuiPipeline.TEXTURED, ARROW_SPRITE, ARROW_WIDTH, ARROW_HEIGHT, 0, 0, this.leftPos + ARROW_X, this.topPos + ARROW_Y, width,
+					ARROW_HEIGHT);
 		}
 	}
 
-	/** One slot's bar: the ramp rising from the bottom as it melts, or a full bar in a stall's colour (tank tiers only). */
-	private void extractBar(final GuiGraphicsExtractor graphics, final int slot, final int barX, final int barY) {
-		final int step = this.menu.progressStep(slot);
-		final int stall = switch (step) {
-			case SmelterControlBlockEntity.STATUS_NO_SPACE -> STATUS_NO_SPACE_COLOR;
-			case SmelterControlBlockEntity.STATUS_NO_HEAT -> STATUS_NO_HEAT_COLOR;
-			case SmelterControlBlockEntity.STATUS_UNMELTABLE -> STATUS_UNMELTABLE_COLOR;
-			default -> 0;
-		};
-		if (stall != 0) {
-			graphics.fill(barX, barY, barX + BAR_WIDTH, barY + BAR_HEIGHT, stall);
-			return;
-		}
-		final int rows = Math.min(SmelterControlBlockEntity.PROGRESS_STEPS, step) * BAR_HEIGHT / SmelterControlBlockEntity.PROGRESS_STEPS;
-		for (int row = 0; row < rows; row++) {
-			graphics.fill(barX, barY + BAR_HEIGHT - 1 - row, barX + BAR_WIDTH, barY + BAR_HEIGHT - row, BAR_RAMP[row]);
-		}
-	}
-
-	/** Nine-slices the panel texture round {@code x, y, width, height}: corners, edges repeated along their length, grey inside. */
-	private void extractFrame(final GuiGraphicsExtractor graphics, final int x, final int y, final int width, final int height) {
-		final int right = x + width - BORDER;
-		final int bottom = y + height - BORDER;
-		graphics.fill(x + BORDER, y + BORDER, right, bottom, BACKGROUND);
-		this.panelPiece(graphics, x, y, 0, 0, BORDER, BORDER);
-		this.panelPiece(graphics, x, bottom, 0, 57, BORDER, BORDER);
-		this.panelPiece(graphics, right, y, 57, 0, BORDER, BORDER);
-		this.panelPiece(graphics, right, bottom, 57, 57, BORDER, BORDER);
-		this.panelTiled(graphics, x + BORDER, y, right - x - BORDER, BORDER, 7, 0, 50, BORDER);
-		this.panelTiled(graphics, x + BORDER, bottom, right - x - BORDER, BORDER, 7, 57, 50, BORDER);
-		this.panelTiled(graphics, x, y + BORDER, BORDER, bottom - y - BORDER, 0, 7, BORDER, 50);
-		this.panelTiled(graphics, right, y + BORDER, BORDER, bottom - y - BORDER, 57, 7, BORDER, 50);
-	}
-
-	private void panelPiece(final GuiGraphicsExtractor graphics, final int x, final int y, final int u, final int v, final int width, final int height) {
-		graphics.blit(GuiPipeline.TEXTURED, FRAME_TEXTURE, x, y, u, v, width, height, PANEL_TEXTURE_SIZE, PANEL_TEXTURE_SIZE);
-	}
-
-	/** Fills {@code width x height} with repeats of one panel texture piece (each is uniform along its length, or a repeating brick course). */
-	private void panelTiled(final GuiGraphicsExtractor graphics, final int x, final int y, final int width, final int height, final int u, final int v,
-			final int pieceWidth, final int pieceHeight) {
-		for (int dy = 0; dy < height; dy += pieceHeight) {
-			for (int dx = 0; dx < width; dx += pieceWidth) {
-				this.panelPiece(graphics, x + dx, y + dy, u, v, Math.min(pieceWidth, width - dx), Math.min(pieceHeight, height - dy));
+	private void extractGridAndLava(final GuiGraphicsExtractor graphics) {
+		for (final SlotWidget widget : this.meltWidgets) {
+			if (widget.isVisible()) {
+				graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_SPRITE, widget.getX(), widget.getY(), SLOT_SIZE, SLOT_SIZE);
 			}
 		}
-	}
-
-	/** A sunken trough in vanilla's slot colours around {@code x0..x1, y0..y1}: dark top and left, white bottom and right. */
-	private static void inset(final GuiGraphicsExtractor graphics, final int x0, final int y0, final int x1, final int y1) {
-		graphics.fill(x0 - 1, y0 - 1, x1, y0, SLOT_DARK);
-		graphics.fill(x0 - 1, y0, x0, y1, SLOT_DARK);
-		graphics.fill(x0, y1, x1 + 1, y1 + 1, SLOT_LIGHT);
-		graphics.fill(x1, y0, x1 + 1, y1, SLOT_LIGHT);
-		graphics.fill(x1, y0 - 1, x1 + 1, y0, SLOT_FILL);
-		graphics.fill(x0 - 1, y1, x0, y1 + 1, SLOT_FILL);
-		graphics.fill(x0, y0, x1, y1, SLOT_FILL);
-	}
-
-	/**
-	 * Tiles a liquid sprite over {@code left..right, top..bottom}. Tiles line up with {@code floor} and the left edge, not
-	 * the layer's own bottom, so stacked layers read as one continuous liquid; each piece samples the part of the sprite
-	 * its tile covers.
-	 */
-	private static void tile(final GuiGraphicsExtractor graphics, final TextureAtlasSprite sprite, final int left, final int right, final int top,
-			final int bottom, final int floor) {
-		int y1 = bottom;
-		while (y1 > top) {
-			final int tileTop = floor - ((floor - y1) / TILE + 1) * TILE;
-			final int y0 = Math.max(top, tileTop);
-			final float v0 = sprite.getV((float) (y0 - tileTop) / TILE);
-			final float v1 = sprite.getV((float) (y1 - tileTop) / TILE);
-			for (int x0 = left; x0 < right; x0 += TILE) {
-				final int x1 = Math.min(right, x0 + TILE);
-				graphics.blit(sprite.atlasLocation(), x0, y0, x1, y1, sprite.getU0(), sprite.getU((float) (x1 - x0) / TILE), v0, v1);
-			}
-			y1 = y0;
+		final int knobY = this.maxScroll == 0 ? 0 : (SCROLL.height - KNOB_HEIGHT) * this.scrollRow / this.maxScroll;
+		graphics.blitSprite(GuiPipeline.TEXTURED, this.maxScroll == 0 ? SCROLLER_DISABLED_SPRITE : SCROLLER_SPRITE, this.leftPos + SCROLL.x,
+				this.topPos + SCROLL.y + knobY, SCROLL.width, KNOB_HEIGHT);
+		final int capacity = this.menu.fuelCapacity();
+		if (capacity > 0 && this.menu.fuel() > 0) {
+			final int height = Math.max(1, (int) Math.min(LAVA.height, (long) this.menu.fuel() * LAVA.height / capacity));
+			final int floor = this.topPos + LAVA.y + LAVA.height;
+			this.tile(graphics, this.minecraft.getAtlasManager().get(LAVA_SPRITE), LAVA, floor - height, floor);
 		}
 	}
 
-	@Override
-	protected void extractLabels(final GuiGraphicsExtractor graphics) {
-		super.extractLabels(graphics);
-		if (this.menu.isStructureValid()) {
+	/** Up the tank's left side: an ingot apart with a long one per block in a bloomery, otherwise a long one per interior block and a short one halfway. */
+	private void extractMarks(final GuiGraphicsExtractor graphics) {
+		if (!this.menu.isStructureValid()) {
 			return;
 		}
-		final Component warning = Component.translatable("container.reticula.smelter.incomplete");
-		if (this.furnaceLayout()) {
-			graphics.text(this.font, warning, FLAME_X, 6, WARNING_COLOR, false);
-		} else {
-			graphics.text(this.font, warning, this.imageWidth - 8 - this.font.width(warning), this.titleLabelY, WARNING_COLOR, false);
+		final Area tank = this.tankArea();
+		final int left = this.leftPos + tank.x;
+		final int floor = this.topPos + tank.y + tank.height;
+		final int count = this.furnaceLayout() ? tank.height / INGOT_HEIGHT : 2 * this.menu.interiorHeight();
+		final int perLong = this.furnaceLayout() ? INGOTS_PER_BLOCK : 2;
+		for (int mark = 1; mark < count; mark++) {
+			final int y = floor - Math.round((float) mark * tank.height / count);
+			graphics.fill(left, y, left + (mark % perLong == 0 ? LONG_MARK_LENGTH : MARK_LENGTH), y + 1, MARK_COLOR);
 		}
 	}
 
-	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics) {
-		super.extractRenderState(graphics);
-		final int mouseX = graphics.mouseX();
-		final int mouseY = graphics.mouseY();
-		if (!this.furnaceLayout() && this.inFuelGauge(mouseX, mouseY)) {
-			graphics.setTooltipForNextFrame(this.font, Component.translatable("container.reticula.smelter.fuel", this.menu.fuel(),
-					this.menu.fuelCapacity()), mouseX, mouseY);
-			return;
-		}
-		if (!this.inGauge(mouseX, mouseY)) {
-			return;
-		}
-		final Segment hovered = this.segmentAt(mouseY);
-		if (hovered == null) {
-			final Component capacity = Component.translatable("container.reticula.smelter.capacity",
-					amountText(this.menu.capacity(), MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget"));
-			if (this.furnaceLayout() || this.menu.interiorHeight() == 0) {
-				graphics.setTooltipForNextFrame(this.font, capacity, mouseX, mouseY);
+	private void extractList(final GuiGraphicsExtractor graphics) {
+		final Area list = this.listArea();
+		final List<MoltenMetal> metals = this.metals();
+		this.listScroll = Math.clamp(this.listScroll, 0, Math.max(0, metals.size() - this.visibleMetals()));
+		final int hovered = this.rowAt(graphics.mouseX(), graphics.mouseY());
+		for (int i = this.listScroll; i < metals.size() && i < this.listScroll + this.visibleMetals(); i++) {
+			final MoltenMetal metal = metals.get(i);
+			final int x = this.leftPos + list.x;
+			final int y = this.rowTop(i);
+			graphics.blitSprite(GuiPipeline.TEXTURED, i == 0 ? METAL_NEXT_SPRITE : i == hovered ? METAL_HIGHLIGHTED_SPRITE : METAL_SPRITE, x, y, list.width, ROW_HEIGHT);
+			final ItemStack icon = this.icon(metal);
+			if (icon.isEmpty()) {
+				final TextureAtlasSprite sprite = this.minecraft.getAtlasManager().get(MoltenGeometry.spriteId(metal));
+				graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x + 2, y + 3, 12, 12);
 			} else {
-				graphics.setTooltipForNextFrame(this.font, List.of(capacity, Component.translatable("container.reticula.smelter.interior",
-						this.menu.interiorAcross(), this.menu.interiorDepth(), this.menu.interiorHeight()).withStyle(ChatFormatting.GRAY)), Optional.empty(),
-						mouseX, mouseY);
+				graphics.fakeItem(icon, x, y + 1);
 			}
-			return;
+			final String amount = shortAmount(metal, this.menu.amount(metal));
+			graphics.text(this.font, amount, x + list.width - 2 - this.font.width(amount), y + 5, i == 0 ? 0xFFFFFFFF : TEXT_COLOR, i == 0);
 		}
-		final int amount = this.menu.amount(hovered.metal);
-		final Component held = hovered.metal == MoltenMetal.GLASS
-				? amountText(amount, MoltenMetal.GLASS_BLOCK, "glass_block", MoltenMetal.GLASS_PANE, "pane")
-				: amountText(amount, MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget");
-		graphics.setTooltipForNextFrame(this.font, Component.translatable("container.reticula.smelter.metal", hovered.metal.displayName(), held), mouseX,
-				mouseY);
+	}
+
+	/** The metal's ingot, found through the common tags so other mods' metals have one too; empty if there is none. */
+	private ItemStack icon(final MoltenMetal metal) {
+		return this.icons.computeIfAbsent(metal, key -> {
+			if (key == MoltenMetal.GLASS) {
+				return new ItemStack(Items.GLASS);
+			}
+			if (key == MoltenMetal.DEBRIS) {
+				return new ItemStack(Items.NETHERITE_SCRAP);
+			}
+			final TagKey<Item> ingots = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "ingots/" + key.getName()));
+			for (final Holder<Item> item : BuiltInRegistries.ITEM.getTagOrEmpty(ingots)) {
+				return new ItemStack(item);
+			}
+			return ItemStack.EMPTY;
+		});
 	}
 
 	/**
-	 * "91 ingots, 6 nuggets": as many of the big unit as fit, then the rest in the small one, leaving out whichever is zero.
-	 * Glass can be left part way through a pane by stopping a pour; that rest is shown in mB.
+	 * For a list button, which is narrow: "91+6" is 91 ingots and 6 nuggets (blocks and panes for glass), just "91" if
+	 * there are none left over. The tooltip spells it out. From a thousand ingots up there's only room for the ingots.
+	 */
+	private static String shortAmount(final MoltenMetal metal, final int amount) {
+		final boolean glass = metal == MoltenMetal.GLASS;
+		final int big = glass ? MoltenMetal.GLASS_BLOCK : MoltenMetal.INGOT;
+		final int whole = amount / big;
+		final int rest = amount % big / (glass ? MoltenMetal.GLASS_PANE : MoltenMetal.NUGGET);
+		return rest == 0 || whole >= 1000 ? Integer.toString(whole) : whole + "+" + rest;
+	}
+
+	/** "91 ingots, 6 nuggets", or blocks and panes for glass. */
+	private static Component heldText(final MoltenMetal metal, final int amount) {
+		return metal == MoltenMetal.GLASS ? amountText(amount, MoltenMetal.GLASS_BLOCK, "glass_block", MoltenMetal.GLASS_PANE, "pane")
+				: amountText(amount, MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget");
+	}
+
+	/**
+	 * As many of the big unit as fit, then the rest in the small one, leaving out whichever is zero. Glass can be left part
+	 * way through a pane by stopping a pour; that rest is shown in mB.
 	 */
 	private static Component amountText(final int amount, final int bigSize, final String big, final int smallSize, final String small) {
 		final List<Component> parts = new ArrayList<>();
@@ -450,16 +367,87 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 		}
 	}
 
+	/**
+	 * Tiles a liquid sprite over {@code top..bottom} of {@code area}. Tiles line up with the area's floor, not the layer's own
+	 * bottom, so stacked layers read as one continuous liquid; each piece samples the part of the sprite its tile covers.
+	 */
+	private void tile(final GuiGraphicsExtractor graphics, final TextureAtlasSprite sprite, final Area area, final int top, final int bottom) {
+		final int left = this.leftPos + area.x;
+		final int right = left + area.width;
+		final int floor = this.topPos + area.y + area.height;
+		int y1 = bottom;
+		while (y1 > top) {
+			final int tileTop = floor - ((floor - y1) / TILE + 1) * TILE;
+			final int y0 = Math.max(top, tileTop);
+			final float v0 = sprite.getV((float) (y0 - tileTop) / TILE);
+			final float v1 = sprite.getV((float) (y1 - tileTop) / TILE);
+			for (int x0 = left; x0 < right; x0 += TILE) {
+				final int x1 = Math.min(right, x0 + TILE);
+				graphics.blit(sprite.atlasLocation(), x0, y0, x1, y1, sprite.getU0(), sprite.getU((float) (x1 - x0) / TILE), v0, v1);
+			}
+			y1 = y0;
+		}
+	}
+
+	@Override
+	protected void extractLabels(final GuiGraphicsExtractor graphics) {
+		super.extractLabels(graphics);
+		if (!this.furnaceLayout() && !this.menu.isStructureValid()) {
+			final Component warning = Component.translatable("container.reticula.smelter.incomplete");
+			graphics.text(this.font, warning, this.imageWidth - 8 - this.font.width(warning), this.titleLabelY, WARNING_COLOR, false);
+		}
+	}
+
+	@Override
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		if (!this.menu.getCarried().isEmpty()) {
+			return;
+		}
+		final List<Component> tooltip = this.tooltipAt(graphics.mouseX(), graphics.mouseY());
+		if (!tooltip.isEmpty()) {
+			graphics.setTooltipForNextFrame(this.font, tooltip, Optional.empty(), graphics.mouseX(), graphics.mouseY());
+		}
+	}
+
+	private List<Component> tooltipAt(final double mouseX, final double mouseY) {
+		if (this.furnaceLayout()) {
+			if (!this.menu.isStructureValid() && this.isHovering(ARROW_X, ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT, mouseX, mouseY)) {
+				return List.of(Component.translatable("container.reticula.smelter.incomplete"));
+			}
+		} else if (this.over(LAVA, mouseX, mouseY)) {
+			final Component lava = Component.translatable("container.reticula.smelter.fuel", this.menu.fuel(), this.menu.fuelCapacity());
+			// JEI opens its melting page from here (see ReticulaJeiPlugin); its own tooltip would cover this one.
+			return FabricLoader.getInstance().isModLoaded("jei")
+					? List.of(lava, Component.translatable("container.reticula.smelter.recipes").withStyle(ChatFormatting.GRAY)) : List.of(lava);
+		}
+		final MoltenMetal metal = this.metalAt(mouseX, mouseY);
+		if (metal != null) {
+			final int amount = this.menu.amount(metal);
+			return List.of(Component.translatable("container.reticula.smelter.metal", metal.displayName(), heldText(metal, amount)),
+					Component.translatable("container.reticula.smelter." + (this.menu.order(metal) == 0 ? "pours_next" : "pour_first"))
+							.withStyle(ChatFormatting.GRAY));
+		}
+		if (!this.over(this.tankArea(), mouseX, mouseY)) {
+			return List.of();
+		}
+		final Component capacity = Component.translatable("container.reticula.smelter.capacity",
+				amountText(this.menu.capacity(), MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget"));
+		return this.furnaceLayout() || this.menu.interiorHeight() == 0 ? List.of(capacity)
+				: List.of(capacity, Component.translatable("container.reticula.smelter.interior", this.menu.interiorAcross(), this.menu.interiorDepth(),
+						this.menu.interiorHeight()).withStyle(ChatFormatting.GRAY));
+	}
+
 	@Override
 	public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
-		if (event.isLeftMouse() && this.inScrollBar(event.x(), event.y())) {
+		if (event.isLeftMouse() && !this.furnaceLayout() && this.maxScroll > 0 && this.over(SCROLL, event.x(), event.y())) {
 			this.scrolling = true;
 			this.scrollTo(event.y());
 			return true;
 		}
-		final Segment clicked = this.inGauge(event.x(), event.y()) ? this.segmentAt(event.y()) : null;
-		if (clicked != null && this.menu.clickMenuButton(this.minecraft.player, clicked.metal.index())) {
-			this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, clicked.metal.index());
+		final MoltenMetal clicked = this.metalAt(event.x(), event.y());
+		if (clicked != null && this.menu.clickMenuButton(this.minecraft.player, clicked.index())) {
+			this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, clicked.index());
 			this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
 			return true;
 		}
@@ -486,9 +474,15 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 
 	@Override
 	public boolean mouseScrolled(final double x, final double y, final double scrollX, final double scrollY) {
-		if (this.maxScroll > 0 && this.inGrid(x, y) && scrollY != 0) {
-			this.scrollRow = Math.clamp(this.scrollRow - (int) Math.signum(scrollY), 0, this.maxScroll);
+		final int step = (int) Math.signum(scrollY);
+		if (step != 0 && !this.furnaceLayout() && this.maxScroll > 0 && (this.over(GRID, x, y) || this.over(SCROLL, x, y))) {
+			this.scrollRow = Math.clamp(this.scrollRow - step, 0, this.maxScroll);
 			this.layout();
+			return true;
+		}
+		// The list grows upwards, so scrolling up shows the metals above; extractList keeps it in range.
+		if (step != 0 && this.over(this.listArea(), x, y)) {
+			this.listScroll = Math.clamp(this.listScroll + step, 0, Math.max(0, this.metals().size() - this.visibleMetals()));
 			return true;
 		}
 		return super.mouseScrolled(x, y, scrollX, scrollY);
@@ -496,62 +490,59 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 
 	/** The knob's centre follows the mouse along the scroll bar, snapping to rows. */
 	private void scrollTo(final double mouseY) {
-		final int top = this.topPos + GRID_Y;
-		final float scroll = Math.clamp(((float) mouseY - top - KNOB_HEIGHT / 2.0F) / (GRID_HEIGHT - KNOB_HEIGHT), 0.0F, 1.0F);
+		final float scroll = Math.clamp(((float) mouseY - this.topPos - SCROLL.y - KNOB_HEIGHT / 2.0F) / (SCROLL.height - KNOB_HEIGHT), 0.0F, 1.0F);
 		this.scrollRow = Math.round(scroll * this.maxScroll);
 		this.layout();
 	}
 
-	/** The grid area and its scroll bar, where the wheel scrolls. */
-	private boolean inGrid(final double mouseX, final double mouseY) {
-		final int left = this.leftPos + GRID_X;
-		final int top = this.topPos + GRID_Y;
-		return !this.furnaceLayout() && mouseX >= left && mouseX < this.leftPos + SCROLL_X + SCROLL_WIDTH && mouseY >= top && mouseY < top + GRID_HEIGHT;
+	private boolean over(final Area area, final double mouseX, final double mouseY) {
+		final double x = mouseX - this.leftPos - area.x;
+		final double y = mouseY - this.topPos - area.y;
+		return x >= 0 && x < area.width && y >= 0 && y < area.height;
 	}
 
-	private boolean inScrollBar(final double mouseX, final double mouseY) {
-		final int left = this.leftPos + SCROLL_X;
-		final int top = this.topPos + GRID_Y;
-		return !this.furnaceLayout() && this.maxScroll > 0 && mouseX >= left && mouseX < left + SCROLL_WIDTH && mouseY >= top && mouseY < top + GRID_HEIGHT;
+	private int visibleMetals() {
+		return this.listArea().height / ROW_HEIGHT;
 	}
 
-	private boolean inFuelGauge(final double mouseX, final double mouseY) {
-		final int left = this.leftPos + FUEL_X;
-		final int top = this.topPos + GRID_Y;
-		return mouseX >= left && mouseX < left + FUEL_WIDTH && mouseY >= top && mouseY < top + GRID_HEIGHT;
+	/** The screen position of the list row for the metal at {@code index} in pour order; row 0 sits on the list's floor. */
+	private int rowTop(final int index) {
+		final Area list = this.listArea();
+		return this.topPos + list.y + list.height - (index - this.listScroll + 1) * ROW_HEIGHT;
 	}
 
-	private int gaugeLeft() {
-		return this.leftPos + (this.furnaceLayout() ? FURNACE_GAUGE_X : TANK_X);
+	/** The index in {@link #metals} of the list row under the mouse, or -1. */
+	private int rowAt(final double mouseX, final double mouseY) {
+		if (!this.over(this.listArea(), mouseX, mouseY)) {
+			return -1;
+		}
+		for (int i = this.listScroll; i < Math.min(this.metals().size(), this.listScroll + this.visibleMetals()); i++) {
+			final int top = this.rowTop(i);
+			if (mouseY >= top && mouseY < top + ROW_HEIGHT) {
+				return i;
+			}
+		}
+		return -1;
 	}
 
-	private int gaugeRight() {
-		return this.gaugeLeft() + (this.furnaceLayout() ? FURNACE_GAUGE_WIDTH : TANK_WIDTH);
-	}
-
-	private int gaugeTop() {
-		return this.topPos + (this.furnaceLayout() ? FURNACE_GAUGE_Y : GRID_Y);
-	}
-
-	private int gaugeBottom() {
-		return this.gaugeTop() + (this.furnaceLayout() ? FURNACE_GAUGE_HEIGHT : GRID_HEIGHT);
-	}
-
-	private boolean inGauge(final double mouseX, final double mouseY) {
-		return mouseX >= this.gaugeLeft() && mouseX < this.gaugeRight() && mouseY >= this.gaugeTop() && mouseY < this.gaugeBottom();
-	}
-
-	private @Nullable Segment segmentAt(final double mouseY) {
-		for (final Segment segment : this.segments()) {
-			if (mouseY >= segment.top && mouseY < segment.bottom) {
-				return segment;
+	/** The metal under the mouse, in the list or in the tank. */
+	private @Nullable MoltenMetal metalAt(final double mouseX, final double mouseY) {
+		final int row = this.rowAt(mouseX, mouseY);
+		if (row >= 0) {
+			return this.metals().get(row);
+		}
+		if (this.over(this.tankArea(), mouseX, mouseY)) {
+			for (final Segment segment : this.segments()) {
+				if (mouseY >= segment.top && mouseY < segment.bottom) {
+					return segment.metal;
+				}
 			}
 		}
 		return null;
 	}
 
-	/** Gauge layers in pour order from the floor up, each at least 2 px tall so a sliver of metal stays clickable. */
-	private List<Segment> segments() {
+	/** What's in the tank, in pour order. */
+	private List<MoltenMetal> metals() {
 		final List<MoltenMetal> present = new ArrayList<>();
 		for (final MoltenMetal metal : MoltenMetal.all()) {
 			if (this.menu.order(metal) >= 0 && this.menu.amount(metal) > 0) {
@@ -559,13 +550,19 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 			}
 		}
 		present.sort(Comparator.comparingInt(this.menu::order));
+		return present;
+	}
+
+	/** Tank layers in pour order from the floor up, each at least 2 px tall so a sliver of metal stays clickable. */
+	private List<Segment> segments() {
+		final Area tank = this.tankArea();
+		final int ceiling = this.topPos + tank.y;
 		final List<Segment> segments = new ArrayList<>();
 		final int capacity = Math.max(1, this.menu.capacity());
-		final int gaugeHeight = this.gaugeBottom() - this.gaugeTop();
-		int bottom = this.gaugeBottom();
-		for (final MoltenMetal metal : present) {
-			final int height = Math.max(2, (int) ((long) this.menu.amount(metal) * gaugeHeight / capacity));
-			final int top = Math.max(this.gaugeTop(), bottom - height);
+		int bottom = ceiling + tank.height;
+		for (final MoltenMetal metal : this.metals()) {
+			final int height = Math.max(2, (int) ((long) this.menu.amount(metal) * tank.height / capacity));
+			final int top = Math.max(ceiling, bottom - height);
 			if (top < bottom) {
 				segments.add(new Segment(metal, top, bottom));
 			}
@@ -574,19 +571,75 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 		return segments;
 	}
 
+	/** Relative to the screen's corner. */
+	private record Area(int x, int y, int width, int height) {
+	}
+
 	private record Segment(MoltenMetal metal, int top, int bottom) {
 	}
 
-	/** A melt slot's widget in the grid, placed by {@link #layout} instead of from its slot's position. */
+	/** A melt slot, placed by {@link #layout}, with its melting bar or badge drawn over the item. */
 	private final class MeltSlotWidget extends SlotWidget {
 		MeltSlotWidget(final Slot slot) {
-			super(slot, SmelterScreen.this.minecraft, SmelterMenu.TANK_SCREEN_WIDTH, 0, 0, SlotWidget.defaultTooltip(SmelterScreen.this.minecraft));
-			this.setVisible(false);
+			super(slot, SmelterScreen.this.minecraft, SmelterScreen.this.imageWidth, 0, 0, SlotWidget.defaultTooltip(SmelterScreen.this.minecraft));
+			this.setVisible(SmelterScreen.this.furnaceLayout());
 		}
 
 		/** Stays where {@link #layout} put it; vanilla would move it to its slot's position. */
 		@Override
 		public void updateX(final int leftPos) {
+		}
+
+		@Override
+		protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
+			super.extractWidgetRenderState(graphics);
+			if (!this.slot().hasItem()) {
+				return;
+			}
+			final int x = this.getX() + 1;
+			final int y = this.getY() + 1;
+			final int step = SmelterScreen.this.menu.progressStep(this.slot().index);
+			final Identifier badge = switch (step) {
+				case SmelterControlBlockEntity.STATUS_NO_SPACE -> NO_ROOM_SPRITE;
+				case SmelterControlBlockEntity.STATUS_NO_HEAT -> NO_HEAT_SPRITE;
+				case SmelterControlBlockEntity.STATUS_UNMELTABLE -> CANT_MELT_SPRITE;
+				default -> null;
+			};
+			if (badge != null) {
+				graphics.blitSprite(GuiPipeline.TEXTURED, badge, x + 16 - BADGE_SIZE, y, BADGE_SIZE, BADGE_SIZE);
+			} else if (step > 0) {
+				final int width = Math.max(1, Math.round((float) step * BAR_WIDTH / SmelterControlBlockEntity.PROGRESS_STEPS));
+				graphics.fill(x + 2, y + 13, x + 2 + BAR_WIDTH, y + 15, 0xFF000000);
+				graphics.fill(x + 2, y + 13, x + 2 + width, y + 14, BAR_RAMP[step - 1]);
+			}
+		}
+
+		/** The item's own tooltip, with the reason it isn't melting under its name. */
+		@Override
+		protected void extractTooltipForNextRenderPass(final GuiGraphicsExtractor graphics) {
+			final Component reason = this.stallReason();
+			if (reason == null || !this.isHovered() || !SmelterScreen.this.menu.getCarried().isEmpty()) {
+				super.extractTooltipForNextRenderPass(graphics);
+				return;
+			}
+			final ItemStack stack = this.slot().getItem();
+			final List<Component> lines = new ArrayList<>(getTooltipFromItem(this.minecraft, stack));
+			lines.add(Math.min(1, lines.size()), reason);
+			graphics.setTooltipForNextFrame(SmelterScreen.this.font, lines, stack.getTooltipImage(), graphics.mouseX(), graphics.mouseY());
+		}
+
+		private @Nullable Component stallReason() {
+			if (!this.slot().hasItem()) {
+				return null;
+			}
+			final String reason = switch (SmelterScreen.this.menu.progressStep(this.slot().index)) {
+				case SmelterControlBlockEntity.STATUS_NO_SPACE -> "no_room";
+				case SmelterControlBlockEntity.STATUS_NO_HEAT -> SmelterScreen.this.menu.fuel() > 0 ? "too_hot" : "no_fuel";
+				case SmelterControlBlockEntity.STATUS_UNMELTABLE ->
+					this.slot().getItem().is(SmelterControlBlockEntity.STEEL_CARBURIZERS) ? "needs_iron" : "cant_melt";
+				default -> null;
+			};
+			return reason == null ? null : Component.translatable("container.reticula.smelter." + reason).withStyle(ChatFormatting.RED);
 		}
 	}
 }

@@ -4,7 +4,7 @@
   "experience": 1.0,
   "ingredients": [
     "minecraft:apple",
-    "minecraft:sweet_berries",
+    "#reticula:berries",
     "minecraft:melon_slice"
   ],
   "result": {

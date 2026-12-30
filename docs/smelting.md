@@ -8,19 +8,21 @@ in the heater (one slot, usable standalone); the control block's fuel slot deleg
 furnace: lit only when there's something to melt, then burns down regardless; the control block is lit while the heater is.
 Bloomery control blocks and heaters use vanilla `bricks`/`mud_bricks` on every face but the front. Bloomery drains
 (`SmelterDrainBlock`) face like a furnace: small outlet `*_drain_front` toward the placer (the faucet side), large inlet
-`*_drain_back` behind it, brick on the other faces; the facing is cosmetic (the structure check ignores it). Cinder copies every fireclay smelter face exactly (cinder bricks, steel for copper; `dev_textures/cinder_*/gen.py` read the fireclay layouts): its controller, drain, tank (own hand-written model, same elements) and sides/top of plain cinder bricks. The fireclay drain is the same `SmelterDrainBlock` but shows `fireclay_drain_front` (copper pipe collar) on all five non-back faces and `fireclay_drain_back` (copper funnel) inward. The fireclay fuel tank has see-through windows recessed 1 px (hand-written `models/block/fireclay_fuel_tank.json`: a cube whose `fireclay_fuel_tank.png` sides have the window cut out, copper reveal walls sampled from that texture's frame, and `fireclay_fuel_tank_glass` (glints only) set 1 px in; transparent pixels make 26.4 pick the cutout layer itself; the block is `noOcclusion`, ends are plain fireclay bricks): `SmelterTankRenderer` draws vanilla `lava_still` inside, its top rising over the window's 3-13 px with the synced lava amount. Its screen is `smelter_heater.png`, built by `blockbench/smelter_heater_gui.py` from `brick_furnace.png`.
-A bloomery always has 3 melt slots + its fuel slot (furnace-layout screen from `brick_furnace.png`) and holds at most 1620 mB
+`*_drain_back` behind it, brick on the other faces; the facing is cosmetic (the structure check ignores it). Cinder copies every fireclay smelter face exactly (cinder bricks, steel for copper; `dev_textures/cinder_*/gen.py` read the fireclay layouts): its controller, drain, tank (own hand-written model, same elements) and sides/top of plain cinder bricks. The fireclay drain is the same `SmelterDrainBlock` but shows `fireclay_drain_front` (copper pipe collar) on all five non-back faces and `fireclay_drain_back` (copper funnel) inward. The fireclay fuel tank has see-through windows recessed 1 px (hand-written `models/block/fireclay_fuel_tank.json`: a cube whose `fireclay_fuel_tank.png` sides have the window cut out, copper reveal walls sampled from that texture's frame, and `fireclay_fuel_tank_glass` (glints only) set 1 px in; transparent pixels make 26.4 pick the cutout layer itself; the block is `noOcclusion`, ends are plain fireclay bricks): `SmelterTankRenderer` draws vanilla `lava_still` inside, its top rising over the window's 3-13 px with the synced lava amount.
+A bloomery always has 3 melt slots + its fuel slot and holds at most 1620 mB
 (2 blocks, `SmelterTier.maxCapacity`). Fireclay/cinder copy Tinkers' smeltery: one melt slot per interior block (container sized
 for the tier's biggest interior, `SmelterTier.maxMeltSlots`, then a lava bucket slot and an empty bucket slot; only the first
 `slotCount` = interior volume at the last complete scan take items and melt). Hard rule: no interior is wider than 7x7
-(`SmelterTier.MAX_INTERIOR_WIDTH`, checked in the enum constructor). Their screen is one 176x220 GUI, left to right: melt slots 3 to a row
-(each the bloomery's slot + bar trough on its right, blitted from `brick_furnace.png` at 32,16, 23x18), 6 rows visible; the
-scroll bar flush against the last column's trough; the molten tank (32 px = two molten textures wide, as tall as the grid); the
-lava bucket slot over its empty-bucket slot with the flame above; the lava fuel gauge on the far right. Bars use the bloomery's
-ramp; full blue/red/grey = no heat / no space / unmeltable (sync value 0 idle, 1-12 melting, 13-15 those). Interior size + lit
-state are synced in the menu data (tank tooltip shows the size). The plain frame and scroll bar come from Tinkers' MIT
-`generic.png` in `textures/gui/container/tinkers/` (test-only; replace before release); no brick frames (user's call).
-A lava bucket in the bucket slot is poured into the first fuel tank with 1000 mB room.
+(`SmelterTier.MAX_INTERIOR_WIDTH`, checked in the enum constructor). A lava bucket in the bucket slot is poured into the first fuel tank with 1000 mB room.
+
+**Screens** (2026-12-29, `SmelterScreen`, `SmelterHeaterScreen`). Backgrounds and sprites come from `dev_textures/smelter_gui_v2/gen.py` (don't hand-edit): plain vanilla
+frame, no brick frames and no flame on the tank tiers (user's calls). All tiers show the molten metal in a tank and, beside it, in a list of buttons (ingot + amount,
+from `#c:ingots/<metal>`, or the molten texture if there is none) stacked from the bottom in pour order: the lowest, pressed in, pours next; clicking a row or a layer
+moves that metal to the bottom. Melting items get a durability-style bar, stuck ones a badge (no heat / no room / can't melt; sync value 0 idle, 1-12 melting, 13-15 those)
+with the reason in the tooltip. Bloomery: 176x168, furnace layout, tank mark = 1 ingot = 3 px, arrow with vanilla's red X while the structure is incomplete. Heater:
+176x150. Fireclay/cinder: 230x220, left to right the lava gauge between the lava bucket slot and its empty-bucket slot, melt slots 4 to a row with 6 rows in view, the
+tank (a long mark per interior block of height) and the list. Interior size + lit state are synced in the menu data. JEI opens from the bloomery's arrow and the lava gauge.
+
 Placed molten metal (`MoltenMetalFluid`, a `LavaFluid`) spreads only 2 blocks from a source on flat ground in every dimension (`getDropOff` 3, slope distance 2).
 Molten metal inside a smelter is never a real fluid: the control block keeps amounts in its `MoltenTank`,
 `SmelterRenderer` draws the per-metal layers, and the control block fills the interior up to the same surface with the
