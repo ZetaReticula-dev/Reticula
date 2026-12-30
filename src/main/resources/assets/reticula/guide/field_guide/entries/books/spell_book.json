@@ -1,0 +1,12 @@
+{
+  "name": "guide.reticula.field.spell_book.title",
+  "icon": "reticula:spell_book",
+  "sort": 4,
+  "pages": [
+    {
+      "type": "recipe",
+      "recipe": "reticula:spell_book",
+      "text": "guide.reticula.field.spell_book.text"
+    }
+  ]
+}
