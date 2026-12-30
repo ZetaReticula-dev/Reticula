@@ -24,7 +24,8 @@ import usa.reticula.blocks.ReticulaBlockEntities;
  * every tick re-checks that it still does. {@link #pouring} is synced so the renderer can draw the stream.
  */
 public class FaucetBlockEntity extends BlockEntity {
-	public static final int RATE = 9;
+	/** One nugget, so stopping a pour at any moment leaves only whole nuggets behind. */
+	public static final int RATE = MoltenMetal.NUGGET;
 	private static final int SEARCH_HORIZONTAL = 9;
 	private static final int SEARCH_VERTICAL = 10;
 

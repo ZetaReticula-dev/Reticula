@@ -83,13 +83,17 @@ record ChannelPour(List<CastingChannelBlockEntity> channels, Map<CastingBlockEnt
 		if (open.isEmpty() && tooBig != null) {
 			open.put(tooBig, tooBig.space(metal));
 		}
+		// Shared out in whole nuggets. There may be fewer nuggets a tick than castings, so the ones with the most left to
+		// fill are served first, which takes turns between them.
+		final List<Map.Entry<CastingBlockEntity, Integer>> neediest = new ArrayList<>(open.entrySet());
+		neediest.sort(Map.Entry.comparingByValue(Comparator.reverseOrder()));
 		final Map<CastingBlockEntity, Integer> shares = new LinkedHashMap<>();
-		int left = Math.min(rate, available);
-		int waiting = open.size();
-		for (final Map.Entry<CastingBlockEntity, Integer> entry : open.entrySet()) {
-			final int share = Math.min(entry.getValue(), Math.ceilDiv(left, waiting));
+		int left = Math.min(rate, available) / MoltenMetal.NUGGET;
+		int waiting = neediest.size();
+		for (final Map.Entry<CastingBlockEntity, Integer> entry : neediest) {
+			final int share = Math.min(entry.getValue() / MoltenMetal.NUGGET, Math.ceilDiv(left, waiting));
 			if (share > 0) {
-				shares.put(entry.getKey(), share);
+				shares.put(entry.getKey(), share * MoltenMetal.NUGGET);
 			}
 			left -= share;
 			waiting--;

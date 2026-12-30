@@ -35,7 +35,7 @@ public record MeltingRecipe(Ingredient ingredient, MoltenMetal metal, int amount
 	public static final MapCodec<MeltingRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Ingredient.CODEC.fieldOf("ingredient").forGetter(MeltingRecipe::ingredient),
 			MoltenMetal.CODEC.fieldOf("metal").forGetter(MeltingRecipe::metal),
-			Codec.intRange(1, Integer.MAX_VALUE).fieldOf("amount").forGetter(MeltingRecipe::amount),
+			MoltenMetal.AMOUNT_CODEC.fieldOf("amount").forGetter(MeltingRecipe::amount),
 			Codec.BOOL.optionalFieldOf("ore", false).forGetter(MeltingRecipe::ore),
 			Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("time").forGetter(recipe -> Optional.of(recipe.time()))
 	).apply(i, (ingredient, metal, amount, ore, time) -> new MeltingRecipe(ingredient, metal, amount, ore, time.orElseGet(() -> defaultTime(metal, amount)))));

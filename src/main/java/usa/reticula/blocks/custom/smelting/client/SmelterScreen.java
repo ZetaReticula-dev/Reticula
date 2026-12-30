@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
@@ -402,7 +403,8 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 		}
 		final Segment hovered = this.segmentAt(mouseY);
 		if (hovered == null) {
-			final Component capacity = Component.translatable("container.reticula.smelter.capacity", this.menu.capacity());
+			final Component capacity = Component.translatable("container.reticula.smelter.capacity",
+					amountText(this.menu.capacity(), MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget"));
 			if (this.furnaceLayout() || this.menu.interiorHeight() == 0) {
 				graphics.setTooltipForNextFrame(this.font, capacity, mouseX, mouseY);
 			} else {
@@ -413,9 +415,39 @@ public class SmelterScreen extends AbstractContainerScreen<SmelterMenu> {
 			return;
 		}
 		final int amount = this.menu.amount(hovered.metal);
-		final boolean glass = hovered.metal == MoltenMetal.GLASS;
-		graphics.setTooltipForNextFrame(this.font, Component.translatable("container.reticula.smelter." + (glass ? "glass" : "metal"),
-				hovered.metal.displayName(), amount, String.format("%.1f", amount / (float) (glass ? MoltenMetal.GLASS_BLOCK : MoltenMetal.INGOT))), mouseX, mouseY);
+		final Component held = hovered.metal == MoltenMetal.GLASS
+				? amountText(amount, MoltenMetal.GLASS_BLOCK, "glass_block", MoltenMetal.GLASS_PANE, "pane")
+				: amountText(amount, MoltenMetal.INGOT, "ingot", MoltenMetal.NUGGET, "nugget");
+		graphics.setTooltipForNextFrame(this.font, Component.translatable("container.reticula.smelter.metal", hovered.metal.displayName(), held), mouseX,
+				mouseY);
+	}
+
+	/**
+	 * "91 ingots, 6 nuggets": as many of the big unit as fit, then the rest in the small one, leaving out whichever is zero.
+	 * Glass can be left part way through a pane by stopping a pour; that rest is shown in mB.
+	 */
+	private static Component amountText(final int amount, final int bigSize, final String big, final int smallSize, final String small) {
+		final List<Component> parts = new ArrayList<>();
+		addCount(parts, amount / bigSize, big);
+		addCount(parts, amount % bigSize / smallSize, small);
+		final int rest = amount % bigSize % smallSize;
+		if (rest > 0) {
+			parts.add(Component.translatable("container.reticula.smelter.amount.mb", rest));
+		}
+		if (parts.isEmpty()) {
+			return Component.translatable("container.reticula.smelter.amount." + big + "s", 0);
+		}
+		final MutableComponent text = parts.getFirst().copy();
+		for (int i = 1; i < parts.size(); i++) {
+			text.append(", ").append(parts.get(i));
+		}
+		return text;
+	}
+
+	private static void addCount(final List<Component> parts, final int count, final String unit) {
+		if (count > 0) {
+			parts.add(Component.translatable("container.reticula.smelter.amount." + unit + (count == 1 ? "" : "s"), count));
+		}
 	}
 
 	@Override

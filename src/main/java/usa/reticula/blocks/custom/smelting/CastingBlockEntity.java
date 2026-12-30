@@ -271,6 +271,11 @@ public class CastingBlockEntity extends BlockEntity {
 		this.required = input.getIntOr("Required", 0);
 		this.cooling = input.getIntOr("Cooling", 0);
 		this.coolingTime = input.getIntOr("CoolingTime", CastingTableRecipe.DEFAULT_COOLING_TIME);
+		// A pour saved part way through a nugget is rounded up to it; if that fills the cast, it starts cooling.
+		this.amount = Math.min(MoltenMetal.wholeNuggets(this.amount), this.required);
+		if (this.metal != null && this.amount >= this.required && this.cooling <= 0) {
+			this.cooling = Math.max(1, this.coolingTime);
+		}
 	}
 
 	@Override
