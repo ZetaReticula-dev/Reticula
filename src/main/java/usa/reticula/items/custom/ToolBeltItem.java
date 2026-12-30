@@ -61,7 +61,7 @@ public class ToolBeltItem extends Item {
 		if (player instanceof final ServerPlayer serverPlayer) {
 			player.awardStat(Stats.ITEM_USED.get(this));
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_LEATHER, player.getSoundSource(), 1.0F, 1.0F);
-			ToolBeltLessons.remind(serverPlayer);
+			ToolBeltLessons.equipped(serverPlayer);
 		}
 		return InteractionResult.SUCCESS.heldItemTransformedTo(toHand);
 	}
