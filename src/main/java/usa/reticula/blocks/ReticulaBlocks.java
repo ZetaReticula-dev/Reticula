@@ -559,6 +559,7 @@ public class ReticulaBlocks {
 	public static final Block TERMITE_NEST;
 	public static final Block CHEWED_LOG;
 	public static final Block SEASHELLS;
+	public static final Block CRAB_EGGS;
 	public static final Block PINECONES;
 	public static final Block CORE_BURNER;
 	public static final Block TOOL_BENCH;
@@ -1859,6 +1860,9 @@ public class ReticulaBlocks {
 		TERMITE_NEST = registerBlock("termite_nest", TermiteNestBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT)
 				.strength(1.5F).randomTicks().pushReaction(PushReaction.IMMOVEABLE));
 		CHEWED_LOG = registerBlock("chewed_log", RotatedPillarBlock::new, BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_LOG).strength(1.0F));
+		CRAB_EGGS = registerBlock("crab_eggs", CrabEggBlock::new, BlockBehaviour.Properties.of()
+				.mapColor(MapColor.COLOR_ORANGE).forceSolidOn().strength(0.5F).sound(BlockSoundSets.METAL).randomTicks().noOcclusion()
+				.pushReaction(PushReaction.POPPED));
 		SEASHELLS = registerBlock("seashells", properties -> new GroundClutterBlock(properties, Block.column(12.0, 0.0, 1.0), 1.0F / 16.0F), BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
 				.noCollision().instabreak().sound(BlockSoundSets.BONE_BLOCK).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED));
 		PINECONES = registerBlock("pinecones", properties -> new GroundClutterBlock(properties, Block.column(12.0, 0.0, 2.0)), BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL)

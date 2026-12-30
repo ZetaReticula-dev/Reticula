@@ -1128,6 +1128,7 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.GLOW_SQUID_BUCKET);
 			output.accept(ReticulaItems.SEASHELL);
 			output.accept(ReticulaItems.CRAB_CLAW);
+			output.accept(ReticulaItems.CRAB_EGGS);
 		});
 	}
 

@@ -816,6 +816,7 @@ public final class ReticulaItems {
 	public static final Item BLACKBERRIES;
 	public static final Item SEASHELL;
 	public static final Item CRAB_CLAW;
+	public static final Item CRAB_EGGS;
 	public static final Item PINECONE;
 	public static final Item TERMITES;
 	public static final Item TERMITE_FUNGUS;
@@ -2341,6 +2342,7 @@ public final class ReticulaItems {
 		RASPBERRIES = registerItem("raspberries", p -> new BlockItem(ReticulaBlocks.WILD_RASPBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		BLACKBERRIES = registerItem("blackberries", p -> new BlockItem(ReticulaBlocks.WILD_BLACKBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		SEASHELL = registerItem("seashell", Item::new, new Item.Properties());
+		CRAB_EGGS = registerBlockItem("crab_eggs", ReticulaBlocks.CRAB_EGGS);
 		CRAB_CLAW = registerItem("crab_claw", Item::new, new Item.Properties().attributes(ItemAttributeModifiers.builder()
 				.add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(Reticula.id("crab_claw_reach"), 3.0,
 						AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)

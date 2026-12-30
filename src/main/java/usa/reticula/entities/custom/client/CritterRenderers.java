@@ -6,7 +6,9 @@ import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.state.HoldingEntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.resources.Identifier;
 
 import usa.reticula.Reticula;
@@ -61,18 +63,23 @@ public final class CritterRenderers {
 		}
 	}
 
-	public static class CrabRenderState extends LivingEntityRenderState {
+	public static class CrabRenderState extends HoldingEntityRenderState {
 		public float sideways;
 		public float wave;
 		public float pinch;
 		public boolean angry;
+		public boolean clawless;
 	}
 
 	public static class CrabRenderer extends MobRenderer<Crab, CrabRenderState, CrabModel> {
 		private static final Identifier TEXTURE = Reticula.id("textures/entity/crab.png");
 
+		private final ItemModelResolver itemModelResolver;
+
 		public CrabRenderer(final EntityRendererProvider.Context context) {
 			super(context, new CrabModel(context.bakeLayer(CRAB_LAYER)), 0.4F);
+			this.itemModelResolver = context.getItemModelResolver();
+			this.addLayer(new CrabHeldItemLayer(this));
 		}
 
 		@Override
@@ -87,6 +94,14 @@ public final class CritterRenderers {
 			state.wave = entity.getWaveAmount(partialTicks);
 			state.pinch = entity.getSwingAnimation(partialTicks);
 			state.angry = entity.isAggressive();
+			state.clawless = entity.isClawless();
+			HoldingEntityRenderState.extractHoldingEntityRenderState(entity, state, this.itemModelResolver);
+		}
+
+		/** Babies are just a smaller crab. */
+		@Override
+		protected void scale(final CrabRenderState state, final PoseStack poseStack) {
+			poseStack.scale(state.ageScale, state.ageScale, state.ageScale);
 		}
 
 		@Override

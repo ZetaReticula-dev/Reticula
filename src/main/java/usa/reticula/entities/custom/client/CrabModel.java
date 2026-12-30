@@ -1,5 +1,7 @@
 package usa.reticula.entities.custom.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -69,6 +71,11 @@ public class CrabModel extends EntityModel<CritterRenderers.CrabRenderState> {
 		return LayerDefinition.create(mesh, 64, 32);
 	}
 
+	public void translateToClaw(final PoseStack poseStack) {
+		this.root().translateAndRotate(poseStack);
+		this.bigClaw.translateAndRotate(poseStack);
+	}
+
 	@Override
 	public void setupAnim(final CritterRenderers.CrabRenderState state) {
 		super.setupAnim(state);
@@ -85,6 +92,13 @@ public class CrabModel extends EntityModel<CritterRenderers.CrabRenderState> {
 			this.bigClaw.zRot = Mth.lerp(state.wave, this.bigClaw.zRot, raised);
 			this.bigClaw.yRot = Mth.lerp(state.wave, this.bigClaw.yRot, -0.15F);
 			this.lowerFinger.zRot -= state.wave * 0.12F;
+		}
+
+		if (state.clawless) {
+			// A stub while the new claw grows.
+			this.bigClaw.xScale = 0.3F;
+			this.bigClaw.yScale = 0.5F;
+			this.bigClaw.zScale = 0.5F;
 		}
 
 		if (state.angry) {

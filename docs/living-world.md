@@ -86,7 +86,10 @@ Modelled on the Minecraft Live 2023 mob-vote crab: blue fiddler crab, one oversi
 - **Neutral** (`NeutralMob`, vanilla polar bear pattern): 6 HP, pinches for 2 when hurt, stays angry 10–20 s, doesn't call other crabs.
 - **Sideways walk** is visual: `Crab.getSidewaysAmount` turns the model a quarter turn while walking, back to facing when it stops, waves or pinches.
 - **Sounds** (`entity.crab.*`) are our own (see "Critter sounds"); `Crab.nextStep` makes the scuttle patter. Idle is claw ticks, one time in four bubbling; `WaveGoal` drums the claw as it goes up; a warning rattle follows 6 ticks after it picks a target (delay as in vanilla's `ZombifiedPiglin`).
-- **Drops** 1 `crab_claw` and 0–1 seashell. The claw in the offhand gives +3 `block_interaction_range` (placing, mining and using) through a vanilla attribute-modifier component.
+- **Drops** 0–1 seashell. The claw in the offhand gives +3 `block_interaction_range` (placing, mining and using) through a vanilla attribute-modifier component.
+- **Claw**: only source of `crab_claw`. A pinch that hurts a player wearing armor snaps it off; the crab calms down, shows a stub and regrows it in one Minecraft day.
+- **Thieving**: now and then an adult snatches a survival player's main-hand stack, shows it in its claw and keeps away. Any hit (or death) drops it.
+- **Breeding**: seagrass. One parent lays 1–3 `crab_eggs` (`CrabEggBlock`, a turtle egg subclass) on sand, gravel or mud; they hatch in about ten minutes.
 - **Art**: `dev_textures/crab/gen.py`; `render3d.py` there previews the skin on the model.
 
 ### Still open
