@@ -10,7 +10,7 @@ dd9ceeb8bc916eb6997b01e490fba0d84a753d73 data/minecraft/tags/block/features_cann
 91d60a1e2b05808497a3df98b6cf0277951f4ec8 data/minecraft/tags/block/guarded_by_piglins.json
 3f06aa8ba1cbf2efd1ef1d351ec58edbd14528a4 data/minecraft/tags/block/mineable/axe.json
 4fa1222f6559bfb8038de69920e0a9e9439f6620 data/minecraft/tags/block/mineable/hoe.json
-28c72cabce9d9d6d82414edda34b655076eea2c7 data/minecraft/tags/block/mineable/pickaxe.json
+fbbb40b9ad58c1b4cc9ff24fbdac3ab4c397cb29 data/minecraft/tags/block/mineable/pickaxe.json
 8197cbc84a477435374d7694841ce0c483d630fb data/minecraft/tags/block/mineable/shovel.json
 1619cd7ce343a708a0607adf182f64c554dbdb1f data/minecraft/tags/block/needs_stone_tool.json
 91f6d2c10dc09c7802863cbc520f9db6d1aca9aa data/minecraft/tags/block/shears_major_breaking_speed.json

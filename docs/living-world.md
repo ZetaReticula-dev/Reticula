@@ -49,7 +49,7 @@ Surface landmarks (farm, prospector camp, oasis, shepherd's hut, coffee plantati
 | `MinersCampFeature`: lantern, chest `chests/miners_camp`, crafting table, rails ending in cobble, cobwebs; refuses spots within 8 blocks of the surface | every overworld biome, cave floors y −48..40 (1 in 12 chunks) |
 | `ShepherdsHutFeature`: 5x5 spruce cabin on a cobble footing, slab roof, wool bedroll, barrel `chests/shepherds_hut`, hay, lantern | meadow (1 in 45 chunks) |
 | `CoffeePlantationFeature`: 7x9 rows of wild coffee on podzol, jungle-fence corners, trapdoor drying rack, cold campfire, barrel `chests/coffee_plantation` | jungles (1 in 40 chunks) |
-| Wild `wild_coffee` / `wild_peppers` / `wild_blueberries` (coffee and peppers are BushBlocks; `wild_blueberries` is a sweet berry bush clone, `BlueberryBushBlock`: ages 0-3, planted with `blueberries`, picked by right-click) → `coffee_cherries` (roast in furnace/smoker/campfire → `roasted_coffee_beans`, Speed 30 s), `chili_pepper`, `blueberries` | jungles / badlands / taigas (blueberries also snowy taiga) + windswept forest |
+| Wild `wild_coffee` / `wild_peppers` / `wild_blueberries` (coffee and peppers are BushBlocks; `wild_blueberries` is a sweet berry bush clone, `BerryBushBlock`: ages 0-3, planted with `blueberries`, picked by right-click) → `coffee_cherries` (roast in furnace/smoker/campfire → `roasted_coffee_beans`, Speed 30 s), `chili_pepper`, `blueberries` | jungles / badlands / taigas (blueberries also snowy taiga) + windswept forest |
 | `seashells` (1 px tall boxes built from its texture by `dev_textures/living_world/seashells_model.py`; rerun it if the art changes; drops 1–2 `seashell`; seashell → 2 bone meal) and `pinecones` decal (drops 1–3 `pinecone`, small furnace fuel) | beach (1 try per chunk) / taigas + windswept forest |
 | Critters: `butterfly` (6 wing patterns: monarch, orange-tip, morpho, swallowtail, rose, luna; art and 3D preview in `dev_textures/butterfly/`, redone 2026-12-25; daytime on grass; spawned by `entities/ButterflySpawner`, see "Butterfly spawning"), `crab` (creature, sand/gravel/mud; see "Crab" below). Spawn eggs for both. Fliers share `entities/custom/FlyingCritter` (vanilla bat wander without roosting); renderers in `entities/custom/client/CritterRenderers` | butterflies: plains, sunflower plains, flower forest, meadow, cherry grove, forests, dappled forest; crabs: beach, mangrove swamp |
 
@@ -86,8 +86,28 @@ Modelled on the Minecraft Live 2023 mob-vote crab: blue fiddler crab, one oversi
 - **Neutral** (`NeutralMob`, vanilla polar bear pattern): 6 HP, pinches for 2 when hurt, stays angry 10–20 s, doesn't call other crabs.
 - **Sideways walk** is visual: `Crab.getSidewaysAmount` turns the model a quarter turn while walking, back to facing when it stops, waves or pinches.
 - **Sounds** (`entity.crab.*`) are our own (see "Critter sounds"); `Crab.nextStep` makes the scuttle patter. Idle is claw ticks, one time in four bubbling; `WaveGoal` drums the claw as it goes up; a warning rattle follows 6 ticks after it picks a target (delay as in vanilla's `ZombifiedPiglin`).
-- **Drops** 1 `crab_claw` and 0–1 seashell. The claw in the offhand gives +3 `block_interaction_range` (placing, mining and using) through a vanilla attribute-modifier component.
-- **Art**: `dev_textures/crab/gen.py`; `render3d.py` there previews the skin on the model.
+- **Drops** 0–1 seashell. The claw in the offhand gives +3 `block_interaction_range` (placing, mining and using) through a vanilla attribute-modifier component.
+- **Claw**: only source of `crab_claw`. A pinch that hurts a player wearing armor snaps it off; the crab calms down, shows a stub and regrows it in one Minecraft day.
+- **Thieving**: now and then an adult snatches a survival player's main-hand stack, shows it in its claw and keeps away. Any hit (or death) drops it.
+- **Breeding**: seagrass. One parent lays 1–3 `crab_eggs` (`CrabEggBlock`, a turtle egg subclass) on sand, gravel or mud; they hatch in about ten minutes.
+- **Shinies** (`#reticula:crab_shinies`) are stolen far more eagerly. Seagrass buys held loot back, or takes a quarter off claw regrowth.
+- **Shells**: adults shed `crab_shell` every 1–3 days; 3 bone meal, or 5 make a `crab_shell_helmet` (turtle-helmet stats).
+- **Bucket of Crab** with a water bucket (keeps age, claw and eggs). **Crab rave**: they dance near a playing jukebox.
+- **Art**: `dev_textures/crab/gen.py` (shell, helmet and bucket: `goods_final.py`); `render3d.py` there previews the skin on the model.
+
+### Brown bear
+Vanilla's polar bear in the woods: `BrownBear` extends `PolarBear`, so it is neutral, rears up before it swipes, defends its cubs, and can't be tamed. Unlike a polar bear it breeds: feed two adults a raw salmon each.
+- **Forager** (goals in `entities/custom/bear/`, added 2026-12-29). A bear that is angry, hurt or burning drops all of them; cubs only follow food and eat it.
+  - *Food nose*: follows a player holding `#reticula:brown_bear_food` (fish, berries, honey) and sits down to eat such items off the ground. The item is only used up at the last bite, so it can be snatched back. Fed bears ignore food for a minute.
+  - *Berry raids*: strips ripe sweet berry bushes (vanilla's and ours). Obeys `mob_griefing`. Thorns don't hurt or slow it.
+  - *Fishing*: slaps at open water (10+ source blocks in the 5x5) from the bank; 65% of slaps land a vanilla salmon. It makes the salmon from nothing, whether or not fish live there.
+  - *Back scratching*: rears up against a tree with natural leaves and drops 1-2 `bark`, every 2-5 minutes at most. Player log builds don't count and the tree is unharmed.
+- **Foxes are left alone**: vanilla's fox-hunting goal is removed, or bears would clear the taiga of them.
+- **Spawns** in taiga, both old growth taigas and windswept forest, alone or as an adult with a cub (weight 4).
+- **Drops** 0-2 leather and 0-2 salmon (cooked if it burned).
+- **Model**: `BrownBearModel` (blocky head, deep muzzle, rump higher than the shoulders; redone 2026-12-29 after the user's reference picture). The cub is vanilla's baby polar bear model.
+- **Sounds** are the polar bear's.
+- **Art**: `dev_textures/brown_bear/gen.py`; `render3d.py` there previews the skins on the models.
 
 ### Still open
 - **Biome ambient particles**: tried (spore motes in dark forest/swamps, white ash in the pale garden) and removed 2026-12-21 at the user's request. Don't re-add without asking.

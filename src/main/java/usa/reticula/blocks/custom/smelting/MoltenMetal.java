@@ -74,6 +74,16 @@ public final class MoltenMetal {
 	public static final int GLASS_PANE = 90;
 	public static final int GLASS_BLOCK = 360;
 
+	/** For recipe amounts: anything that isn't a whole number of nuggets would leave metal behind that can't be poured. */
+	public static final Codec<Integer> AMOUNT_CODEC = Codec.intRange(1, Integer.MAX_VALUE).validate(amount -> amount % NUGGET == 0
+			? DataResult.success(amount)
+			: DataResult.error(() -> "Molten amounts are whole nuggets (multiples of " + NUGGET + " mB): " + amount));
+
+	/** Up to the next whole nugget, for amounts saved while faucets still poured 9 mB at a time. */
+	static int wholeNuggets(final int amount) {
+		return Math.ceilDiv(amount, NUGGET) * NUGGET;
+	}
+
 	private final Identifier id;
 	private final int index;
 	private final int color;

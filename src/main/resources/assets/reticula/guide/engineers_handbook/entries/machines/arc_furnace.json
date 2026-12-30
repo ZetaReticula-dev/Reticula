@@ -11,7 +11,7 @@
         "K": "reticula:machine_controls[facing=south]",
         "i": "reticula:item_hatch[facing=south]",
         "e": "reticula:power_hatch[facing=east]",
-        "b": "reticula:fire_bricks",
+        "b": "reticula:fireclay_bricks",
         "t": "reticula:furnace_tap[facing=south,lit=true]",
         "d": "reticula:furnace_door[facing=east,lit=true]",
         "r": "reticula:ribbed_casing",

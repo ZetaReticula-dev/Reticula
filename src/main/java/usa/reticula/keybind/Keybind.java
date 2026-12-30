@@ -74,6 +74,7 @@ public final class Keybind {
 	private final String name;
 	private final @Nullable Input defaultFirst;
 	private final @Nullable Input defaultSecond;
+	final boolean inMenus;
 	private final BooleanSupplier active;
 	private final Runnable action;
 	private @Nullable Input first;
@@ -81,14 +82,16 @@ public final class Keybind {
 	private long lastScroll;
 
 	/**
-	 * @param active checked only once an input matches and no screen is open, e.g. "is a tool belt worn"
+	 * @param inMenus whether it also works in container screens, rather than only with no screen open
+	 * @param active checked only once an input matches, e.g. "is a tool belt worn"
 	 * @param action run on the client when the binding fires
 	 */
 	public Keybind(final String name, final @Nullable Input defaultFirst, final @Nullable Input defaultSecond,
-			final BooleanSupplier active, final Runnable action) {
+			final boolean inMenus, final BooleanSupplier active, final Runnable action) {
 		this.name = name;
 		this.defaultFirst = defaultFirst;
 		this.defaultSecond = defaultSecond;
+		this.inMenus = inMenus;
 		this.active = active;
 		this.action = action;
 		this.first = defaultFirst;
@@ -99,8 +102,12 @@ public final class Keybind {
 		return this.name;
 	}
 
+	public String translationKey() {
+		return "keybind.reticula." + this.name;
+	}
+
 	public Component title() {
-		return Component.translatable("keybind.reticula." + this.name);
+		return Component.translatable(this.translationKey());
 	}
 
 	public @Nullable Input get(final Slot slot) {

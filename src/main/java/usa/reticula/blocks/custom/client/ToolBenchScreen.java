@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -328,5 +329,10 @@ public class ToolBenchScreen extends AbstractContainerScreen<ToolBenchMenu> {
 		protected void updateWidgetNarration(final NarrationElementOutput output) {
 			this.defaultButtonNarrationText(output);
 		}
+	}
+
+	/** Where the tabs stand, above the window: JEI keeps its own buttons off it. */
+	public Rect2i tabArea() {
+		return new Rect2i(this.leftPos, this.topPos - TAB_RISE, TAB_SPACING + TAB_WIDTH, TAB_RISE);
 	}
 }

@@ -39,7 +39,7 @@ public record CastingTableRecipe(Optional<Ingredient> cast, MoltenMetal metal, i
 	public static final MapCodec<CastingTableRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			Ingredient.CODEC.optionalFieldOf("cast").forGetter(CastingTableRecipe::cast),
 			MoltenMetal.CODEC.fieldOf("metal").forGetter(CastingTableRecipe::metal),
-			Codec.intRange(1, Integer.MAX_VALUE).fieldOf("amount").forGetter(CastingTableRecipe::amount),
+			MoltenMetal.AMOUNT_CODEC.fieldOf("amount").forGetter(CastingTableRecipe::amount),
 			ItemStackTemplate.CODEC.fieldOf("result").forGetter(CastingTableRecipe::result),
 			Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("cooling_time").forGetter(recipe -> Optional.of(recipe.coolingTime())),
 			Codec.BOOL.optionalFieldOf("keep_components", false).forGetter(CastingTableRecipe::keepComponents)

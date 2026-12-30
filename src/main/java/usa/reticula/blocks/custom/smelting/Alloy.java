@@ -31,6 +31,9 @@ public final class Alloy {
 	/** Has to be called while mods start up. @param minTierLevel 1 for bloomeries, 2 for fireclay, 3 for cinder smelters */
 	public static Alloy register(final int minTierLevel, final Part result, final Part... inputs) {
 		final Alloy alloy = new Alloy(minTierLevel, result, inputs);
+		if (result.amount() % MoltenMetal.NUGGET != 0 || alloy.inputs.stream().anyMatch(part -> part.amount() % MoltenMetal.NUGGET != 0)) {
+			throw new IllegalArgumentException("Alloy amounts are whole nuggets: " + result.metal());
+		}
 		ALLOYS.add(alloy);
 		return alloy;
 	}

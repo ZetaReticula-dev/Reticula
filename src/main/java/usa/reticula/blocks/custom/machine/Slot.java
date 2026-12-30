@@ -23,7 +23,7 @@ public final class Slot {
 	/** Where a beam or a drum ends, and its shaft can come in. */
 	public static final Slot BEAM_END = of(() -> List.of(ReticulaBlocks.RIBBED_CASING, ReticulaBlocks.SHAFT_BEARING));
 	public static final Slot LID = of(() -> List.of(ReticulaBlocks.LID_CASING));
-	public static final Slot BRICKS = of(() -> List.of(ReticulaBlocks.FIRE_BRICKS));
+	public static final Slot BRICKS = of(() -> List.of(ReticulaBlocks.FIRECLAY_BRICKS));
 	public static final Slot GUIDE_RAIL = of(() -> List.of(ReticulaBlocks.GUIDE_RAIL));
 	public static final Slot WEIGHT = of(() -> List.of(ReticulaBlocks.HAMMER_WEIGHT));
 	public static final Slot ANVIL = of(() -> List.of(ReticulaBlocks.HAMMER_ANVIL));

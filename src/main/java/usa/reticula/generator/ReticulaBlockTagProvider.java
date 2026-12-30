@@ -56,7 +56,6 @@ public class ReticulaBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.STEEL_CASING).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.RIBBED_CASING).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.LID_CASING).orElseThrow())
-                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.FIRE_BRICKS).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.MACHINE_CONTROLS).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.ITEM_HATCH).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.PIPE_HATCH).orElseThrow())

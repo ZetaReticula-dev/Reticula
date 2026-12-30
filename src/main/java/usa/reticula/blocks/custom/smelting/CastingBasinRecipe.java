@@ -23,7 +23,7 @@ import usa.reticula.recipes.ReticulaRecipes;
 public record CastingBasinRecipe(MoltenMetal metal, int amount, ItemStackTemplate result, int coolingTime) implements Recipe<CastingInput> {
 	public static final MapCodec<CastingBasinRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			MoltenMetal.CODEC.fieldOf("metal").forGetter(CastingBasinRecipe::metal),
-			Codec.intRange(1, Integer.MAX_VALUE).fieldOf("amount").forGetter(CastingBasinRecipe::amount),
+			MoltenMetal.AMOUNT_CODEC.fieldOf("amount").forGetter(CastingBasinRecipe::amount),
 			ItemStackTemplate.CODEC.fieldOf("result").forGetter(CastingBasinRecipe::result),
 			Codec.intRange(1, Integer.MAX_VALUE).optionalFieldOf("cooling_time").forGetter(recipe -> java.util.Optional.of(recipe.coolingTime()))
 	).apply(i, (metal, amount, result, coolingTime) -> new CastingBasinRecipe(metal, amount, result,

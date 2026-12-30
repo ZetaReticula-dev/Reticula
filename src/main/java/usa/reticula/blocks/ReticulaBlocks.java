@@ -322,6 +322,9 @@ public class ReticulaBlocks {
 	public static final Block WILD_TEA_BUSH;
 	public static final Block WILD_PEPPERS;
 	public static final Block WILD_BLUEBERRIES;
+	public static final Block WILD_STRAWBERRIES;
+	public static final Block WILD_RASPBERRIES;
+	public static final Block WILD_BLACKBERRIES;
 	public static final Block WILD_TOMATOES;
 	public static final Block WILD_CARROTS;
 	public static final Block WILD_POTATOES;
@@ -556,6 +559,7 @@ public class ReticulaBlocks {
 	public static final Block TERMITE_NEST;
 	public static final Block CHEWED_LOG;
 	public static final Block SEASHELLS;
+	public static final Block CRAB_EGGS;
 	public static final Block PINECONES;
 	public static final Block CORE_BURNER;
 	public static final Block TOOL_BENCH;
@@ -631,7 +635,6 @@ public class ReticulaBlocks {
 	public static final Block STEEL_CASING;
 	public static final Block RIBBED_CASING;
 	public static final Block LID_CASING;
-	public static final Block FIRE_BRICKS;
 	public static final Block MACHINE_CONTROLS;
 	public static final Block ITEM_HATCH;
 	public static final Block PIPE_HATCH;
@@ -1209,7 +1212,10 @@ public class ReticulaBlocks {
 		TEA_BUSH = registerBlock("tea_bush", TeaBushBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
 		WILD_TEA_BUSH = registerBlock("wild_tea_bush", BushBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BUSH));
 		WILD_PEPPERS = registerBlock("wild_peppers", BushBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BUSH));
-		WILD_BLUEBERRIES = registerBlock("wild_blueberries", BlueberryBushBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
+		WILD_BLUEBERRIES = registerBlock("wild_blueberries", p -> new BerryBushBlock(() -> ReticulaItems.BLUEBERRIES, "wild_blueberries", true, p), BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
+		WILD_STRAWBERRIES = registerBlock("wild_strawberries", p -> new BerryBushBlock(() -> ReticulaItems.STRAWBERRY, "wild_strawberries", false, p), BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
+		WILD_RASPBERRIES = registerBlock("wild_raspberries", p -> new BerryBushBlock(() -> ReticulaItems.RASPBERRIES, "wild_raspberries", true, p), BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
+		WILD_BLACKBERRIES = registerBlock("wild_blackberries", p -> new BerryBushBlock(() -> ReticulaItems.BLACKBERRIES, "wild_blackberries", true, p), BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH));
 		WILD_TOMATOES = registerBlock("wild_tomatoes", WildCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BUSH));
 		WILD_CARROTS = registerBlock("wild_carrots", WildCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BUSH));
 		WILD_POTATOES = registerBlock("wild_potatoes", WildCropBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BUSH));
@@ -1853,6 +1859,9 @@ public class ReticulaBlocks {
 		TERMITE_NEST = registerBlock("termite_nest", TermiteNestBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT)
 				.strength(1.5F).randomTicks().pushReaction(PushReaction.IMMOVEABLE));
 		CHEWED_LOG = registerBlock("chewed_log", RotatedPillarBlock::new, BlockBehaviour.Properties.ofLegacyCopy(Blocks.OAK_LOG).strength(1.0F));
+		CRAB_EGGS = registerBlock("crab_eggs", CrabEggBlock::new, BlockBehaviour.Properties.of()
+				.mapColor(MapColor.COLOR_ORANGE).forceSolidOn().strength(0.5F).sound(BlockSoundSets.METAL).randomTicks().noOcclusion()
+				.pushReaction(PushReaction.POPPED));
 		SEASHELLS = registerBlock("seashells", properties -> new GroundClutterBlock(properties, Block.column(12.0, 0.0, 1.0), 1.0F / 16.0F), BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ)
 				.noCollision().instabreak().sound(BlockSoundSets.BONE_BLOCK).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.POPPED));
 		PINECONES = registerBlock("pinecones", properties -> new GroundClutterBlock(properties, Block.column(12.0, 0.0, 2.0)), BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL)
@@ -1986,7 +1995,7 @@ public class ReticulaBlocks {
 		STEEL_CASING = registerBlock("steel_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		RIBBED_CASING = registerBlock("ribbed_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		LID_CASING = registerBlock("lid_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
-		FIRE_BRICKS = registerBlock("fire_bricks", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(2.0F, 6.0F).sound(BlockSoundSets.STONE));
+		BuiltInRegistries.BLOCK.addAlias(Reticula.id("fire_bricks"), Reticula.id("fireclay_bricks"));
 		MACHINE_CONTROLS = registerBlock("machine_controls", MachineControlsBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON).lightLevel(state -> state.getValue(WorkingBlock.LIT) ? 6 : 0));
 		ITEM_HATCH = registerBlock("item_hatch", ItemHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		PIPE_HATCH = registerBlock("pipe_hatch", PipeHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
@@ -2451,6 +2460,9 @@ public class ReticulaBlocks {
 		FlammableBlockRegistry.getDefaultInstance().add(WILD_TEA_BUSH, 60, 100);
 		FlammableBlockRegistry.getDefaultInstance().add(WILD_PEPPERS, 60, 100);
 		FlammableBlockRegistry.getDefaultInstance().add(WILD_BLUEBERRIES, 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(WILD_STRAWBERRIES, 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(WILD_RASPBERRIES, 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(WILD_BLACKBERRIES, 60, 100);
 		FlammableBlockRegistry.getDefaultInstance().add(PINECONES, 5, 20);
 		FlammableBlockRegistry.getDefaultInstance().add(WILD_TOMATOES, 60, 100);
 		FlammableBlockRegistry.getDefaultInstance().add(WILD_CARROTS, 60, 100);

@@ -71,6 +71,7 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
     private static final TagKey<Item> HARDWOOD_LOGS = TagKey.create(Registries.ITEM, Reticula.id("hardwood_logs"));
     private static final TagKey<Item> SOFTWOOD_LOGS = TagKey.create(Registries.ITEM, Reticula.id("softwood_logs"));
     private static final TagKey<Item> LEAFY_GREENS = TagKey.create(Registries.ITEM, Reticula.id("leafy_greens"));
+    private static final TagKey<Item> BERRIES = TagKey.create(Registries.ITEM, Reticula.id("berries"));
     private static final TagKey<Item> HATCHETS = TagKey.create(Registries.ITEM, Reticula.id("hatchets"));
     private static final TagKey<Item> JELLYPALM_LOGS = TagKey.create(Registries.ITEM, Reticula.id("jellypalm_logs"));
     private static final TagKey<Item> QUELL_STEMS = TagKey.create(Registries.ITEM, Reticula.id("quell_stems"));
@@ -685,6 +686,12 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                         .save(this.output);
 
+                shaped(RecipeCategory.TOOLS, ReticulaItems.COPPER_CAN, 3)
+                        .define('#', Items.COPPER_INGOT)
+                        .pattern("# #")
+                        .pattern(" # ")
+                        .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                        .save(this.output);
                 shapeless(RecipeCategory.TOOLS, ReticulaItems.WOODEN_BUCKET)
                         .requires(ReticulaItems.BARK, 3)
                         .unlockedBy(getHasName(ReticulaItems.BARK), has(ReticulaItems.BARK))
@@ -2076,6 +2083,16 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ReticulaItems.COFFEE_CHERRIES), RecipeCategory.FOOD, ReticulaItems.ROASTED_COFFEE_BEANS, 0.1F, 600)
                         .unlockedBy(getHasName(ReticulaItems.COFFEE_CHERRIES), has(ReticulaItems.COFFEE_CHERRIES))
                         .save(this.output, "roasted_coffee_beans_from_campfire_cooking");
+                shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 3)
+                        .requires(ReticulaItems.CRAB_SHELL)
+                        .unlockedBy(getHasName(ReticulaItems.CRAB_SHELL), has(ReticulaItems.CRAB_SHELL))
+                        .save(this.output, "bone_meal_from_crab_shell");
+                shaped(RecipeCategory.COMBAT, ReticulaItems.CRAB_SHELL_HELMET)
+                        .pattern("###")
+                        .pattern("# #")
+                        .define('#', ReticulaItems.CRAB_SHELL)
+                        .unlockedBy(getHasName(ReticulaItems.CRAB_SHELL), has(ReticulaItems.CRAB_SHELL))
+                        .save(this.output);
                 shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 2)
                         .requires(ReticulaItems.SEASHELL)
                         .unlockedBy(getHasName(ReticulaItems.SEASHELL), has(ReticulaItems.SEASHELL))
@@ -4992,6 +5009,7 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 infusing(Enchantments.UNBREAKING);
                 infusing(Enchantments.WIND_BURST);
 
+                melting("copper_can", Ingredient.of(ReticulaItems.COPPER_CAN), MoltenMetal.COPPER, MoltenMetal.INGOT, false);
                 melting("copper_nugget", Ingredient.of(Items.COPPER_NUGGET), MoltenMetal.COPPER, MoltenMetal.NUGGET, false);
                 melting("copper_ingot", Ingredient.of(Items.COPPER_INGOT), MoltenMetal.COPPER, MoltenMetal.INGOT, false);
                 melting("copper_block", Ingredient.of(Items.COPPER_BLOCK.weathering().unaffected()), MoltenMetal.COPPER, MoltenMetal.BLOCK, false);
@@ -5606,7 +5624,8 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 final List<Ingredient> list = new ArrayList<>();
                 for (final Item ingredient : ingredients) {
                     final boolean leaf = ingredient == ReticulaItems.CABBAGE_LEAF || ingredient == ReticulaItems.LETTUCE_LEAF;
-                    list.add(leaf ? this.tag(LEAFY_GREENS) : Ingredient.of(ingredient));
+                    final boolean berry = ingredient == Items.SWEET_BERRIES;
+                    list.add(leaf ? this.tag(LEAFY_GREENS) : berry ? this.tag(BERRIES) : Ingredient.of(ingredient));
                 }
                 this.output.accept(ResourceKey.create(Registries.RECIPE, Reticula.id("cooking/" + name)),
                         new CookingPotRecipe(list, container == null ? Optional.empty() : Optional.of(Ingredient.of(container)),

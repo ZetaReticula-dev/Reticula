@@ -13,6 +13,7 @@ import org.jspecify.annotations.Nullable;
 
 import usa.reticula.Reticula;
 import usa.reticula.items.ReticulaItems;
+import usa.reticula.items.custom.CopperCanItem;
 import usa.reticula.items.custom.forging.MoldItem;
 import usa.reticula.items.custom.forging.ForgePartItem;
 import usa.reticula.items.custom.forging.ForgePartShape;
@@ -20,7 +21,7 @@ import usa.reticula.items.custom.forging.ForgePartShape;
 /**
  * The casting rules that aren't pour recipes (those are data: {@link CastingTableRecipe}, {@link CastingBasinRecipe}).
  * <ul>
- *   <li>What a table takes: molds, clay, buckets, parts, ingots, nuggets and bottles to pour a netherite scrap mold around,
+ *   <li>What a table takes: molds, clay, buckets, empty copper cans, parts, ingots, nuggets and bottles to pour a netherite scrap mold around,
  *       and everything in {@link #POURED_OVER}: iron gear to pour steel over, food to dip in gold, dyes and iron bars to
  *       pour glass over.</li>
  *   <li>What a pour does to the item on the table ({@link #afterPour}): anything outside {@link #SURVIVES_POURING} is
@@ -99,7 +100,11 @@ public final class Molds {
 
 	/** Whether a casting table will take this item onto its surface. */
 	public static boolean fitsTable(final ItemStack stack) {
-		return stack.getItem() instanceof MoldItem || isClay(stack) || stack.is(Items.BUCKET) || stack.is(POURED_OVER) || shapeOf(stack) != null;
+		return stack.getItem() instanceof MoldItem || isClay(stack) || stack.is(Items.BUCKET) || isEmptyCan(stack) || stack.is(POURED_OVER) || shapeOf(stack) != null;
+	}
+
+	public static boolean isEmptyCan(final ItemStack stack) {
+		return stack.is(ReticulaItems.COPPER_CAN) && CopperCanItem.fluid(stack).isBlank();
 	}
 
 	/** What is left on the table once a pour has cooled; empty if it was used up or wore out. */

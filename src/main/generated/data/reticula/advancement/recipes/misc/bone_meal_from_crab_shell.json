@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crab_shell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:crab_shell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:bone_meal_from_crab_shell"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crab_shell"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:bone_meal_from_crab_shell"
+    ]
+  }
+}

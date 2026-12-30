@@ -6,6 +6,7 @@ import java.util.Map;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -21,11 +22,15 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import usa.reticula.Reticula;
 import usa.reticula.blocks.ReticulaBlocks;
+import usa.reticula.blocks.custom.smelting.MoltenMetal;
 import usa.reticula.components.ReticulaDataComponents;
 import usa.reticula.items.ReticulaItems;
+import usa.reticula.items.custom.CopperCanItem;
+import usa.reticula.items.custom.client.CanFluidTint;
 import usa.reticula.items.custom.forging.HandleWood;
 
 public class ReticulaItemModelProvider extends FabricModelProvider {
@@ -40,6 +45,7 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 	@Override
 	public void generateItemModels(ItemModelGenerators itemModelGenerator) {
 		handledTool(itemModelGenerator, ReticulaItems.IRON_DOLABRA, "iron_dolabra");
+		copperCan(itemModelGenerator);
 		itemModelGenerator.generateFlatItem(ReticulaItems.BUILDER_WRENCH, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.REDSTONE_STRIKER, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.FLINT_STRIKER, ModelTemplates.FLAT_ITEM);
@@ -291,6 +297,16 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateTrimmableArmorSet(ReticulaItems.CLOTH_HELMET, ReticulaItems.CLOTH_CHESTPLATE, ReticulaItems.CLOTH_LEGGINGS, ReticulaItems.CLOTH_BOOTS, false, Map.of());
 		itemModelGenerator.generateTrimmableArmorSet(ReticulaItems.STEEL_HELMET, ReticulaItems.STEEL_CHESTPLATE, ReticulaItems.STEEL_LEGGINGS, ReticulaItems.STEEL_BOOTS, false,
 				Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_LEATHER_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, true, Map.of());
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_CHAINMAIL_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of());
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_COPPER_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.COPPER, TrimMaterials.Palette.COPPER_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_IRON_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_STEEL_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false,
+				Map.of(TrimMaterials.Palette.IRON, TrimMaterials.Palette.IRON_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_GOLDEN_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.GOLD, TrimMaterials.Palette.GOLD_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_DIAMOND_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.DIAMOND, TrimMaterials.Palette.DIAMOND_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_NETHERITE_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of(TrimMaterials.Palette.NETHERITE, TrimMaterials.Palette.NETHERITE_DARKER));
+		itemModelGenerator.generateTrimmableItem(ReticulaItems.HORNED_TURTLE_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of());
 		itemModelGenerator.generateFlatItem(ReticulaItems.CRUDE_HOE, ModelTemplates.FLAT_HANDHELD_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.WOODEN_TANKARD, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.itemModelOutput.accept(ReticulaItems.BACKPACK, ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ReticulaBlocks.BACKPACK)));
@@ -301,6 +317,7 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateFlatItem(ReticulaItems.MOOLIP_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.BUTTERFLY_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.CRAB_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+		itemModelGenerator.generateFlatItem(ReticulaItems.BROWN_BEAR_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.LARGEMOUTH_BASS_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.BLUEGILL_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(ReticulaItems.RAINBOW_TROUT_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
@@ -346,6 +363,31 @@ public class ReticulaItemModelProvider extends FabricModelProvider {
 	@Override
 	public String getName() {
 		return "ReticulaItemModelProvider";
+	}
+
+	/**
+	 * Lava and each of our molten metals have a whole can sprite of their own. Any other fluid (water, another mod's metal)
+	 * is the empty can under a greyscale fluid layer tinted to its colour.
+	 */
+	private static void copperCan(final ItemModelGenerators generator) {
+		final Item can = ReticulaItems.COPPER_CAN;
+		final Identifier layered = ModelTemplates.TWO_LAYERED_ITEM.create(ModelLocationUtils.getModelLocation(can, "_filled"),
+				TextureMapping.layered(TextureMapping.getItemTexture(can), TextureMapping.getItemTexture(can, "_fluid")), generator.modelOutput);
+		final ItemModel.Unbaked tinted = ItemModelUtils.tintedModel(layered, ItemModelUtils.constantTint(-1), CanFluidTint.INSTANCE);
+		final List<SelectItemModel.SwitchCase<FluidVariant>> cases = new ArrayList<>();
+		cases.add(canCase(generator, FluidVariant.of(Fluids.LAVA), "_lava"));
+		for (final MoltenMetal metal : MoltenMetal.all()) {
+			if (metal.id().getNamespace().equals(Reticula.MOD_ID)) {
+				cases.add(canCase(generator, CopperCanItem.fluidOf(metal), "_molten_" + metal.getName()));
+			}
+		}
+		generator.itemModelOutput.accept(can, ItemModelUtils.conditional(ItemModelUtils.hasComponent(ReticulaDataComponents.CAN_FLUID),
+				ItemModelUtils.select(new ComponentContents<>(ReticulaDataComponents.CAN_FLUID), tinted, cases),
+				ItemModelUtils.plainModel(generator.createFlatItemModel(can, ModelTemplates.FLAT_ITEM))));
+	}
+
+	private static SelectItemModel.SwitchCase<FluidVariant> canCase(final ItemModelGenerators generator, final FluidVariant fluid, final String suffix) {
+		return ItemModelUtils.when(fluid, ItemModelUtils.plainModel(generator.createFlatItemModel(ReticulaItems.COPPER_CAN, suffix, ModelTemplates.FLAT_ITEM)));
 	}
 
 	private static void handledTool(final ItemModelGenerators generator, final Item item, final String tool) {

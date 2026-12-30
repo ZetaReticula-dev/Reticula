@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "category": "equipment",
+  "input": "minecraft:turtle_helmet",
+  "material": "minecraft:goat_horn",
+  "result": {
+    "id": "reticula:horned_turtle_helmet"
+  }
+}

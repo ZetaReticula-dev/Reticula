@@ -1,5 +1,14 @@
 {
   "values": [
-    "reticula:steel_helmet"
+    "reticula:steel_helmet",
+    "reticula:horned_leather_helmet",
+    "reticula:horned_chainmail_helmet",
+    "reticula:horned_copper_helmet",
+    "reticula:horned_iron_helmet",
+    "reticula:horned_steel_helmet",
+    "reticula:horned_golden_helmet",
+    "reticula:horned_diamond_helmet",
+    "reticula:horned_netherite_helmet",
+    "reticula:horned_turtle_helmet"
   ]
 }

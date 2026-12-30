@@ -20,7 +20,6 @@ import mezz.jei.api.registration.ISubtypeRegistration;
 
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
@@ -29,7 +28,6 @@ import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-import usa.reticula.mixin.AbstractContainerScreenAccessor;
 import usa.reticula.Reticula;
 import usa.reticula.blocks.custom.FletchingTableMenu;
 import usa.reticula.blocks.custom.client.ToolBenchScreen;
@@ -170,23 +168,20 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 		registration.addRecipeClickArea(CookingPotScreen.class, 90, 27, 24, 16, JeiTypes.COOKING);
 		registration.addRecipeClickArea(TeaPotScreen.class, 90, 27, 24, 16, JeiTypes.STEEPING);
 		registration.addRecipeClickArea(FletchingTableScreen.class, 72, 35, 32, 14, JeiTypes.FLETCHING);
-		registration.addGenericGuiContainerHandler(AbstractContainerScreen.class, new ToolBeltArea());
 		// Keeps JEI's own buttons off the bench's tabs, which stand above its window.
 		registration.addGuiContainerHandler(ToolBenchScreen.class, new IGuiContainerHandler<ToolBenchScreen>() {
 			@Override
 			public List<Rect2i> getGuiExtraAreas(final ToolBenchScreen screen) {
-				final AbstractContainerScreenAccessor window = (AbstractContainerScreenAccessor) screen;
-				return List.of(new Rect2i(window.reticula$leftPos(), window.reticula$topPos() - ToolBenchScreen.TAB_RISE,
-						ToolBenchScreen.TAB_SPACING + ToolBenchScreen.TAB_WIDTH, ToolBenchScreen.TAB_RISE));
+				return List.of(screen.tabArea());
 			}
 		});
-		// One screen class for every smelter, but the flame moves. The tank itself is taken: clicking a metal there reorders it.
+		// One screen class for every smelter: a bloomery opens recipes from its arrow, like a furnace, and the others from their lava gauge.
 		registration.addGuiContainerHandler(SmelterScreen.class, new IGuiContainerHandler<SmelterScreen>() {
 			@Override
 			public Collection<IGuiClickableArea> getGuiClickableAreas(final SmelterScreen screen, final double mouseX, final double mouseY) {
 				return List.of(screen.getMenu().tier().usesFuelTanks()
-						? IGuiClickableArea.createBasic(SmelterMenu.BUCKET_X, 22, 16, 14, JeiTypes.MELTING, JeiTypes.ALLOYING)
-						: IGuiClickableArea.createBasic(SmelterMenu.FURNACE_FUEL_X, 36, 16, 14, JeiTypes.MELTING));
+						? new LavaGaugeArea()
+						: IGuiClickableArea.createBasic(64, 36, 24, 16, JeiTypes.MELTING));
 			}
 		});
 	}

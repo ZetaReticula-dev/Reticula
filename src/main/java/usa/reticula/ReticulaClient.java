@@ -43,6 +43,9 @@ import net.minecraft.client.color.block.BlockTintSources;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 
 import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
@@ -94,6 +97,8 @@ import usa.reticula.entities.ReticulaEntities;
 import usa.reticula.entities.custom.client.AnimatedEntityTexture;
 import usa.reticula.entities.custom.client.CoreBurnerRenderer;
 import usa.reticula.entities.custom.client.IceChunkRenderer;
+import usa.reticula.entities.custom.client.BrownBearModel;
+import usa.reticula.entities.custom.client.BrownBearRenderer;
 import usa.reticula.entities.custom.client.ButterflyModel;
 import usa.reticula.entities.custom.client.CrabModel;
 import usa.reticula.entities.custom.client.FishModel;
@@ -122,6 +127,7 @@ import usa.reticula.items.custom.ToolBeltTooltip;
 import usa.reticula.items.custom.client.ClientToolBeltTooltip;
 import usa.reticula.items.custom.client.BackpackLayer;
 import usa.reticula.items.custom.client.GliderLayer;
+import usa.reticula.items.custom.client.RamHornsLayer;
 import usa.reticula.items.custom.client.GliderStaminaHud;
 import usa.reticula.items.custom.client.ToolBeltLayer;
 import usa.reticula.keybind.ReticulaKeybinds;
@@ -130,6 +136,7 @@ import usa.reticula.menus.ReticulaMenus;
 public class ReticulaClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		usa.reticula.items.custom.client.CanFluidTint.bootstrap();
 		// Each has to have the same name as its block entity type.
 		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, Reticula.id("motion"),
 				(BlockEntityRendererProvider<MotionBlockEntity, MotionRenderer.State>) MotionRenderer::new);
@@ -271,6 +278,8 @@ public class ReticulaClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(CritterRenderers.CRAB_LAYER, CrabModel::createBodyLayer);
 		EntityRenderers.register(entityRenderers, ReticulaEntities.BUTTERFLY, CritterRenderers.ButterflyRenderer::new);
 		EntityRenderers.register(entityRenderers, ReticulaEntities.CRAB, CritterRenderers.CrabRenderer::new);
+		ModelLayerRegistry.registerModelLayer(BrownBearRenderer.LAYER, BrownBearModel::createBodyLayer);
+		EntityRenderers.register(entityRenderers, ReticulaEntities.BROWN_BEAR, BrownBearRenderer::new);
 		ModelLayerRegistry.registerModelLayer(FishRenderer.layer("largemouth_bass"), FishModels::createLargemouthBass);
 		ModelLayerRegistry.registerModelLayer(FishRenderer.layer("bluegill"), FishModels::createBluegill);
 		ModelLayerRegistry.registerModelLayer(FishRenderer.layer("rainbow_trout"), FishModels::createRainbowTrout);
@@ -370,7 +379,15 @@ public class ReticulaClient implements ClientModInitializer {
 		// A worn tool belt draws on players as a skin-overlay-sized equipment layer - see ToolBeltLayer. A worn backpack
 		// draws its block model on the back - see BackpackLayer. An open glider is held overhead - see GliderLayer.
 		ModelLayerRegistry.registerModelLayer(ToolBeltLayer.LAYER, ToolBeltLayer::createLayer);
+		// Horned helmets: the horns go on anything that can show a helmet - see RamHornsLayer.
+		ModelLayerRegistry.registerModelLayer(RamHornsLayer.LAYER, RamHornsLayer::createLayer);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, renderer, helper, context) -> {
+			if (renderer.getModel() instanceof HumanoidModel<?>) {
+				@SuppressWarnings("unchecked")
+				final RenderLayerParent<HumanoidRenderState, HumanoidModel<HumanoidRenderState>> parent =
+						(RenderLayerParent<HumanoidRenderState, HumanoidModel<HumanoidRenderState>>) (Object) renderer;
+				helper.register(new RamHornsLayer<>(parent, context.getModelSet().bakeLayer(RamHornsLayer.LAYER)));
+			}
 			if (renderer instanceof final AvatarRenderer<?> avatar) {
 				helper.register(new ToolBeltLayer(avatar, context.getModelSet(), context.getEquipmentRenderer()));
 				helper.register(new BackpackLayer(avatar));

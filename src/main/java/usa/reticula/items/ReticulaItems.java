@@ -4,6 +4,7 @@ import usa.reticula.blocks.custom.power_armor.PowerArmor;
 import usa.reticula.blocks.custom.power_armor.PowerSuit;
 import net.minecraft.world.item.ItemStack;
 import usa.reticula.blocks.custom.belt.BeltItem;
+import usa.reticula.items.custom.CopperCanItem;
 import usa.reticula.items.custom.PartItem;
 import java.util.List;
 import java.util.function.Function;
@@ -32,6 +33,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.equipment.ArmorMaterials;
 import usa.reticula.effects.ReticulaMobEffects;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
@@ -117,6 +119,7 @@ public final class ReticulaItems {
 	public static final Item GLOW_SQUID_BUCKET;
 	public static final Item WOODEN_BUCKET;
 	public static final Item WOODEN_WATER_BUCKET;
+	public static final Item COPPER_CAN;
 	public static final Item BUILDER_WRENCH;
 	public static final Item REDSTONE_STRIKER;
 	public static final Item FLINT_STRIKER;
@@ -377,6 +380,7 @@ public final class ReticulaItems {
 	public static final Item MOOLIP_SPAWN_EGG;
 	public static final Item BUTTERFLY_SPAWN_EGG;
 	public static final Item CRAB_SPAWN_EGG;
+	public static final Item BROWN_BEAR_SPAWN_EGG;
 	public static final Item LARGEMOUTH_BASS_SPAWN_EGG;
 	public static final Item BLUEGILL_SPAWN_EGG;
 	public static final Item RAINBOW_TROUT_SPAWN_EGG;
@@ -455,7 +459,6 @@ public final class ReticulaItems {
 	public static final Item STEEL_CASING;
 	public static final Item RIBBED_CASING;
 	public static final Item LID_CASING;
-	public static final Item FIRE_BRICKS;
 	public static final Item MACHINE_CONTROLS;
 	public static final Item ITEM_HATCH;
 	public static final Item PIPE_HATCH;
@@ -558,6 +561,15 @@ public final class ReticulaItems {
 	public static final Item CLOTH_CHESTPLATE;
 	public static final Item CLOTH_LEGGINGS;
 	public static final Item CLOTH_BOOTS;
+	public static final Item HORNED_LEATHER_HELMET;
+	public static final Item HORNED_CHAINMAIL_HELMET;
+	public static final Item HORNED_COPPER_HELMET;
+	public static final Item HORNED_IRON_HELMET;
+	public static final Item HORNED_STEEL_HELMET;
+	public static final Item HORNED_GOLDEN_HELMET;
+	public static final Item HORNED_DIAMOND_HELMET;
+	public static final Item HORNED_NETHERITE_HELMET;
+	public static final Item HORNED_TURTLE_HELMET;
 	public static final Item STEEL_HELMET;
 	public static final Item STEEL_CHESTPLATE;
 	public static final Item STEEL_LEGGINGS;
@@ -820,12 +832,22 @@ public final class ReticulaItems {
 	public static final Item BLACK_TEA_LEAVES;
 	public static final Item WILD_PEPPERS;
 	public static final Item WILD_BLUEBERRIES;
+	public static final Item WILD_STRAWBERRIES;
+	public static final Item WILD_RASPBERRIES;
+	public static final Item WILD_BLACKBERRIES;
 	public static final Item COFFEE_CHERRIES;
 	public static final Item ROASTED_COFFEE_BEANS;
 	public static final Item CHILI_PEPPER;
 	public static final Item BLUEBERRIES;
+	public static final Item STRAWBERRY;
+	public static final Item RASPBERRIES;
+	public static final Item BLACKBERRIES;
 	public static final Item SEASHELL;
 	public static final Item CRAB_CLAW;
+	public static final Item CRAB_EGGS;
+	public static final Item CRAB_SHELL;
+	public static final Item CRAB_SHELL_HELMET;
+	public static final Item CRAB_BUCKET;
 	public static final Item PINECONE;
 	public static final Item TERMITES;
 	public static final Item TERMITE_FUNGUS;
@@ -1385,6 +1407,8 @@ public final class ReticulaItems {
 		WOODEN_WATER_BUCKET = registerItem("wooden_water_bucket", p -> new WoodenBucketItem(true, p),
 				new Item.Properties().craftRemainder(WOODEN_BUCKET).stacksTo(1));
 
+		COPPER_CAN = registerItem("copper_can", CopperCanItem::new, new Item.Properties().stacksTo(16));
+
 		BUILDER_WRENCH = registerItem("builder_wrench", BuilderWrenchItem::new, new Item.Properties()
 				.stacksTo(1)
 				.component(DataComponents.DEBUG_STICK_STATE, DebugStickState.EMPTY));
@@ -1868,7 +1892,7 @@ public final class ReticulaItems {
 		STEEL_CASING = registerPartItem("steel_casing", ReticulaBlocks.STEEL_CASING);
 		RIBBED_CASING = registerPartItem("ribbed_casing", ReticulaBlocks.RIBBED_CASING);
 		LID_CASING = registerPartItem("lid_casing", ReticulaBlocks.LID_CASING);
-		FIRE_BRICKS = registerPartItem("fire_bricks", ReticulaBlocks.FIRE_BRICKS);
+		BuiltInRegistries.ITEM.addAlias(Reticula.id("fire_bricks"), Reticula.id("fireclay_bricks"));
 		MACHINE_CONTROLS = registerPartItem("machine_controls", ReticulaBlocks.MACHINE_CONTROLS);
 		ITEM_HATCH = registerPartItem("item_hatch", ReticulaBlocks.ITEM_HATCH);
 		PIPE_HATCH = registerPartItem("pipe_hatch", ReticulaBlocks.PIPE_HATCH);
@@ -1940,6 +1964,15 @@ public final class ReticulaItems {
 		CLOTH_CHESTPLATE = registerItem("cloth_chestplate", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.CLOTH, ArmorType.CHESTPLATE));
 		CLOTH_LEGGINGS = registerItem("cloth_leggings", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.CLOTH, ArmorType.LEGGINGS));
 		CLOTH_BOOTS = registerItem("cloth_boots", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.CLOTH, ArmorType.BOOTS));
+		HORNED_LEATHER_HELMET = registerItem("horned_leather_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.LEATHER, ArmorType.HELMET));
+		HORNED_CHAINMAIL_HELMET = registerItem("horned_chainmail_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.CHAINMAIL, ArmorType.HELMET).rarity(Rarity.UNCOMMON));
+		HORNED_COPPER_HELMET = registerItem("horned_copper_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.COPPER, ArmorType.HELMET));
+		HORNED_IRON_HELMET = registerItem("horned_iron_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.HELMET));
+		HORNED_STEEL_HELMET = registerItem("horned_steel_helmet", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.STEEL, ArmorType.HELMET));
+		HORNED_GOLDEN_HELMET = registerItem("horned_golden_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.GOLD, ArmorType.HELMET));
+		HORNED_DIAMOND_HELMET = registerItem("horned_diamond_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.DIAMOND, ArmorType.HELMET));
+		HORNED_NETHERITE_HELMET = registerItem("horned_netherite_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET).fireResistant());
+		HORNED_TURTLE_HELMET = registerItem("horned_turtle_helmet", Item::new, new Item.Properties().humanoidArmor(ArmorMaterials.TURTLE_SCUTE, ArmorType.HELMET));
 		STEEL_HELMET = registerItem("steel_helmet", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.STEEL, ArmorType.HELMET));
 		STEEL_CHESTPLATE = registerItem("steel_chestplate", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.STEEL, ArmorType.CHESTPLATE));
 		STEEL_LEGGINGS = registerItem("steel_leggings", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.STEEL, ArmorType.LEGGINGS));
@@ -1973,6 +2006,8 @@ public final class ReticulaItems {
 				new Item.Properties().spawns(ReticulaEntities.BUTTERFLY).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 		CRAB_SPAWN_EGG = registerItem("crab_spawn_egg", SpawnEggItem::new,
 				new Item.Properties().spawns(ReticulaEntities.CRAB).dispensed(DispenseBehaviorIds.SPAWN_EGG));
+		BROWN_BEAR_SPAWN_EGG = registerItem("brown_bear_spawn_egg", SpawnEggItem::new,
+				new Item.Properties().spawns(ReticulaEntities.BROWN_BEAR).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 		LARGEMOUTH_BASS_SPAWN_EGG = registerItem("largemouth_bass_spawn_egg", SpawnEggItem::new,
 				new Item.Properties().spawns(ReticulaEntities.LARGEMOUTH_BASS).dispensed(DispenseBehaviorIds.SPAWN_EGG));
 		BLUEGILL_SPAWN_EGG = registerItem("bluegill_spawn_egg", SpawnEggItem::new,
@@ -2363,6 +2398,9 @@ public final class ReticulaItems {
 		WILD_COFFEE = registerItem("wild_coffee", p -> new BlockItem(ReticulaBlocks.WILD_COFFEE, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		WILD_PEPPERS = registerItem("wild_peppers", p -> new BlockItem(ReticulaBlocks.WILD_PEPPERS, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		WILD_BLUEBERRIES = registerItem("wild_blueberries", p -> new BlockItem(ReticulaBlocks.WILD_BLUEBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		WILD_STRAWBERRIES = registerItem("wild_strawberries", p -> new BlockItem(ReticulaBlocks.WILD_STRAWBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		WILD_RASPBERRIES = registerItem("wild_raspberries", p -> new BlockItem(ReticulaBlocks.WILD_RASPBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		WILD_BLACKBERRIES = registerItem("wild_blackberries", p -> new BlockItem(ReticulaBlocks.WILD_BLACKBERRIES, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		COFFEE_CHERRIES = registerItem("coffee_cherries", Item::new, new ReticulaItemProperties().meal(1, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		ROASTED_COFFEE_BEANS = registerItem("roasted_coffee_beans", Item::new, new ReticulaItemProperties().meal(1, 0.1F, new MobEffectInstance(MobEffects.SPEED, 600)));
 		WILD_TEA_BUSH = registerItem("wild_tea_bush", p -> new BlockItem(ReticulaBlocks.WILD_TEA_BUSH, p), new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW));
@@ -2372,7 +2410,17 @@ public final class ReticulaItems {
 		BLACK_TEA_LEAVES = registerItem("black_tea_leaves", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		CHILI_PEPPER = registerItem("chili_pepper", Item::new, new ReticulaItemProperties().meal(2, 0.2F).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 		BLUEBERRIES = registerItem("blueberries", p -> new BlockItem(ReticulaBlocks.WILD_BLUEBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		STRAWBERRY = registerItem("strawberry", p -> new BlockItem(ReticulaBlocks.WILD_STRAWBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		RASPBERRIES = registerItem("raspberries", p -> new BlockItem(ReticulaBlocks.WILD_RASPBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
+		BLACKBERRIES = registerItem("blackberries", p -> new BlockItem(ReticulaBlocks.WILD_BLACKBERRIES, p), new ReticulaItemProperties().meal(2, 0.1F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		SEASHELL = registerItem("seashell", Item::new, new Item.Properties());
+		CRAB_EGGS = registerBlockItem("crab_eggs", ReticulaBlocks.CRAB_EGGS);
+		CRAB_SHELL = registerItem("crab_shell", Item::new, new Item.Properties());
+		CRAB_SHELL_HELMET = registerItem("crab_shell_helmet", Item::new, new Item.Properties().humanoidArmor(ReticulaArmorMaterials.CRAB_SHELL, ArmorType.HELMET));
+		CRAB_BUCKET = registerItem("crab_bucket",
+				p -> new MobBucketItem(ReticulaEntities.CRAB, Fluids.WATER, SoundEvents.BUCKET_EMPTY_FISH, p),
+				new Item.Properties().stacksTo(1).component(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY)
+						.dispensed(DispenseBehaviorIds.FILLED_BUCKET));
 		CRAB_CLAW = registerItem("crab_claw", Item::new, new Item.Properties().attributes(ItemAttributeModifiers.builder()
 				.add(Attributes.BLOCK_INTERACTION_RANGE, new AttributeModifier(Reticula.id("crab_claw_reach"), 3.0,
 						AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.OFFHAND)
@@ -3214,7 +3262,7 @@ public final class ReticulaItems {
 		STRIPPED_WARPED_STUMP = registerBlockItem("stripped_warped_stump", ReticulaBlocks.STRIPPED_WARPED_STUMP);
 
 	}
-
+
 	private static void addMoldAlias(final String oldId, final String id) {
 		BuiltInRegistries.ITEM.addAlias(Reticula.id(oldId), Reticula.id(id));
 	}
@@ -3234,6 +3282,7 @@ public final class ReticulaItems {
 	}
 
 	public static void bootstrap() {
+		CopperCanItem.registerStorage(COPPER_CAN);
 		FluidStorage.combinedItemApiProvider(WOODEN_BUCKET)
 				.register(context -> new EmptyItemFluidStorage(context, WOODEN_WATER_BUCKET, Fluids.WATER, FluidConstants.BUCKET));
 		FluidStorage.combinedItemApiProvider(WOODEN_WATER_BUCKET)
@@ -3286,8 +3335,7 @@ public final class ReticulaItems {
 					output.insertAfter(CUPRONICKEL_HEATING_COIL, STEEL_CASING);
 					output.insertAfter(STEEL_CASING, RIBBED_CASING);
 					output.insertAfter(RIBBED_CASING, LID_CASING);
-					output.insertAfter(LID_CASING, FIRE_BRICKS);
-					output.insertAfter(FIRE_BRICKS, MACHINE_CONTROLS);
+					output.insertAfter(LID_CASING, MACHINE_CONTROLS);
 					output.insertAfter(MACHINE_CONTROLS, ITEM_HATCH);
 					output.insertAfter(ITEM_HATCH, PIPE_HATCH);
 					output.insertAfter(PIPE_HATCH, POWER_HATCH);
@@ -3399,6 +3447,7 @@ public final class ReticulaItems {
 					output.insertAfter(EEL_BUCKET, CAVEFISH_BUCKET);
 					output.insertBefore(Items.BUCKET, WOODEN_BUCKET);
 					output.insertAfter(Items.WATER_BUCKET, WOODEN_WATER_BUCKET);
+					output.insertBefore(Items.BUCKET, COPPER_CAN);
 					output.insertBefore(Items.BUNDLE, BARK_BASKET);
 					output.insertAfter(BARK_BASKET, TABLE_CLOTH);
 					output.insertAfter(Items.LAVA_BUCKET, VOID_BRINE_BUCKET);
@@ -3815,6 +3864,15 @@ public final class ReticulaItems {
 					output.insertAfter(DIAMOND_KNIFE, NETHERITE_KNIFE);
 					output.insertAfter(Items.IRON_SWORD, STEEL_SWORD);
 					output.insertAfter(Items.IRON_SPEAR, STEEL_SPEAR);
+					output.insertAfter(Items.TURTLE_HELMET, HORNED_LEATHER_HELMET);
+					output.insertAfter(HORNED_LEATHER_HELMET, HORNED_CHAINMAIL_HELMET);
+					output.insertAfter(HORNED_CHAINMAIL_HELMET, HORNED_COPPER_HELMET);
+					output.insertAfter(HORNED_COPPER_HELMET, HORNED_IRON_HELMET);
+					output.insertAfter(HORNED_IRON_HELMET, HORNED_STEEL_HELMET);
+					output.insertAfter(HORNED_STEEL_HELMET, HORNED_GOLDEN_HELMET);
+					output.insertAfter(HORNED_GOLDEN_HELMET, HORNED_DIAMOND_HELMET);
+					output.insertAfter(HORNED_DIAMOND_HELMET, HORNED_NETHERITE_HELMET);
+					output.insertAfter(HORNED_NETHERITE_HELMET, HORNED_TURTLE_HELMET);
 					output.insertAfter(Items.LEATHER_BOOTS, CLOTH_HELMET);
 					output.insertAfter(CLOTH_HELMET, CLOTH_CHESTPLATE);
 					output.insertAfter(CLOTH_CHESTPLATE, CLOTH_LEGGINGS);
@@ -4001,6 +4059,9 @@ public final class ReticulaItems {
 				.register(output -> {
 					output.insertAfter(Items.DRIED_KELP, TERMITE_FUNGUS);
 					output.insertAfter(Items.SWEET_BERRIES, BLUEBERRIES);
+					output.insertAfter(BLUEBERRIES, STRAWBERRY);
+					output.insertAfter(STRAWBERRY, RASPBERRIES);
+					output.insertAfter(RASPBERRIES, BLACKBERRIES);
 					output.insertAfter(Items.COOKED_COD, COD_FILLET);
 					output.insertAfter(Items.BEETROOT, CHILI_PEPPER);
 					output.insertAfter(CHILI_PEPPER, COFFEE_CHERRIES);
@@ -4189,6 +4250,9 @@ public final class ReticulaItems {
 					output.insertAfter(WILD_COFFEE, WILD_TEA_BUSH);
 					output.insertAfter(WILD_TEA_BUSH, WILD_PEPPERS);
 					output.insertAfter(WILD_PEPPERS, WILD_BLUEBERRIES);
+					output.insertAfter(WILD_BLUEBERRIES, WILD_STRAWBERRIES);
+					output.insertAfter(WILD_STRAWBERRIES, WILD_RASPBERRIES);
+					output.insertAfter(WILD_RASPBERRIES, WILD_BLACKBERRIES);
 					output.insertAfter(WILD_RICE, SANDY_SHRUB);
 					output.insertAfter(SANDY_SHRUB, RED_MUSHROOM_COLONY);
 					output.insertAfter(RED_MUSHROOM_COLONY, BROWN_MUSHROOM_COLONY);
@@ -4515,6 +4579,7 @@ public final class ReticulaItems {
 					output.insertAfter(MOOBLOOM_SPAWN_EGG, MOOLIP_SPAWN_EGG);
 					output.insertAfter(Items.BAT_SPAWN_EGG, BUTTERFLY_SPAWN_EGG);
 					output.insertAfter(Items.COW_SPAWN_EGG, CRAB_SPAWN_EGG);
+					output.insertAfter(Items.POLAR_BEAR_SPAWN_EGG, BROWN_BEAR_SPAWN_EGG);
 					output.insertAfter(Items.TROPICAL_FISH_SPAWN_EGG, LARGEMOUTH_BASS_SPAWN_EGG);
 					output.insertAfter(LARGEMOUTH_BASS_SPAWN_EGG, BLUEGILL_SPAWN_EGG);
 					output.insertAfter(BLUEGILL_SPAWN_EGG, RAINBOW_TROUT_SPAWN_EGG);

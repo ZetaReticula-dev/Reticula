@@ -494,6 +494,7 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.TALL_CHAIR);
 			output.accept(ReticulaItems.WOODEN_BUCKET);
 			output.accept(ReticulaItems.WOODEN_WATER_BUCKET);
+			output.accept(ReticulaItems.COPPER_CAN);
 			output.accept(ReticulaItems.BARK);
 		});
 	}
@@ -619,6 +620,9 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.WILD_TEA_BUSH);
 			output.accept(ReticulaItems.WILD_PEPPERS);
 			output.accept(ReticulaItems.WILD_BLUEBERRIES);
+			output.accept(ReticulaItems.WILD_STRAWBERRIES);
+			output.accept(ReticulaItems.WILD_RASPBERRIES);
+			output.accept(ReticulaItems.WILD_BLACKBERRIES);
 			output.accept(ReticulaItems.SANDY_SHRUB);
 			output.accept(ReticulaItems.TERMITE_MOUND);
 			output.accept(ReticulaItems.TERMITE_NEST);
@@ -696,7 +700,6 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.CUT_BRASS);
 			output.accept(ReticulaItems.CUT_BRASS_STAIRS);
 			output.accept(ReticulaItems.CUT_BRASS_SLAB);
-			output.accept(ReticulaItems.FIRE_BRICKS);
 			output.accept(ReticulaItems.REINFORCED_GLASS);
 			output.accept(ReticulaItems.CASTING_TABLE);
 			output.accept(ReticulaItems.CASTING_BASIN);
@@ -990,6 +993,9 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.ONION);
 			output.accept(ReticulaItems.CHILI_PEPPER);
 			output.accept(ReticulaItems.BLUEBERRIES);
+			output.accept(ReticulaItems.STRAWBERRY);
+			output.accept(ReticulaItems.RASPBERRIES);
+			output.accept(ReticulaItems.BLACKBERRIES);
 			output.accept(ReticulaItems.COFFEE_CHERRIES);
 			output.accept(ReticulaItems.ROASTED_COFFEE_BEANS);
 			output.accept(ReticulaItems.TEA_SEEDS);
@@ -1138,6 +1144,10 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.GLOW_SQUID_BUCKET);
 			output.accept(ReticulaItems.SEASHELL);
 			output.accept(ReticulaItems.CRAB_CLAW);
+			output.accept(ReticulaItems.CRAB_EGGS);
+			output.accept(ReticulaItems.CRAB_SHELL);
+			output.accept(ReticulaItems.CRAB_SHELL_HELMET);
+			output.accept(ReticulaItems.CRAB_BUCKET);
 		});
 	}
 
@@ -1173,6 +1183,15 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.CLOTH_CHESTPLATE);
 			output.accept(ReticulaItems.CLOTH_LEGGINGS);
 			output.accept(ReticulaItems.CLOTH_BOOTS);
+			output.accept(ReticulaItems.HORNED_LEATHER_HELMET);
+			output.accept(ReticulaItems.HORNED_CHAINMAIL_HELMET);
+			output.accept(ReticulaItems.HORNED_COPPER_HELMET);
+			output.accept(ReticulaItems.HORNED_IRON_HELMET);
+			output.accept(ReticulaItems.HORNED_STEEL_HELMET);
+			output.accept(ReticulaItems.HORNED_GOLDEN_HELMET);
+			output.accept(ReticulaItems.HORNED_DIAMOND_HELMET);
+			output.accept(ReticulaItems.HORNED_NETHERITE_HELMET);
+			output.accept(ReticulaItems.HORNED_TURTLE_HELMET);
 			output.accept(ReticulaItems.STEEL_HELMET);
 			output.accept(ReticulaItems.STEEL_CHESTPLATE);
 			output.accept(ReticulaItems.STEEL_LEGGINGS);
@@ -1275,6 +1294,7 @@ public class ReticulaCreativeTabs {
 			output.accept(ReticulaItems.MOOLIP_SPAWN_EGG);
 			output.accept(ReticulaItems.BUTTERFLY_SPAWN_EGG);
 			output.accept(ReticulaItems.CRAB_SPAWN_EGG);
+			output.accept(ReticulaItems.BROWN_BEAR_SPAWN_EGG);
 			output.accept(ReticulaItems.LARGEMOUTH_BASS_SPAWN_EGG);
 			output.accept(ReticulaItems.BLUEGILL_SPAWN_EGG);
 			output.accept(ReticulaItems.RAINBOW_TROUT_SPAWN_EGG);

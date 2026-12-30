@@ -1,5 +1,7 @@
 package usa.reticula.blocks.custom.smelting;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -16,13 +18,17 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 
 import org.jspecify.annotations.Nullable;
 
+import usa.reticula.items.ReticulaItems;
+import usa.reticula.items.custom.CopperCanItem;
+
 /**
  * A smelter's fuel tank: part of the wall, holds up to 4 buckets of lava. Lava bucket in, empty bucket out (and the
- * reverse), like filling a cauldron; an empty hand shows how full it is.
+ * reverse), like filling a cauldron; a copper can moves 90 mB at a time; an empty hand shows how full it is.
  */
 public class SmelterTankBlock extends BaseEntityBlock {
 	public SmelterTankBlock(final BlockBehaviour.Properties properties) {
@@ -52,6 +58,21 @@ public class SmelterTankBlock extends BaseEntityBlock {
 				}
 				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.LAVA_BUCKET)));
 				level.playSound(null, pos, SoundEvents.BUCKET_FILL_LAVA, SoundSource.BLOCKS, 1.0F, 1.0F);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (stack.is(ReticulaItems.COPPER_CAN)) {
+			final FluidVariant held = CopperCanItem.fluid(stack);
+			if (!held.isBlank() && !held.isOf(Fluids.LAVA)) {
+				return InteractionResult.FAIL;
+			}
+			if (!level.isClientSide()) {
+				if (held.isBlank() ? !tank.drainLava(CopperCanItem.MB) : !tank.fill(CopperCanItem.MB)) {
+					return InteractionResult.FAIL;
+				}
+				final FluidVariant result = held.isBlank() ? FluidVariant.of(Fluids.LAVA) : FluidVariant.blank();
+				player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, CopperCanItem.with(stack, result)));
+				level.playSound(null, pos, held.isBlank() ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 1.0F, 1.0F);
 			}
 			return InteractionResult.SUCCESS;
 		}
