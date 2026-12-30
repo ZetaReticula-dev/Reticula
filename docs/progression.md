@@ -1,7 +1,7 @@
 # Progression
 
 Early game is deliberately slowed (modeled on Raspberry/Matcha Flavoured; reworked 2026-12-20). New players get the
-**Field Guide** (`field_guide`, `guide/field_guide/`, friendly field-notes voice, one chapter per age; `FieldGuideEvents` gives it once on
+**Field Guide** (`field_guide`, `guide/field_guide/`, friendly field-notes voice, one chapter per age up to copper, then a page sending players to Forging For Dummies (no smelter or steel info here) and a last chapter listing every other craftable book. Keep the intro to one page and the chapters to seven, or the contents leave page 2; `FieldGuideEvents` gives it once on
 first join via a player tag; 2 bark + hemp string re-crafts it; its leather-and-twine page background `textures/gui/guide/field_guide.png` and item texture come from `dev_textures/field_guide/`). Order:
 **Flint:** `loose_rock`/`loose_flint` (`LooseRockBlock`, carpet-like, no collision, worldgen `patch_loose_*`: random surface tries kept only with water within 2 blocks, in every overworld biome but oceans,
 so they line rivers, lakes and beaches; placeholder models with vanilla textures) drop `rock`/flint. Away from water: `patch_loose_rock_rocky` (rocks on stone/gravel/coarse dirt/tuff surfaces), `patch_loose_flint_gravel`, and `cave_loose_rock`/`cave_deepslate_loose_rock` on cave floors. Retextured variants (`mossy_`, `sandstone_`, `red_sandstone_`, `deepslate_`, `blackstone_`, `end_stone_loose_rock`) all drop `rock` and are knapping surfaces; placement per biome in `docs/living-world.md`. Right-click flint on `#reticula:knapping_surfaces`
