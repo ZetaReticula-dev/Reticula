@@ -30,15 +30,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Copied from {@code StonecutterBlock}, opening {@link SawmillMenu}. The shape follows the model (Woodworks' sawmill
- * layout): a half-depth housing at the back and the low rail the blade sits over, facing the placer.
+ * Copied from {@code StonecutterBlock}, opening {@link SawmillMenu}. The shape follows the model: a low base, a post
+ * on each side and the crossbeam between them. The blade has no collision, like the stonecutter's.
  */
 public class SawmillBlock extends Block {
 	private static final Component CONTAINER_TITLE = Component.translatable("container.reticula.sawmill");
 	public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
 	private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Shapes.or(
-			Block.box(0.0, 0.0, 9.0, 16.0, 16.0, 16.0),
-			Block.box(7.0, 0.0, 0.0, 9.0, 2.0, 9.0)));
+			Block.box(0.0, 0.0, 0.0, 16.0, 7.0, 16.0),
+			Block.box(1.0, 7.0, 6.0, 5.0, 16.0, 10.0),
+			Block.box(11.0, 7.0, 6.0, 15.0, 16.0, 10.0),
+			Block.box(5.0, 13.0, 7.0, 11.0, 15.0, 9.0)));
 
 	public SawmillBlock(final BlockBehaviour.Properties properties) {
 		super(properties);
