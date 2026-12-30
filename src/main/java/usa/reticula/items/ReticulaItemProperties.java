@@ -4,7 +4,10 @@ import java.util.List;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
@@ -18,6 +21,8 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 
 import usa.reticula.Reticula;
 
@@ -38,6 +43,13 @@ public class ReticulaItemProperties extends Item.Properties {
 	public Item.Properties drink(final int nutrition, final float saturation, final MobEffectInstance... effects) {
 		final FoodProperties food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build();
 		return this.food(food, Consumables.defaultDrink().onConsume(new ApplyStatusEffectsConsumeEffect(List.of(effects))).build());
+	}
+
+	public Item.Properties flowerCrown() {
+		return this.stacksTo(1).component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD)
+				.setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER)
+				.setAsset(ResourceKey.create(EquipmentAssets.ROOT_ID, Reticula.id("flower_crown")))
+				.build());
 	}
 
 	public Item.Properties hammer(final ToolMaterial material, final float attackDamageBaseline, final float attackSpeedBaseline) {

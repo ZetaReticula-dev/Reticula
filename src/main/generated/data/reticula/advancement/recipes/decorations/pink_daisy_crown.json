@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pink_daisy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "reticula:pink_daisy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "reticula:pink_daisy_crown"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pink_daisy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "reticula:pink_daisy_crown"
+    ]
+  }
+}
