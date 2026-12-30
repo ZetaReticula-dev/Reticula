@@ -185,7 +185,7 @@ It waits at the heart of the **Orrery** in the Hollow Heart: a floating observat
 
 **Fallen stars** appear in the Aurora Barrens: craters with a glowing ore core that cools over a few in-game days.
 - Mine *raw starmetal*, melt it in a **cinder smelter** into **molten starmetal** (a violet-white hot glow, distinct from the other
-  molten metals; see [`smelting.md`](smelting.md)), and cast it with the existing casts. Same units: nugget 10 / ingot 90 / block 810.
+  molten metals; see [`smelting.md`](smelting.md)), and cast it with the existing molds. Same units: nugget 10 / ingot 90 / block 810.
 - **Tools** aren't just higher numbers. Each one gets one utility: the pickaxe *phases* (breaks the block behind the target too,
   sneak to turn off), the axe fells a whole quell, thren or vesh tree, the sword hits a little further.
 - **Armor set bonus, "Tethered":** the first time per day you fall into the void, you're pulled back to the last island you

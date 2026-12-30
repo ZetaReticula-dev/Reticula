@@ -20,7 +20,7 @@ import org.jspecify.annotations.Nullable;
  * One tick of a faucet pouring into a run of {@link CastingChannelBlock}s: every channel the metal passes and how much
  * each casting block under them gets. The faucet's usual rate is split between all castings that can take the metal. A
  * new casting only joins in when the smelter still holds enough to finish it on top of the ones already filling, so
- * running short leaves one part-filled cast at most, as pouring straight from a faucet does.
+ * running short leaves one part-filled mold at most, as pouring straight from a faucet does.
  */
 record ChannelPour(List<CastingChannelBlockEntity> channels, Map<CastingBlockEntity, Integer> shares) {
 	/** The longest run a faucet feeds; it is walked every tick of the pour. */

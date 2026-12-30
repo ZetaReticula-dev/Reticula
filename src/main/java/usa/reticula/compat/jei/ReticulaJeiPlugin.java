@@ -18,6 +18,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
 
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
@@ -29,8 +30,7 @@ import net.minecraft.world.level.Level;
 
 import usa.reticula.Reticula;
 import usa.reticula.blocks.custom.FletchingTableMenu;
-import usa.reticula.blocks.custom.ToolBenchMenu;
-import usa.reticula.blocks.custom.client.AssemblyAnvilScreen;
+import usa.reticula.blocks.custom.client.ToolBenchScreen;
 import usa.reticula.blocks.custom.client.FletchingTableScreen;
 import usa.reticula.blocks.custom.cooking.CookingPotBlockEntity;
 import usa.reticula.blocks.custom.cooking.CookingPotMenu;
@@ -77,8 +77,8 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 				new SawmillCategory(),
 				new MeltingCategory(),
 				new AlloyingCategory(),
-				new CastShapingCategory(JeiTypes.TOOL_BENCH, "tool_bench"),
-				new CastShapingCategory(JeiTypes.CAST_PRESSING, "cast_pressing"),
+				new MoldShapingCategory(JeiTypes.TOOL_BENCH, "tool_bench"),
+				new MoldShapingCategory(JeiTypes.CAST_PRESSING, "cast_pressing"),
 				new CastingTableCategory(),
 				new CastingBasinCategory(),
 				new AssemblyCategory(),
@@ -99,8 +99,8 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 		registration.addRecipes(JeiTypes.INFUSING, synced(level, ReticulaRecipes.INFUSING));
 		registration.addRecipes(JeiTypes.CLAY_FURNACE, ClayFurnaceCategory.entries(synced(level, ReticulaRecipes.CLAY_SMELTING), synced(level, RecipeType.SMELTING)));
 		registration.addRecipes(JeiTypes.ALLOYING, AlloyingCategory.entries());
-		registration.addRecipes(JeiTypes.TOOL_BENCH, CastShapingCategory.toolBenchEntries());
-		registration.addRecipes(JeiTypes.CAST_PRESSING, CastShapingCategory.pressingEntries());
+		registration.addRecipes(JeiTypes.TOOL_BENCH, MoldShapingCategory.toolBenchEntries());
+		registration.addRecipes(JeiTypes.CAST_PRESSING, MoldShapingCategory.pressingEntries());
 		registration.addRecipes(JeiTypes.ASSEMBLY, AssemblyCategory.entries());
 		registration.addRecipes(JeiTypes.FLETCHING, FletchingCategory.entries(level.registryAccess()));
 	}
@@ -129,7 +129,7 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 		registration.addCraftingStation(JeiTypes.CASTING_BASIN, ReticulaItems.CASTING_BASIN);
 		registration.addCraftingStation(JeiTypes.TOOL_BENCH, ReticulaItems.TOOL_BENCH);
 		registration.addCraftingStation(JeiTypes.CAST_PRESSING, ReticulaItems.CASTING_TABLE);
-		registration.addCraftingStation(JeiTypes.ASSEMBLY, ReticulaItems.ASSEMBLY_ANVIL);
+		registration.addCraftingStation(JeiTypes.ASSEMBLY, ReticulaItems.TOOL_BENCH);
 		registration.addCraftingStation(JeiTypes.INFUSING, ReticulaItems.ENCHANTING_INFUSER);
 		registration.addCraftingStation(JeiTypes.CLAY_FURNACE, ReticulaItems.CLAY_FURNACE);
 		registration.addCraftingStation(JeiTypes.FLETCHING, Items.FLETCHING_TABLE, ReticulaItems.OAK_FLETCHING_TABLE, ReticulaItems.SPRUCE_FLETCHING_TABLE,
@@ -157,8 +157,7 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 				0, TeaPotBlockEntity.INPUT_SLOTS + 1, TeaPotBlockEntity.SLOT_COUNT, PLAYER_SLOTS);
 		registration.addRecipeTransferHandler(SawmillMenu.class, ReticulaMenus.SAWMILL, JeiTypes.SAWMILL,
 				SawmillMenu.INPUT_SLOT, 1, SawmillMenu.RESULT_SLOT + 1, PLAYER_SLOTS);
-		registration.addRecipeTransferHandler(ToolBenchMenu.class, ReticulaMenus.TOOL_BENCH, JeiTypes.TOOL_BENCH,
-				ToolBenchMenu.PATTERN_SLOT, 1, ToolBenchMenu.RESULT_SLOT + 1, PLAYER_SLOTS);
+		registration.addRecipeTransferHandler(new MoldTransferInfo(registration.getTransferHelper()));
 		registration.addRecipeTransferHandler(FletchingTableMenu.class, ReticulaMenus.FLETCHING_TABLE, JeiTypes.FLETCHING,
 				FletchingTableMenu.HEAD_SLOT, 3, FletchingTableMenu.RESULT_SLOT + 1, PLAYER_SLOTS);
 		registration.addRecipeTransferHandler(new AssemblyTransferInfo(registration.getTransferHelper()));
@@ -168,8 +167,14 @@ public final class ReticulaJeiPlugin implements IModPlugin {
 	public void registerGuiHandlers(final IGuiHandlerRegistration registration) {
 		registration.addRecipeClickArea(CookingPotScreen.class, 90, 27, 24, 16, JeiTypes.COOKING);
 		registration.addRecipeClickArea(TeaPotScreen.class, 90, 27, 24, 16, JeiTypes.STEEPING);
-		registration.addRecipeClickArea(AssemblyAnvilScreen.class, 121, 35, 17, 16, JeiTypes.ASSEMBLY);
 		registration.addRecipeClickArea(FletchingTableScreen.class, 72, 35, 32, 14, JeiTypes.FLETCHING);
+		// Keeps JEI's own buttons off the bench's tabs, which stand above its window.
+		registration.addGuiContainerHandler(ToolBenchScreen.class, new IGuiContainerHandler<ToolBenchScreen>() {
+			@Override
+			public List<Rect2i> getGuiExtraAreas(final ToolBenchScreen screen) {
+				return List.of(screen.tabArea());
+			}
+		});
 		// One screen class for every smelter: a bloomery opens recipes from its arrow, like a furnace, and the others from their lava gauge.
 		registration.addGuiContainerHandler(SmelterScreen.class, new IGuiContainerHandler<SmelterScreen>() {
 			@Override

@@ -1,0 +1,16 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:copper_spear_head",
+    "reticula:iron_spear_head",
+    "reticula:golden_spear_head",
+    "reticula:netherite_spear_head",
+    "reticula:steel_spear_head"
+  ],
+  "cooling_time": 89,
+  "metal": "debris",
+  "result": {
+    "id": "reticula:spear_head_netherite_scrap_mold"
+  }
+}

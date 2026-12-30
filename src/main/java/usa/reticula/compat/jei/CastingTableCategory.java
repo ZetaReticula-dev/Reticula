@@ -9,7 +9,7 @@ import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import usa.reticula.blocks.custom.smelting.CastingTableRecipe;
-import usa.reticula.blocks.custom.smelting.Casts;
+import usa.reticula.blocks.custom.smelting.Molds;
 
 final class CastingTableCategory extends AbstractRecipeCategory<RecipeHolder<CastingTableRecipe>> {
 	private static final int WIDTH = 124;
@@ -22,10 +22,11 @@ final class CastingTableCategory extends AbstractRecipeCategory<RecipeHolder<Cas
 	public void setRecipe(final IRecipeLayoutBuilder builder, final RecipeHolder<CastingTableRecipe> holder, final IFocusGroup focuses) {
 		final CastingTableRecipe recipe = holder.value();
 		JeiLayout.metal(builder.addInputSlot(1, 6), recipe.metal(), recipe.amount());
-		// One recipe can list a sand cast and an iron cast, so whether it survives is read from the item on show.
-		recipe.cast().ifPresent(cast -> builder.addInputSlot(37, 6).setStandardSlotBackground().add(cast)
+		// One recipe can list molds of every tier, so whether it survives is read from the item on show.
+		recipe.cast().ifPresent(mold -> builder.addInputSlot(37, 6).setStandardSlotBackground().add(mold)
 				.addRichTooltipCallback((slot, tooltip) -> slot.getDisplayedItemStack().ifPresent(stack -> tooltip.add(
-						JeiLayout.text(recipe.keepComponents() ? "casting.upgraded" : stack.is(Casts.SURVIVES_POURING) ? "kept" : "used_up")))));
+						recipe.keepComponents() ? JeiLayout.text("casting.upgraded") : !stack.is(Molds.SURVIVES_POURING) ? JeiLayout.text("used_up")
+								: stack.isDamageableItem() ? JeiLayout.text("casting.uses", stack.getMaxDamage()) : JeiLayout.text("kept")))));
 		final IRecipeSlotBuilder output = builder.addOutputSlot(97, 6).setOutputSlotBackground().add(recipe.result());
 		if (recipe.keepComponents()) {
 			output.addRichTooltipCallback((slot, tooltip) -> tooltip.add(JeiLayout.text("casting.keeps")));

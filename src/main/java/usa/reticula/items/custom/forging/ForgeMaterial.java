@@ -16,7 +16,7 @@ import usa.reticula.Reticula;
  * A material a forged part can be made of. Each one wraps the vanilla {@link ToolMaterial} of the same tier, so its
  * stats (durability, speed, damage, mining tier) come straight from vanilla once parts are assembled into tools. Stone
  * is the one material the tool bench cuts parts from: its {@code repairItems} tag (cobblestone / blackstone / cobbled
- * deepslate) is what the bench's material slot takes. Metal parts only come from pouring molten metal into a cast (see
+ * deepslate) is what the bench's material slot takes. Metal parts only come from pouring molten metal into a mold (see
  * {@code CastingTableRecipe}). Every part is one item per material and shape, named like vanilla's tools
  * ({@code stone_}, {@code copper_}, {@code iron_}, {@code golden_}, ...), which is how {@link #ofPart} reads it back.
  * Steel is the one material vanilla has no {@link ToolMaterial} for: its own sits between iron and diamond (iron's
@@ -49,11 +49,6 @@ public enum ForgeMaterial implements StringRepresentable {
 
 	public boolean matches(final ItemStack stack) {
 		return stack.is(this.toolMaterial.repairItems());
-	}
-
-	/** Whether the tool bench takes this stack as material: stone's repair items. */
-	public static boolean isBenchMaterial(final ItemStack stack) {
-		return STONE.matches(stack);
 	}
 
 	/**

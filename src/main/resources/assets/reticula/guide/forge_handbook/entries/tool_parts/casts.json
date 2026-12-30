@@ -1,28 +1,37 @@
 {
-  "name": "guide.reticula.blank_casts.title",
-  "icon": "reticula:blank_sand_cast",
+  "name": "guide.reticula.casts.title",
+  "icon": "reticula:pickaxe_head_clay_mold",
   "sort": 5,
   "pages": [
     {
-      "type": "recipe",
-      "recipes": [
-        "reticula:blank_sand_cast",
-        "reticula:blank_sand_cast_from_red_sand"
-      ],
-      "text": "guide.reticula.blank_casts.text"
+      "type": "bench",
+      "title": "guide.reticula.clay_casts.title",
+      "text": "guide.reticula.clay_casts.text",
+      "rows": [
+        {
+          "pattern": "minecraft:clay_ball",
+          "result": "reticula:pickaxe_head_clay_mold"
+        },
+        {
+          "pattern": "minecraft:clay_ball",
+          "result": "reticula:ingot_clay_mold"
+        }
+      ]
     },
     {
       "type": "bench",
-      "title": "guide.reticula.sand_casts.title",
-      "text": "guide.reticula.sand_casts.text",
+      "title": "guide.reticula.fireclay_casts.title",
+      "text": "guide.reticula.fireclay_casts.text",
       "rows": [
         {
-          "pattern": "reticula:blank_sand_cast",
-          "result": "reticula:ingot_sand_cast"
+          "pattern": "reticula:fireclay_brick",
+          "material": "reticula:copper_pickaxe_head",
+          "result": "reticula:pickaxe_head_fireclay_mold"
         },
         {
-          "pattern": "reticula:blank_sand_cast",
-          "result": "reticula:pickaxe_head_sand_cast"
+          "pattern": "reticula:fireclay_brick",
+          "material": "minecraft:copper_ingot",
+          "result": "reticula:ingot_fireclay_mold"
         }
       ]
     }

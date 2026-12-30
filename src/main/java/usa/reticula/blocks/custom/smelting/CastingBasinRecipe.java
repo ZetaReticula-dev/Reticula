@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 
 import usa.reticula.recipes.ReticulaRecipes;
 
-/** A pour into a casting basin ({@code reticula:casting_basin}): {@link CastingTableRecipe} without a cast. */
+/** A pour into a casting basin ({@code reticula:casting_basin}): {@link CastingTableRecipe} without a mold. */
 public record CastingBasinRecipe(MoltenMetal metal, int amount, ItemStackTemplate result, int coolingTime) implements Recipe<CastingInput> {
 	public static final MapCodec<CastingBasinRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 			MoltenMetal.CODEC.fieldOf("metal").forGetter(CastingBasinRecipe::metal),

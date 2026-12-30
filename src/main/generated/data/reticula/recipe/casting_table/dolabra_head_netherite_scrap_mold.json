@@ -1,0 +1,15 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:iron_dolabra_head",
+    "reticula:golden_dolabra_head",
+    "reticula:netherite_dolabra_head",
+    "reticula:steel_dolabra_head"
+  ],
+  "cooling_time": 89,
+  "metal": "debris",
+  "result": {
+    "id": "reticula:dolabra_head_netherite_scrap_mold"
+  }
+}

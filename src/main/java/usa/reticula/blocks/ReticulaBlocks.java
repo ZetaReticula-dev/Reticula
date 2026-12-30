@@ -565,7 +565,6 @@ public class ReticulaBlocks {
 	public static final Block TOOL_BENCH;
 	public static final Block CRAFTING_BENCH;
 	public static final Block SAWMILL;
-	public static final Block ASSEMBLY_ANVIL;
 	public static final Block ENCHANTING_INFUSER;
 	public static final Block BRICK_FURNACE;
 	public static final Block BRICK_DRAIN;
@@ -1870,9 +1869,10 @@ public class ReticulaBlocks {
 		CORE_BURNER = registerBlock("core_burner", CoreBurnerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TNT));
 
 		TOOL_BENCH = registerBlock("tool_bench", ToolBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion());
+		// The assembly anvil became part of the tool bench on 2026-12-29.
+		BuiltInRegistries.BLOCK.addAlias(Reticula.id("assembly_anvil"), Reticula.id("tool_bench"));
 		CRAFTING_BENCH = registerBlock("crafting_bench", CraftingBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion());
 		SAWMILL = registerBlock("sawmill", SawmillBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE));
-		ASSEMBLY_ANVIL = registerBlock("assembly_anvil", AssemblyAnvilBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL));
 		ENCHANTING_INFUSER = registerBlock("enchanting_infuser", EnchantingInfuserBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE));
 		BRICK_FURNACE = registerBlock("brick_furnace", p -> new SmelterControlBlock(SmelterTier.BRICK, p), BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).lightLevel(Blocks.litBlockEmission(13)));
 		BRICK_DRAIN = registerBlock("brick_drain", SmelterDrainBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS));

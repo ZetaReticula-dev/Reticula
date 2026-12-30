@@ -78,7 +78,7 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
     private static final TagKey<Item> THREN_STALKS = TagKey.create(Registries.ITEM, Reticula.id("thren_stalks"));
     private static final TagKey<Item> VESH_STEMS = TagKey.create(Registries.ITEM, Reticula.id("vesh_stems"));
     private static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM, Reticula.id("knives"));
-    private static final int METAL_CAST_COST = 2 * MoltenMetal.INGOT;
+    private static final int SCRAP_MOLD_COST = MoltenMetal.INGOT;
 
     public ReticulaRecipeProvider(final FabricPackOutput output, final CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
@@ -2589,32 +2589,6 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                         .define('R', ReticulaItems.ROCK)
                         .unlockedBy(getHasName(ReticulaItems.ROCK), has(ReticulaItems.ROCK))
                         .save(this.output);
-                shaped(RecipeCategory.MISC, ReticulaItems.BLANK_TEMPLATE, 4)
-                        .pattern("PS")
-                        .pattern("SP")
-                        .define('P', ItemTags.PLANKS)
-                        .define('S', Items.STICK)
-                        .unlockedBy("has_planks", has(ItemTags.PLANKS))
-                        .save(this.output);
-
-                shaped(RecipeCategory.MISC, ReticulaItems.BLANK_SAND_CAST, 4)
-                        .pattern(" S ")
-                        .pattern("SXS")
-                        .pattern(" S ")
-                        .define('S', Items.STICK)
-                        .define('X', Items.SAND)
-                        .unlockedBy(getHasName(Items.SAND), has(Items.SAND))
-                        .save(this.output);
-
-                shaped(RecipeCategory.MISC, ReticulaItems.BLANK_SAND_CAST, 4)
-                        .pattern(" S ")
-                        .pattern("SXS")
-                        .pattern(" S ")
-                        .define('S', Items.STICK)
-                        .define('X', Items.RED_SAND)
-                        .unlockedBy(getHasName(Items.RED_SAND), has(Items.RED_SAND))
-                        .save(this.output, "blank_sand_cast_from_red_sand");
-
                 shapeless(RecipeCategory.MISC, ReticulaItems.FIRECLAY_BALL, 8)
                         .requires(Items.CLAY_BALL)
                         .requires(Items.SAND)
@@ -2859,8 +2833,8 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
 
                 shapeless(RecipeCategory.MISC, ReticulaItems.FORGE_HANDBOOK)
                         .requires(Items.BOOK)
-                        .requires(ReticulaItems.BLANK_TEMPLATE)
-                        .unlockedBy(getHasName(ReticulaItems.BLANK_TEMPLATE), has(ReticulaItems.BLANK_TEMPLATE))
+                        .requires(Items.CLAY_BALL)
+                        .unlockedBy(getHasName(Items.CLAY_BALL), has(Items.CLAY_BALL))
                         .save(this.output);
 
                 shapeless(RecipeCategory.MISC, ReticulaItems.COOK_BOOK)
@@ -2877,22 +2851,14 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
 
                 shapeless(RecipeCategory.MISC, ReticulaBlocks.TOOL_BENCH)
                         .requires(Blocks.CRAFTING_TABLE)
-                        .requires(ReticulaItems.BLANK_TEMPLATE)
-                        .unlockedBy(getHasName(ReticulaItems.BLANK_TEMPLATE), has(ReticulaItems.BLANK_TEMPLATE))
+                        .requires(Items.CLAY_BALL)
+                        .unlockedBy(getHasName(Items.CLAY_BALL), has(Items.CLAY_BALL))
                         .save(this.output);
 
                 shapeless(RecipeCategory.MISC, ReticulaBlocks.CRAFTING_BENCH)
                         .requires(Blocks.CRAFTING_TABLE)
                         .requires(Blocks.CHEST)
                         .unlockedBy(getHasName(Blocks.CRAFTING_TABLE), has(Blocks.CRAFTING_TABLE))
-                        .save(this.output);
-
-                shaped(RecipeCategory.MISC, ReticulaBlocks.ASSEMBLY_ANVIL)
-                        .pattern("III")
-                        .pattern(" B ")
-                        .define('I', Items.COPPER_INGOT)
-                        .define('B', Blocks.COPPER_BLOCK.weathering().pick(WeatheringCopper.WeatherState.UNAFFECTED))
-                        .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
                         .save(this.output);
 
                 shaped(RecipeCategory.DECORATIONS, ReticulaBlocks.XP_TANK)
@@ -4735,115 +4701,115 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ReticulaBlocks.STRIPPED_SOFTWOOD_LOG), has(ReticulaBlocks.STRIPPED_SOFTWOOD_LOG))
                         .save(this.output);
 
-                castingTable("copper_ingot", Ingredient.of(ReticulaItems.INGOT_SAND_CAST, ReticulaItems.INGOT_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.INGOT.castAmount(),
+                castingTable("copper_ingot", Ingredient.of(ReticulaItems.INGOT_CLAY_MOLD, ReticulaItems.INGOT_FIRECLAY_MOLD, ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.INGOT.castAmount(),
                         new ItemStackTemplate(Items.COPPER_INGOT));
-                castingTable("copper_nugget", Ingredient.of(ReticulaItems.NUGGET_SAND_CAST, ReticulaItems.NUGGET_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.NUGGET.castAmount(),
+                castingTable("copper_nugget", Ingredient.of(ReticulaItems.NUGGET_CLAY_MOLD, ReticulaItems.NUGGET_FIRECLAY_MOLD, ReticulaItems.NUGGET_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.NUGGET.castAmount(),
                         new ItemStackTemplate(Items.COPPER_NUGGET));
-                castingTable("copper_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_SAND_CAST, ReticulaItems.PICKAXE_HEAD_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.PICKAXE_HEAD.castAmount(),
+                castingTable("copper_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_CLAY_MOLD, ReticulaItems.PICKAXE_HEAD_FIRECLAY_MOLD, ReticulaItems.PICKAXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.PICKAXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_PICKAXE_HEAD));
-                castingTable("copper_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_SAND_CAST, ReticulaItems.AXE_HEAD_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.AXE_HEAD.castAmount(),
+                castingTable("copper_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_CLAY_MOLD, ReticulaItems.AXE_HEAD_FIRECLAY_MOLD, ReticulaItems.AXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.AXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_AXE_HEAD));
-                castingTable("copper_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_SAND_CAST, ReticulaItems.SHOVEL_HEAD_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.SHOVEL_HEAD.castAmount(),
+                castingTable("copper_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_CLAY_MOLD, ReticulaItems.SHOVEL_HEAD_FIRECLAY_MOLD, ReticulaItems.SHOVEL_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.SHOVEL_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_SHOVEL_HEAD));
-                castingTable("copper_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_SAND_CAST, ReticulaItems.HOE_HEAD_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.HOE_HEAD.castAmount(),
+                castingTable("copper_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_CLAY_MOLD, ReticulaItems.HOE_HEAD_FIRECLAY_MOLD, ReticulaItems.HOE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.HOE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_HOE_HEAD));
-                castingTable("copper_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_SAND_CAST, ReticulaItems.SWORD_BLADE_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.SWORD_BLADE.castAmount(),
+                castingTable("copper_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_CLAY_MOLD, ReticulaItems.SWORD_BLADE_FIRECLAY_MOLD, ReticulaItems.SWORD_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.SWORD_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_SWORD_BLADE));
-                castingTable("copper_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_SAND_CAST, ReticulaItems.SWORD_GUARD_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.SWORD_GUARD.castAmount(),
+                castingTable("copper_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_CLAY_MOLD, ReticulaItems.SWORD_GUARD_FIRECLAY_MOLD, ReticulaItems.SWORD_GUARD_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.SWORD_GUARD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_SWORD_GUARD));
-                castingTable("copper_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_SAND_CAST, ReticulaItems.SPEAR_HEAD_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.SPEAR_HEAD.castAmount(),
+                castingTable("copper_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_CLAY_MOLD, ReticulaItems.SPEAR_HEAD_FIRECLAY_MOLD, ReticulaItems.SPEAR_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.SPEAR_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_SPEAR_HEAD));
-                castingTable("copper_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_SAND_CAST, ReticulaItems.KNIFE_BLADE_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.KNIFE_BLADE.castAmount(),
+                castingTable("copper_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_CLAY_MOLD, ReticulaItems.KNIFE_BLADE_FIRECLAY_MOLD, ReticulaItems.KNIFE_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.KNIFE_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_KNIFE_BLADE));
-                castingTable("copper_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_SAND_CAST, ReticulaItems.HELMET_PLATE_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.HELMET_PLATE.castAmount(),
+                castingTable("copper_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_CLAY_MOLD, ReticulaItems.HELMET_PLATE_FIRECLAY_MOLD, ReticulaItems.HELMET_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.HELMET_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_HELM));
-                castingTable("copper_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_SAND_CAST, ReticulaItems.CHESTPLATE_PLATE_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
+                castingTable("copper_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_CLAY_MOLD, ReticulaItems.CHESTPLATE_PLATE_FIRECLAY_MOLD, ReticulaItems.CHESTPLATE_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_CHEST_PLATING));
-                castingTable("copper_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_SAND_CAST, ReticulaItems.LEGGINGS_PLATE_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.LEGGINGS_PLATE.castAmount(),
+                castingTable("copper_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_CLAY_MOLD, ReticulaItems.LEGGINGS_PLATE_FIRECLAY_MOLD, ReticulaItems.LEGGINGS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.LEGGINGS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_GREAVES));
-                castingTable("copper_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_SAND_CAST, ReticulaItems.BOOTS_PLATE_IRON_CAST), MoltenMetal.COPPER, ForgePartShape.BOOTS_PLATE.castAmount(),
+                castingTable("copper_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_CLAY_MOLD, ReticulaItems.BOOTS_PLATE_FIRECLAY_MOLD, ReticulaItems.BOOTS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.COPPER, ForgePartShape.BOOTS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.COPPER_SABATONS));
-                castingTable("gold_ingot", Ingredient.of(ReticulaItems.INGOT_SAND_CAST, ReticulaItems.INGOT_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.INGOT.castAmount(),
+                castingTable("gold_ingot", Ingredient.of(ReticulaItems.INGOT_CLAY_MOLD, ReticulaItems.INGOT_FIRECLAY_MOLD, ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.INGOT.castAmount(),
                         new ItemStackTemplate(Items.GOLD_INGOT));
-                castingTable("gold_nugget", Ingredient.of(ReticulaItems.NUGGET_SAND_CAST, ReticulaItems.NUGGET_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.NUGGET.castAmount(),
+                castingTable("gold_nugget", Ingredient.of(ReticulaItems.NUGGET_CLAY_MOLD, ReticulaItems.NUGGET_FIRECLAY_MOLD, ReticulaItems.NUGGET_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.NUGGET.castAmount(),
                         new ItemStackTemplate(Items.GOLD_NUGGET));
-                castingTable("golden_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_SAND_CAST, ReticulaItems.PICKAXE_HEAD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.PICKAXE_HEAD.castAmount(),
+                castingTable("golden_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_CLAY_MOLD, ReticulaItems.PICKAXE_HEAD_FIRECLAY_MOLD, ReticulaItems.PICKAXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.PICKAXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_PICKAXE_HEAD));
-                castingTable("golden_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_SAND_CAST, ReticulaItems.AXE_HEAD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.AXE_HEAD.castAmount(),
+                castingTable("golden_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_CLAY_MOLD, ReticulaItems.AXE_HEAD_FIRECLAY_MOLD, ReticulaItems.AXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.AXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_AXE_HEAD));
-                castingTable("golden_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_SAND_CAST, ReticulaItems.SHOVEL_HEAD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.SHOVEL_HEAD.castAmount(),
+                castingTable("golden_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_CLAY_MOLD, ReticulaItems.SHOVEL_HEAD_FIRECLAY_MOLD, ReticulaItems.SHOVEL_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.SHOVEL_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_SHOVEL_HEAD));
-                castingTable("golden_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_SAND_CAST, ReticulaItems.HOE_HEAD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.HOE_HEAD.castAmount(),
+                castingTable("golden_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_CLAY_MOLD, ReticulaItems.HOE_HEAD_FIRECLAY_MOLD, ReticulaItems.HOE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.HOE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_HOE_HEAD));
-                castingTable("golden_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_SAND_CAST, ReticulaItems.SWORD_BLADE_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.SWORD_BLADE.castAmount(),
+                castingTable("golden_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_CLAY_MOLD, ReticulaItems.SWORD_BLADE_FIRECLAY_MOLD, ReticulaItems.SWORD_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.SWORD_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_SWORD_BLADE));
-                castingTable("golden_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_SAND_CAST, ReticulaItems.SWORD_GUARD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.SWORD_GUARD.castAmount(),
+                castingTable("golden_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_CLAY_MOLD, ReticulaItems.SWORD_GUARD_FIRECLAY_MOLD, ReticulaItems.SWORD_GUARD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.SWORD_GUARD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_SWORD_GUARD));
-                castingTable("golden_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_SAND_CAST, ReticulaItems.SPEAR_HEAD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.SPEAR_HEAD.castAmount(),
+                castingTable("golden_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_CLAY_MOLD, ReticulaItems.SPEAR_HEAD_FIRECLAY_MOLD, ReticulaItems.SPEAR_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.SPEAR_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_SPEAR_HEAD));
-                castingTable("golden_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_SAND_CAST, ReticulaItems.KNIFE_BLADE_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.KNIFE_BLADE.castAmount(),
+                castingTable("golden_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_CLAY_MOLD, ReticulaItems.KNIFE_BLADE_FIRECLAY_MOLD, ReticulaItems.KNIFE_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.KNIFE_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_KNIFE_BLADE));
-                castingTable("golden_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_SAND_CAST, ReticulaItems.HELMET_PLATE_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.HELMET_PLATE.castAmount(),
+                castingTable("golden_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_CLAY_MOLD, ReticulaItems.HELMET_PLATE_FIRECLAY_MOLD, ReticulaItems.HELMET_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.HELMET_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_HELM));
-                castingTable("golden_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_SAND_CAST, ReticulaItems.CHESTPLATE_PLATE_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
+                castingTable("golden_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_CLAY_MOLD, ReticulaItems.CHESTPLATE_PLATE_FIRECLAY_MOLD, ReticulaItems.CHESTPLATE_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_CHEST_PLATING));
-                castingTable("golden_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_SAND_CAST, ReticulaItems.LEGGINGS_PLATE_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.LEGGINGS_PLATE.castAmount(),
+                castingTable("golden_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_CLAY_MOLD, ReticulaItems.LEGGINGS_PLATE_FIRECLAY_MOLD, ReticulaItems.LEGGINGS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.LEGGINGS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_GREAVES));
-                castingTable("golden_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_SAND_CAST, ReticulaItems.BOOTS_PLATE_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.BOOTS_PLATE.castAmount(),
+                castingTable("golden_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_CLAY_MOLD, ReticulaItems.BOOTS_PLATE_FIRECLAY_MOLD, ReticulaItems.BOOTS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.BOOTS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_SABATONS));
-                castingTable("iron_ingot", Ingredient.of(ReticulaItems.INGOT_IRON_CAST), MoltenMetal.IRON, ForgePartShape.INGOT.castAmount(),
+                castingTable("iron_ingot", Ingredient.of(ReticulaItems.INGOT_FIRECLAY_MOLD, ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.INGOT.castAmount(),
                         new ItemStackTemplate(Items.IRON_INGOT));
-                castingTable("iron_nugget", Ingredient.of(ReticulaItems.NUGGET_IRON_CAST), MoltenMetal.IRON, ForgePartShape.NUGGET.castAmount(),
+                castingTable("iron_nugget", Ingredient.of(ReticulaItems.NUGGET_FIRECLAY_MOLD, ReticulaItems.NUGGET_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.NUGGET.castAmount(),
                         new ItemStackTemplate(Items.IRON_NUGGET));
-                castingTable("iron_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.PICKAXE_HEAD.castAmount(),
+                castingTable("iron_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_FIRECLAY_MOLD, ReticulaItems.PICKAXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.PICKAXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_PICKAXE_HEAD));
-                castingTable("iron_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.AXE_HEAD.castAmount(),
+                castingTable("iron_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_FIRECLAY_MOLD, ReticulaItems.AXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.AXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_AXE_HEAD));
-                castingTable("iron_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.SHOVEL_HEAD.castAmount(),
+                castingTable("iron_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_FIRECLAY_MOLD, ReticulaItems.SHOVEL_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.SHOVEL_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_SHOVEL_HEAD));
-                castingTable("iron_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.HOE_HEAD.castAmount(),
+                castingTable("iron_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_FIRECLAY_MOLD, ReticulaItems.HOE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.HOE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_HOE_HEAD));
-                castingTable("iron_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_IRON_CAST), MoltenMetal.IRON, ForgePartShape.SWORD_BLADE.castAmount(),
+                castingTable("iron_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_FIRECLAY_MOLD, ReticulaItems.SWORD_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.SWORD_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_SWORD_BLADE));
-                castingTable("iron_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.SWORD_GUARD.castAmount(),
+                castingTable("iron_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_FIRECLAY_MOLD, ReticulaItems.SWORD_GUARD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.SWORD_GUARD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_SWORD_GUARD));
-                castingTable("iron_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.SPEAR_HEAD.castAmount(),
+                castingTable("iron_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_FIRECLAY_MOLD, ReticulaItems.SPEAR_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.SPEAR_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_SPEAR_HEAD));
-                castingTable("iron_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_IRON_CAST), MoltenMetal.IRON, ForgePartShape.KNIFE_BLADE.castAmount(),
+                castingTable("iron_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_FIRECLAY_MOLD, ReticulaItems.KNIFE_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.KNIFE_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_KNIFE_BLADE));
-                castingTable("iron_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_IRON_CAST), MoltenMetal.IRON, ForgePartShape.HELMET_PLATE.castAmount(),
+                castingTable("iron_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_FIRECLAY_MOLD, ReticulaItems.HELMET_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.HELMET_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_HELM));
-                castingTable("iron_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_IRON_CAST), MoltenMetal.IRON, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
+                castingTable("iron_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_FIRECLAY_MOLD, ReticulaItems.CHESTPLATE_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_CHEST_PLATING));
-                castingTable("iron_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_IRON_CAST), MoltenMetal.IRON, ForgePartShape.LEGGINGS_PLATE.castAmount(),
+                castingTable("iron_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_FIRECLAY_MOLD, ReticulaItems.LEGGINGS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.LEGGINGS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_GREAVES));
-                castingTable("iron_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_IRON_CAST), MoltenMetal.IRON, ForgePartShape.BOOTS_PLATE.castAmount(),
+                castingTable("iron_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_FIRECLAY_MOLD, ReticulaItems.BOOTS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.BOOTS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_SABATONS));
-                castingTable("steel_ingot", Ingredient.of(ReticulaItems.INGOT_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.INGOT.castAmount(),
+                castingTable("steel_ingot", Ingredient.of(ReticulaItems.INGOT_FIRECLAY_MOLD, ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.INGOT.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_INGOT));
-                castingTable("steel_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.PICKAXE_HEAD.castAmount(),
+                castingTable("steel_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_FIRECLAY_MOLD, ReticulaItems.PICKAXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.PICKAXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_PICKAXE_HEAD));
-                castingTable("steel_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.AXE_HEAD.castAmount(),
+                castingTable("steel_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_FIRECLAY_MOLD, ReticulaItems.AXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.AXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_AXE_HEAD));
-                castingTable("steel_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.SHOVEL_HEAD.castAmount(),
+                castingTable("steel_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_FIRECLAY_MOLD, ReticulaItems.SHOVEL_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.SHOVEL_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_SHOVEL_HEAD));
-                castingTable("steel_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.HOE_HEAD.castAmount(),
+                castingTable("steel_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_FIRECLAY_MOLD, ReticulaItems.HOE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.HOE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_HOE_HEAD));
-                castingTable("steel_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.SWORD_BLADE.castAmount(),
+                castingTable("steel_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_FIRECLAY_MOLD, ReticulaItems.SWORD_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.SWORD_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_SWORD_BLADE));
-                castingTable("steel_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.SWORD_GUARD.castAmount(),
+                castingTable("steel_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_FIRECLAY_MOLD, ReticulaItems.SWORD_GUARD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.SWORD_GUARD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_SWORD_GUARD));
-                castingTable("steel_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.SPEAR_HEAD.castAmount(),
+                castingTable("steel_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_FIRECLAY_MOLD, ReticulaItems.SPEAR_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.SPEAR_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_SPEAR_HEAD));
-                castingTable("steel_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.KNIFE_BLADE.castAmount(),
+                castingTable("steel_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_FIRECLAY_MOLD, ReticulaItems.KNIFE_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.KNIFE_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_KNIFE_BLADE));
-                castingTable("steel_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.HELMET_PLATE.castAmount(),
+                castingTable("steel_helm", Ingredient.of(ReticulaItems.HELMET_PLATE_FIRECLAY_MOLD, ReticulaItems.HELMET_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.HELMET_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_HELM));
-                castingTable("steel_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
+                castingTable("steel_chest_plating", Ingredient.of(ReticulaItems.CHESTPLATE_PLATE_FIRECLAY_MOLD, ReticulaItems.CHESTPLATE_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.CHESTPLATE_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_CHEST_PLATING));
-                castingTable("steel_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.LEGGINGS_PLATE.castAmount(),
+                castingTable("steel_greaves", Ingredient.of(ReticulaItems.LEGGINGS_PLATE_FIRECLAY_MOLD, ReticulaItems.LEGGINGS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.LEGGINGS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_GREAVES));
-                castingTable("steel_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.BOOTS_PLATE.castAmount(),
+                castingTable("steel_sabatons", Ingredient.of(ReticulaItems.BOOTS_PLATE_FIRECLAY_MOLD, ReticulaItems.BOOTS_PLATE_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.BOOTS_PLATE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_SABATONS));
                 castingTableKeepingComponents("steel_pickaxe_from_iron", Ingredient.of(Items.IRON_PICKAXE), MoltenMetal.STEEL, 90,
                         new ItemStackTemplate(ReticulaItems.STEEL_PICKAXE));
@@ -4871,25 +4837,25 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                         new ItemStackTemplate(ReticulaItems.STEEL_HAMMER));
                 castingTableKeepingComponents("steel_dolabra_from_iron", Ingredient.of(ReticulaItems.IRON_DOLABRA), MoltenMetal.STEEL, 180,
                         new ItemStackTemplate(ReticulaItems.STEEL_DOLABRA));
-                castingTable("netherite_ingot", Ingredient.of(ReticulaItems.INGOT_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.INGOT.castAmount(),
+                castingTable("netherite_ingot", Ingredient.of(ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.INGOT.castAmount(),
                         new ItemStackTemplate(Items.NETHERITE_INGOT));
-                castingTable("netherite_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.PICKAXE_HEAD.castAmount(),
+                castingTable("netherite_pickaxe_head", Ingredient.of(ReticulaItems.PICKAXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.PICKAXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_PICKAXE_HEAD));
-                castingTable("netherite_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.AXE_HEAD.castAmount(),
+                castingTable("netherite_axe_head", Ingredient.of(ReticulaItems.AXE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.AXE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_AXE_HEAD));
-                castingTable("netherite_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.SHOVEL_HEAD.castAmount(),
+                castingTable("netherite_shovel_head", Ingredient.of(ReticulaItems.SHOVEL_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.SHOVEL_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_SHOVEL_HEAD));
-                castingTable("netherite_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.HOE_HEAD.castAmount(),
+                castingTable("netherite_hoe_head", Ingredient.of(ReticulaItems.HOE_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.HOE_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_HOE_HEAD));
-                castingTable("netherite_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.SWORD_BLADE.castAmount(),
+                castingTable("netherite_sword_blade", Ingredient.of(ReticulaItems.SWORD_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.SWORD_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_SWORD_BLADE));
-                castingTable("netherite_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.SWORD_GUARD.castAmount(),
+                castingTable("netherite_sword_guard", Ingredient.of(ReticulaItems.SWORD_GUARD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.SWORD_GUARD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_SWORD_GUARD));
-                castingTable("netherite_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.SPEAR_HEAD.castAmount(),
+                castingTable("netherite_spear_head", Ingredient.of(ReticulaItems.SPEAR_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.SPEAR_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_SPEAR_HEAD));
-                castingTable("netherite_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.KNIFE_BLADE.castAmount(),
+                castingTable("netherite_knife_blade", Ingredient.of(ReticulaItems.KNIFE_BLADE_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.KNIFE_BLADE.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_KNIFE_BLADE));
-                castingTable("netherite_scrap", Ingredient.of(ReticulaItems.INGOT_IRON_CAST), MoltenMetal.DEBRIS, ForgePartShape.INGOT.castAmount(),
+                castingTable("netherite_scrap", Ingredient.of(ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD), MoltenMetal.DEBRIS, ForgePartShape.INGOT.castAmount(),
                         new ItemStackTemplate(Items.NETHERITE_SCRAP));
                 castingTable("molten_copper_bucket", Ingredient.of(Items.BUCKET), MoltenMetal.COPPER, MoltenMetal.BUCKET,
                         new ItemStackTemplate(ReticulaItems.MOLTEN_COPPER_BUCKET), 1);
@@ -4909,7 +4875,7 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 castingTable("glistering_melon_slice", Ingredient.of(Items.MELON_SLICE), MoltenMetal.GOLD, MoltenMetal.NUGGET * 2, new ItemStackTemplate(Items.GLISTERING_MELON_SLICE));
                 castingTable("golden_apple", Ingredient.of(Items.APPLE), MoltenMetal.GOLD, MoltenMetal.INGOT * 2, new ItemStackTemplate(Items.GOLDEN_APPLE));
                 bareCastingTable("glass_pane", MoltenMetal.GLASS, MoltenMetal.GLASS_PANE, new ItemStackTemplate(Items.GLASS_PANE));
-                castingTable("glass_bottle", Ingredient.of(ReticulaItems.BOTTLE_SAND_CAST, ReticulaItems.BOTTLE_IRON_CAST), MoltenMetal.GLASS, ForgePartShape.BOTTLE.castAmount(),
+                castingTable("glass_bottle", Ingredient.of(ReticulaItems.BOTTLE_CLAY_MOLD, ReticulaItems.BOTTLE_FIRECLAY_MOLD, ReticulaItems.BOTTLE_NETHERITE_SCRAP_MOLD), MoltenMetal.GLASS, ForgePartShape.BOTTLE.castAmount(),
                         new ItemStackTemplate(Items.GLASS_BOTTLE));
                 castingTable("reinforced_glass", Ingredient.of(Items.IRON_BARS), MoltenMetal.GLASS, MoltenMetal.GLASS_BLOCK, new ItemStackTemplate(ReticulaItems.REINFORCED_GLASS));
                 castingTable("white_stained_glass_pane", Ingredient.of(Items.DYE.pick(DyeColor.WHITE)), MoltenMetal.GLASS, MoltenMetal.GLASS_PANE * 8,
@@ -4950,56 +4916,56 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 castingBasin("iron_block", MoltenMetal.IRON, MoltenMetal.BLOCK, new ItemStackTemplate(Items.IRON_BLOCK));
                 castingBasin("netherite_block", MoltenMetal.NETHERITE, MoltenMetal.BLOCK, new ItemStackTemplate(Items.NETHERITE_BLOCK));
                 castingBasin("steel_block", MoltenMetal.STEEL, MoltenMetal.BLOCK, new ItemStackTemplate(ReticulaItems.STEEL_BLOCK));
-                castingTable("pickaxe_head_iron_cast", Ingredient.of(ReticulaItems.COPPER_PICKAXE_HEAD, ReticulaItems.IRON_PICKAXE_HEAD, ReticulaItems.GOLDEN_PICKAXE_HEAD, ReticulaItems.NETHERITE_PICKAXE_HEAD, ReticulaItems.STEEL_PICKAXE_HEAD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.PICKAXE_HEAD_IRON_CAST));
-                castingTable("axe_head_iron_cast", Ingredient.of(ReticulaItems.COPPER_AXE_HEAD, ReticulaItems.IRON_AXE_HEAD, ReticulaItems.GOLDEN_AXE_HEAD, ReticulaItems.NETHERITE_AXE_HEAD, ReticulaItems.STEEL_AXE_HEAD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.AXE_HEAD_IRON_CAST));
-                castingTable("shovel_head_iron_cast", Ingredient.of(ReticulaItems.COPPER_SHOVEL_HEAD, ReticulaItems.IRON_SHOVEL_HEAD, ReticulaItems.GOLDEN_SHOVEL_HEAD, ReticulaItems.NETHERITE_SHOVEL_HEAD, ReticulaItems.STEEL_SHOVEL_HEAD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.SHOVEL_HEAD_IRON_CAST));
-                castingTable("hoe_head_iron_cast", Ingredient.of(ReticulaItems.COPPER_HOE_HEAD, ReticulaItems.IRON_HOE_HEAD, ReticulaItems.GOLDEN_HOE_HEAD, ReticulaItems.NETHERITE_HOE_HEAD, ReticulaItems.STEEL_HOE_HEAD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.HOE_HEAD_IRON_CAST));
-                castingTable("sword_blade_iron_cast", Ingredient.of(ReticulaItems.COPPER_SWORD_BLADE, ReticulaItems.IRON_SWORD_BLADE, ReticulaItems.GOLDEN_SWORD_BLADE, ReticulaItems.NETHERITE_SWORD_BLADE, ReticulaItems.STEEL_SWORD_BLADE), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.SWORD_BLADE_IRON_CAST));
-                castingTable("sword_guard_iron_cast", Ingredient.of(ReticulaItems.COPPER_SWORD_GUARD, ReticulaItems.IRON_SWORD_GUARD, ReticulaItems.GOLDEN_SWORD_GUARD, ReticulaItems.NETHERITE_SWORD_GUARD, ReticulaItems.STEEL_SWORD_GUARD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.SWORD_GUARD_IRON_CAST));
-                castingTable("spear_head_iron_cast", Ingredient.of(ReticulaItems.COPPER_SPEAR_HEAD, ReticulaItems.IRON_SPEAR_HEAD, ReticulaItems.GOLDEN_SPEAR_HEAD, ReticulaItems.NETHERITE_SPEAR_HEAD, ReticulaItems.STEEL_SPEAR_HEAD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.SPEAR_HEAD_IRON_CAST));
-                castingTable("knife_blade_iron_cast", Ingredient.of(ReticulaItems.COPPER_KNIFE_BLADE, ReticulaItems.IRON_KNIFE_BLADE, ReticulaItems.GOLDEN_KNIFE_BLADE, ReticulaItems.NETHERITE_KNIFE_BLADE, ReticulaItems.STEEL_KNIFE_BLADE), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.KNIFE_BLADE_IRON_CAST));
-                castingTable("helmet_plate_iron_cast", Ingredient.of(ReticulaItems.COPPER_HELM, ReticulaItems.IRON_HELM, ReticulaItems.GOLDEN_HELM, ReticulaItems.STEEL_HELM), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.HELMET_PLATE_IRON_CAST));
-                castingTable("chestplate_plate_iron_cast", Ingredient.of(ReticulaItems.COPPER_CHEST_PLATING, ReticulaItems.IRON_CHEST_PLATING, ReticulaItems.GOLDEN_CHEST_PLATING, ReticulaItems.STEEL_CHEST_PLATING), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.CHESTPLATE_PLATE_IRON_CAST));
-                castingTable("leggings_plate_iron_cast", Ingredient.of(ReticulaItems.COPPER_GREAVES, ReticulaItems.IRON_GREAVES, ReticulaItems.GOLDEN_GREAVES, ReticulaItems.STEEL_GREAVES), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.LEGGINGS_PLATE_IRON_CAST));
-                castingTable("boots_plate_iron_cast", Ingredient.of(ReticulaItems.COPPER_SABATONS, ReticulaItems.IRON_SABATONS, ReticulaItems.GOLDEN_SABATONS, ReticulaItems.STEEL_SABATONS), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.BOOTS_PLATE_IRON_CAST));
-                castingTable("ingot_iron_cast", tag(ConventionalItemTags.INGOTS), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.INGOT_IRON_CAST));
-                castingTable("nugget_iron_cast", tag(ConventionalItemTags.NUGGETS), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.NUGGET_IRON_CAST));
-                castingTable("bottle_iron_cast", Ingredient.of(Items.GLASS_BOTTLE), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.BOTTLE_IRON_CAST));
-                castingTable("iron_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.HAMMER_HEAD.castAmount(),
+                castingTable("pickaxe_head_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_PICKAXE_HEAD, ReticulaItems.IRON_PICKAXE_HEAD, ReticulaItems.GOLDEN_PICKAXE_HEAD, ReticulaItems.NETHERITE_PICKAXE_HEAD, ReticulaItems.STEEL_PICKAXE_HEAD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.PICKAXE_HEAD_NETHERITE_SCRAP_MOLD));
+                castingTable("axe_head_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_AXE_HEAD, ReticulaItems.IRON_AXE_HEAD, ReticulaItems.GOLDEN_AXE_HEAD, ReticulaItems.NETHERITE_AXE_HEAD, ReticulaItems.STEEL_AXE_HEAD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.AXE_HEAD_NETHERITE_SCRAP_MOLD));
+                castingTable("shovel_head_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_SHOVEL_HEAD, ReticulaItems.IRON_SHOVEL_HEAD, ReticulaItems.GOLDEN_SHOVEL_HEAD, ReticulaItems.NETHERITE_SHOVEL_HEAD, ReticulaItems.STEEL_SHOVEL_HEAD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.SHOVEL_HEAD_NETHERITE_SCRAP_MOLD));
+                castingTable("hoe_head_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_HOE_HEAD, ReticulaItems.IRON_HOE_HEAD, ReticulaItems.GOLDEN_HOE_HEAD, ReticulaItems.NETHERITE_HOE_HEAD, ReticulaItems.STEEL_HOE_HEAD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.HOE_HEAD_NETHERITE_SCRAP_MOLD));
+                castingTable("sword_blade_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_SWORD_BLADE, ReticulaItems.IRON_SWORD_BLADE, ReticulaItems.GOLDEN_SWORD_BLADE, ReticulaItems.NETHERITE_SWORD_BLADE, ReticulaItems.STEEL_SWORD_BLADE), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.SWORD_BLADE_NETHERITE_SCRAP_MOLD));
+                castingTable("sword_guard_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_SWORD_GUARD, ReticulaItems.IRON_SWORD_GUARD, ReticulaItems.GOLDEN_SWORD_GUARD, ReticulaItems.NETHERITE_SWORD_GUARD, ReticulaItems.STEEL_SWORD_GUARD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.SWORD_GUARD_NETHERITE_SCRAP_MOLD));
+                castingTable("spear_head_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_SPEAR_HEAD, ReticulaItems.IRON_SPEAR_HEAD, ReticulaItems.GOLDEN_SPEAR_HEAD, ReticulaItems.NETHERITE_SPEAR_HEAD, ReticulaItems.STEEL_SPEAR_HEAD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.SPEAR_HEAD_NETHERITE_SCRAP_MOLD));
+                castingTable("knife_blade_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_KNIFE_BLADE, ReticulaItems.IRON_KNIFE_BLADE, ReticulaItems.GOLDEN_KNIFE_BLADE, ReticulaItems.NETHERITE_KNIFE_BLADE, ReticulaItems.STEEL_KNIFE_BLADE), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.KNIFE_BLADE_NETHERITE_SCRAP_MOLD));
+                castingTable("helmet_plate_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_HELM, ReticulaItems.IRON_HELM, ReticulaItems.GOLDEN_HELM, ReticulaItems.STEEL_HELM), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.HELMET_PLATE_NETHERITE_SCRAP_MOLD));
+                castingTable("chestplate_plate_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_CHEST_PLATING, ReticulaItems.IRON_CHEST_PLATING, ReticulaItems.GOLDEN_CHEST_PLATING, ReticulaItems.STEEL_CHEST_PLATING), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.CHESTPLATE_PLATE_NETHERITE_SCRAP_MOLD));
+                castingTable("leggings_plate_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_GREAVES, ReticulaItems.IRON_GREAVES, ReticulaItems.GOLDEN_GREAVES, ReticulaItems.STEEL_GREAVES), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.LEGGINGS_PLATE_NETHERITE_SCRAP_MOLD));
+                castingTable("boots_plate_netherite_scrap_mold", Ingredient.of(ReticulaItems.COPPER_SABATONS, ReticulaItems.IRON_SABATONS, ReticulaItems.GOLDEN_SABATONS, ReticulaItems.STEEL_SABATONS), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.BOOTS_PLATE_NETHERITE_SCRAP_MOLD));
+                castingTable("ingot_netherite_scrap_mold", tag(ConventionalItemTags.INGOTS), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.INGOT_NETHERITE_SCRAP_MOLD));
+                castingTable("nugget_netherite_scrap_mold", tag(ConventionalItemTags.NUGGETS), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.NUGGET_NETHERITE_SCRAP_MOLD));
+                castingTable("bottle_netherite_scrap_mold", Ingredient.of(Items.GLASS_BOTTLE), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.BOTTLE_NETHERITE_SCRAP_MOLD));
+                castingTable("iron_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_FIRECLAY_MOLD, ReticulaItems.HAMMER_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.HAMMER_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_HAMMER_HEAD));
-                castingTable("golden_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.HAMMER_HEAD.castAmount(),
+                castingTable("golden_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_FIRECLAY_MOLD, ReticulaItems.HAMMER_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.HAMMER_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_HAMMER_HEAD));
-                castingTable("netherite_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.HAMMER_HEAD.castAmount(),
+                castingTable("netherite_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.HAMMER_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_HAMMER_HEAD));
-                castingTable("steel_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.HAMMER_HEAD.castAmount(),
+                castingTable("steel_hammer_head", Ingredient.of(ReticulaItems.HAMMER_HEAD_FIRECLAY_MOLD, ReticulaItems.HAMMER_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.HAMMER_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_HAMMER_HEAD));
-                castingTable("iron_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_IRON_CAST), MoltenMetal.IRON, ForgePartShape.DOLABRA_HEAD.castAmount(),
+                castingTable("iron_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_FIRECLAY_MOLD, ReticulaItems.DOLABRA_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.IRON, ForgePartShape.DOLABRA_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.IRON_DOLABRA_HEAD));
-                castingTable("golden_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_IRON_CAST), MoltenMetal.GOLD, ForgePartShape.DOLABRA_HEAD.castAmount(),
+                castingTable("golden_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_FIRECLAY_MOLD, ReticulaItems.DOLABRA_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.GOLD, ForgePartShape.DOLABRA_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.GOLDEN_DOLABRA_HEAD));
-                castingTable("netherite_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_IRON_CAST), MoltenMetal.NETHERITE, ForgePartShape.DOLABRA_HEAD.castAmount(),
+                castingTable("netherite_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.NETHERITE, ForgePartShape.DOLABRA_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.NETHERITE_DOLABRA_HEAD));
-                castingTable("steel_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_IRON_CAST), MoltenMetal.STEEL, ForgePartShape.DOLABRA_HEAD.castAmount(),
+                castingTable("steel_dolabra_head", Ingredient.of(ReticulaItems.DOLABRA_HEAD_FIRECLAY_MOLD, ReticulaItems.DOLABRA_HEAD_NETHERITE_SCRAP_MOLD), MoltenMetal.STEEL, ForgePartShape.DOLABRA_HEAD.castAmount(),
                         new ItemStackTemplate(ReticulaItems.STEEL_DOLABRA_HEAD));
-                castingTable("hammer_head_iron_cast", Ingredient.of(ReticulaItems.IRON_HAMMER_HEAD, ReticulaItems.GOLDEN_HAMMER_HEAD, ReticulaItems.NETHERITE_HAMMER_HEAD, ReticulaItems.STEEL_HAMMER_HEAD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.HAMMER_HEAD_IRON_CAST));
-                castingTable("dolabra_head_iron_cast", Ingredient.of(ReticulaItems.IRON_DOLABRA_HEAD, ReticulaItems.GOLDEN_DOLABRA_HEAD, ReticulaItems.NETHERITE_DOLABRA_HEAD, ReticulaItems.STEEL_DOLABRA_HEAD), MoltenMetal.IRON, METAL_CAST_COST,
-                        new ItemStackTemplate(ReticulaItems.DOLABRA_HEAD_IRON_CAST));
+                castingTable("hammer_head_netherite_scrap_mold", Ingredient.of(ReticulaItems.IRON_HAMMER_HEAD, ReticulaItems.GOLDEN_HAMMER_HEAD, ReticulaItems.NETHERITE_HAMMER_HEAD, ReticulaItems.STEEL_HAMMER_HEAD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.HAMMER_HEAD_NETHERITE_SCRAP_MOLD));
+                castingTable("dolabra_head_netherite_scrap_mold", Ingredient.of(ReticulaItems.IRON_DOLABRA_HEAD, ReticulaItems.GOLDEN_DOLABRA_HEAD, ReticulaItems.NETHERITE_DOLABRA_HEAD, ReticulaItems.STEEL_DOLABRA_HEAD), MoltenMetal.DEBRIS, SCRAP_MOLD_COST,
+                        new ItemStackTemplate(ReticulaItems.DOLABRA_HEAD_NETHERITE_SCRAP_MOLD));
 
                 infusing(Enchantments.AQUA_AFFINITY);
                 infusing(Enchantments.BANE_OF_ARTHROPODS);

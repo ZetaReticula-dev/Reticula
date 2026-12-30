@@ -30,8 +30,8 @@ final class JeiTypes {
 
 	static final IRecipeType<ClayFurnaceCategory.Entry> CLAY_FURNACE = IRecipeType.create(Reticula.id("clay_furnace"), ClayFurnaceCategory.Entry.class);
 	static final IRecipeType<AlloyingCategory.Entry> ALLOYING = IRecipeType.create(Reticula.id("alloying"), AlloyingCategory.Entry.class);
-	static final IRecipeType<CastShapingCategory.Entry> TOOL_BENCH = IRecipeType.create(Reticula.id("tool_bench"), CastShapingCategory.Entry.class);
-	static final IRecipeType<CastShapingCategory.Entry> CAST_PRESSING = IRecipeType.create(Reticula.id("cast_pressing"), CastShapingCategory.Entry.class);
+	static final IRecipeType<MoldShapingCategory.Entry> TOOL_BENCH = IRecipeType.create(Reticula.id("tool_bench"), MoldShapingCategory.Entry.class);
+	static final IRecipeType<MoldShapingCategory.Entry> CAST_PRESSING = IRecipeType.create(Reticula.id("cast_pressing"), MoldShapingCategory.Entry.class);
 	static final IRecipeType<AssemblyCategory.Entry> ASSEMBLY = IRecipeType.create(Reticula.id("assembly"), AssemblyCategory.Entry.class);
 	static final IRecipeType<FletchingCategory.Entry> FLETCHING = IRecipeType.create(Reticula.id("fletching"), FletchingCategory.Entry.class);
 

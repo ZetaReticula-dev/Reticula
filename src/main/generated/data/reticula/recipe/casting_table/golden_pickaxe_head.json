@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 270,
   "cast": [
-    "reticula:pickaxe_head_sand_cast",
-    "reticula:pickaxe_head_iron_cast"
+    "reticula:pickaxe_head_clay_mold",
+    "reticula:pickaxe_head_fireclay_mold",
+    "reticula:pickaxe_head_netherite_scrap_mold"
   ],
   "cooling_time": 100,
   "metal": "gold",

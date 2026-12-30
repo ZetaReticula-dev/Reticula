@@ -7,7 +7,10 @@
 	],
 	"type": "reticula:casting_table",
 	"amount": 10,
-	"cast": "reticula:nugget_iron_cast",
+	"cast": [
+		"reticula:nugget_fireclay_mold",
+		"reticula:nugget_netherite_scrap_mold"
+	],
 	"cooling_time": 27,
 	"metal": "steel",
 	"result": {

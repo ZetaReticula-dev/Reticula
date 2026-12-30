@@ -1,0 +1,16 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:copper_sword_blade",
+    "reticula:iron_sword_blade",
+    "reticula:golden_sword_blade",
+    "reticula:netherite_sword_blade",
+    "reticula:steel_sword_blade"
+  ],
+  "cooling_time": 89,
+  "metal": "debris",
+  "result": {
+    "id": "reticula:sword_blade_netherite_scrap_mold"
+  }
+}

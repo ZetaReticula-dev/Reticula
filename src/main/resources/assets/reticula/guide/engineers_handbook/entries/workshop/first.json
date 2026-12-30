@@ -12,20 +12,20 @@
         {
           "from": "minecraft:copper_grate",
           "at": "reticula:casting_table",
-          "to": "reticula:steel_frame_iron_cast"
+          "to": "reticula:steel_frame_iron_mold"
         },
         {
           "from": "reticula:small_gear",
           "at": "reticula:casting_table",
-          "to": "reticula:gear_iron_cast"
+          "to": "reticula:gear_iron_mold"
         },
         {
-          "from": "reticula:steel_frame_iron_cast",
+          "from": "reticula:steel_frame_iron_mold",
           "at": "reticula:casting_table",
           "to": "reticula:steel_frame"
         },
         {
-          "from": "reticula:gear_iron_cast",
+          "from": "reticula:gear_iron_mold",
           "at": "reticula:casting_table",
           "to": "reticula:bronze_gear"
         }

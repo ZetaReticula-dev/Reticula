@@ -261,7 +261,6 @@ public class ReticulaBlockTagProvider extends FabricTagsProvider.BlockTagsProvid
 
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.STOVE).orElseThrow())
-                .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.ASSEMBLY_ANVIL).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.ENCHANTING_INFUSER).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.COB_BRICKS).orElseThrow())
                 .add(BuiltInRegistries.BLOCK.getResourceKey(ReticulaBlocks.BRICK_FURNACE).orElseThrow())

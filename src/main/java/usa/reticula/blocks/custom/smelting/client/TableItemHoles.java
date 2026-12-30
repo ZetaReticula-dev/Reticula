@@ -20,9 +20,9 @@ import org.jspecify.annotations.Nullable;
 import usa.reticula.items.custom.forging.ForgePartShape;
 
 /**
- * Which of a flat item's 16x16 pixels are see-through, so poured metal can fill exactly the hole of a cast (or the gaps
- * around a part a metal cast is poured over), and where a part must sit to lie exactly in its shape's hole. Read once per item model from {@code textures/item/<model>.png}, which is
- * where every cast, part, ingot and nugget keeps its single layer, or from {@code textures/block} for flat items drawn
+ * Which of a flat item's 16x16 pixels are see-through, so poured metal can fill exactly the hole of a mold (or the gaps
+ * around a part a netherite scrap mold is poured over), and where a part must sit to lie exactly in its shape's hole. Read once per item model from {@code textures/item/<model>.png}, which is
+ * where every mold, part, ingot and nugget keeps its single layer, or from {@code textures/block} for flat items drawn
  * from their block (iron bars); anything else gets null and the whole hole fills.
  * Cached for the session, so a texture edited while the game runs shows its old hole until restart.
  */
@@ -40,19 +40,18 @@ final class TableItemHoles {
 	}
 
 	/**
-	 * How many texels to move a part so it lies over its shape's hole (the sand cast's hole: copper and iron casts copy
-	 * it): centres the part's opaque bounds on the hole's see-through bounds. Parts are drawn from vanilla's tools, so
-	 * their pixels already match the hole and only sit elsewhere on the canvas. {0, 0} when either texture is unknown.
+	 * How many texels to move a part so it lies over its shape's hole (every tier of mold has the
+	 * same one): centres the part's opaque bounds on the hole's see-through bounds. Our own parts
+	 * already sit there; this moves the rest, like worn armor and other packs' parts. {0, 0} when either texture is unknown.
 	 */
 	static int[] shift(final ItemStack part, final ForgePartShape shape) {
 		final boolean[] partHoles = of(part);
-		// The iron-cast-only heads have no sand cast; their iron cast has the same hole.
-		final boolean[] castHoles = of(new ItemStack(shape.ironCastOnly() ? shape.ironCast() : shape.sandCast()));
-		if (partHoles == null || castHoles == null) {
+		final boolean[] moldHoles = of(new ItemStack(shape.fireclayMold()));
+		if (partHoles == null || moldHoles == null) {
 			return NO_SHIFT;
 		}
 		final int[] solid = bounds(partHoles, false);
-		final int[] hole = bounds(castHoles, true);
+		final int[] hole = bounds(moldHoles, true);
 		if (solid == null || hole == null) {
 			return NO_SHIFT;
 		}

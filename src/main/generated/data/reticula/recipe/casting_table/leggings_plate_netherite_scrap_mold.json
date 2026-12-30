@@ -1,0 +1,15 @@
+{
+  "type": "reticula:casting_table",
+  "amount": 90,
+  "cast": [
+    "reticula:copper_greaves",
+    "reticula:iron_greaves",
+    "reticula:golden_greaves",
+    "reticula:steel_greaves"
+  ],
+  "cooling_time": 89,
+  "metal": "debris",
+  "result": {
+    "id": "reticula:leggings_plate_netherite_scrap_mold"
+  }
+}

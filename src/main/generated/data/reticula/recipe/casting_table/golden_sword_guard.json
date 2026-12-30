@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 90,
   "cast": [
-    "reticula:sword_guard_sand_cast",
-    "reticula:sword_guard_iron_cast"
+    "reticula:sword_guard_clay_mold",
+    "reticula:sword_guard_fireclay_mold",
+    "reticula:sword_guard_netherite_scrap_mold"
   ],
   "cooling_time": 57,
   "metal": "gold",

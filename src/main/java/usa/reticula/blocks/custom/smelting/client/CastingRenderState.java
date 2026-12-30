@@ -14,7 +14,7 @@ public class CastingRenderState extends BlockEntityRenderState {
 	public final ItemStackRenderState pressed = new ItemStackRenderState();
 	/** What a cooling pour will become, faded in under the metal. */
 	public final ItemStackRenderState pending = new ItemStackRenderState();
-	public boolean castFillsHole;
+	public boolean moldFillsHole;
 	public boolean metalHidden;
 	public boolean basin;
 	public @Nullable MoltenMetal metal;
@@ -32,7 +32,7 @@ public class CastingRenderState extends BlockEntityRenderState {
 	public int[] outputShift = TableItemHoles.NO_SHIFT;
 	public int[] pressedShift = TableItemHoles.NO_SHIFT;
 	public int[] pendingShift = TableItemHoles.NO_SHIFT;
-	/** Parts, ingots and nuggets are drawn at a cast's scale, so they are exactly the size of their hole. */
+	/** Parts, ingots and nuggets are drawn at a mold's scale, so they are exactly the size of their hole. */
 	public boolean onTableFullSize;
 	public boolean outputFullSize;
 	public boolean pendingFullSize;

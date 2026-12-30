@@ -28,9 +28,9 @@ import org.jspecify.annotations.Nullable;
 import usa.reticula.blocks.ReticulaBlockEntities;
 
 /**
- * The casting table (a cast, blank cast or empty bucket sits in its top, metal is poured over or into it) and casting
+ * The casting table (a mold, clay or an empty bucket sits in its top, metal is poured over or into it) and casting
  * basin (a cauldron-shaped mold that takes a whole block's worth). Right-click with one of those places it on a table,
- * right-click with a part, ingot or nugget presses it into a blank cast; right-click with anything else takes the
+ * right-click with a part, ingot or nugget presses it into clay; right-click with anything else takes the
  * finished result, then the pressed part, then what's on the table.
  */
 public class CastingBlock extends BaseEntityBlock {
@@ -69,13 +69,13 @@ public class CastingBlock extends BaseEntityBlock {
 		if (!(level.getBlockEntity(pos) instanceof final CastingBlockEntity casting)) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}
-		if (Casts.isBlankCast(casting.onTable()) && casting.pressed().isEmpty() && Casts.pressShape(stack) != null) {
+		if (Molds.isClay(casting.onTable()) && casting.pressed().isEmpty() && Molds.pressShape(stack) != null) {
 			if (!level.isClientSide()) {
 				casting.pressHead(stack);
 			}
 			return InteractionResult.SUCCESS;
 		}
-		if (!this.basin && casting.onTable().isEmpty() && casting.output().isEmpty() && Casts.fitsTable(stack)) {
+		if (!this.basin && casting.onTable().isEmpty() && casting.output().isEmpty() && Molds.fitsTable(stack)) {
 			if (!level.isClientSide()) {
 				casting.placeOnTable(stack);
 			}

@@ -23,20 +23,16 @@ import usa.reticula.items.custom.forging.HandleWood;
 import usa.reticula.items.custom.forging.ToolHandleItem;
 
 /**
- * One page per tool and metal, found by putting real parts through {@link AssemblyTool#assemble}. The part slots trace the
- * tool's shape as on the anvil's screen, and the handle and the result cycle together, since the wood shows on the tool.
+ * One page per tool and metal, found by putting real parts through {@link AssemblyTool#assemble}. The part slots stack up
+ * as on the bench's screen, and the handle and the result cycle together, since the wood shows on the tool.
  */
 final class AssemblyCategory extends AbstractRecipeCategory<AssemblyCategory.Entry> {
-	/** The leftmost and topmost part slots of any tool on the anvil's screen (the sword's handle and blade). */
-	private static final int LEFT = 66;
-	private static final int TOP = 18;
-
 	/** {@code inputs} holds the choices for each part slot; {@code results} has one stack per handle, or just one. */
 	record Entry(Identifier id, AssemblyTool tool, List<List<ItemStack>> inputs, List<ItemStack> results) {
 	}
 
 	AssemblyCategory() {
-		super(JeiTypes.ASSEMBLY, JeiLayout.title("assembly"), null, 116, 52);
+		super(JeiTypes.ASSEMBLY, JeiLayout.title("assembly"), null, 116, 56);
 	}
 
 	static List<Entry> entries() {
@@ -85,10 +81,9 @@ final class AssemblyCategory extends AbstractRecipeCategory<AssemblyCategory.Ent
 
 	@Override
 	public void setRecipe(final IRecipeLayoutBuilder builder, final Entry entry, final IFocusGroup focuses) {
-		final IRecipeSlotBuilder output = builder.addOutputSlot(95, 18).setOutputSlotBackground().addItemStacks(entry.results());
+		final IRecipeSlotBuilder output = builder.addOutputSlot(95, 20).setOutputSlotBackground().addItemStacks(entry.results());
 		for (int i = 0; i < entry.inputs().size(); i++) {
-			final AssemblyTool.Part part = entry.tool().parts().get(i);
-			final IRecipeSlotBuilder slot = builder.addInputSlot(part.x() - LEFT, part.y() - TOP).setStandardSlotBackground().addItemStacks(entry.inputs().get(i));
+			final IRecipeSlotBuilder slot = builder.addInputSlot(23, 20 - 9 * (entry.inputs().size() - 1) + 18 * i).setStandardSlotBackground().addItemStacks(entry.inputs().get(i));
 			if (entry.results().size() > 1 && entry.inputs().get(i).size() == entry.results().size()) {
 				builder.createFocusLink(slot, output);
 			}
@@ -97,6 +92,6 @@ final class AssemblyCategory extends AbstractRecipeCategory<AssemblyCategory.Ent
 
 	@Override
 	public void createRecipeExtras(final IRecipeExtrasBuilder builder, final Entry entry, final IFocusGroup focuses) {
-		builder.addRecipeArrowWidget().setPosition(59, 18);
+		builder.addRecipeArrowWidget().setPosition(59, 19);
 	}
 }

@@ -58,7 +58,7 @@ Everything here exists in Mostly Airtight today.
 | **Crushed and clean ore** | Iron, copper and gold too |
 | **Shafts** | Shaft, small and large gear, gearbox, clutch, flywheel, hand crank, water wheel, windmill, sail, dynamo, motor |
 | **Workshop** | Crusher, washer, press, lathe, wire mill |
-| **Parts** | Steel frame, bronze gear and their casts, plates, rods, screw, steel nugget, copper wire, coil, magnet, glass tube, tube circuit, silicon |
+| **Parts** | Steel frame, bronze gear and their molds, plates, rods, screw, steel nugget, copper wire, coil, magnet, glass tube, tube circuit, silicon |
 | **Electricity** | Power cable, heavy cable, battery, breaker, switch, meter, winder, assembler |
 | **Belts** | Belt, extractor, splitter |
 | **Steel furnace** | Casing, controller, three hatches, cupronickel coil |

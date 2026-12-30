@@ -115,8 +115,8 @@ mostly_airtight:rod_clamp -> reticula:rod_clamp
 mostly_airtight:copper_bar -> reticula:copper_bar
 mostly_airtight:steel_frame -> reticula:steel_frame
 mostly_airtight:bronze_gear -> reticula:bronze_gear
-mostly_airtight:steel_frame_iron_cast -> reticula:steel_frame_iron_cast
-mostly_airtight:gear_iron_cast -> reticula:gear_iron_cast
+mostly_airtight:steel_frame_iron_cast -> reticula:steel_frame_iron_mold
+mostly_airtight:gear_iron_cast -> reticula:gear_iron_mold
 mostly_airtight:iron_rod -> reticula:iron_rod
 mostly_airtight:steel_rod -> reticula:steel_rod
 mostly_airtight:screw -> reticula:screw
@@ -158,3 +158,41 @@ mostly_airtight:copper_power_armor -> reticula:copper_power_armor
 mostly_airtight:put_on_at -> reticula:put_on_at
 
 mostly_airtight:engineers_handbook -> reticula:engineers_handbook
+
+# Clay casts replaced sand casts, and the tool bench took over the assembly anvil, on 2026-12-29.
+espresso_flavored:pickaxe_head_sand_cast -> reticula:pickaxe_head_clay_mold
+espresso_flavored:axe_head_sand_cast -> reticula:axe_head_clay_mold
+espresso_flavored:shovel_head_sand_cast -> reticula:shovel_head_clay_mold
+espresso_flavored:hoe_head_sand_cast -> reticula:hoe_head_clay_mold
+espresso_flavored:sword_blade_sand_cast -> reticula:sword_blade_clay_mold
+espresso_flavored:sword_guard_sand_cast -> reticula:sword_guard_clay_mold
+espresso_flavored:spear_head_sand_cast -> reticula:spear_head_clay_mold
+espresso_flavored:knife_blade_sand_cast -> reticula:knife_blade_clay_mold
+espresso_flavored:helmet_plate_sand_cast -> reticula:helmet_plate_clay_mold
+espresso_flavored:chestplate_plate_sand_cast -> reticula:chestplate_plate_clay_mold
+espresso_flavored:leggings_plate_sand_cast -> reticula:leggings_plate_clay_mold
+espresso_flavored:boots_plate_sand_cast -> reticula:boots_plate_clay_mold
+espresso_flavored:ingot_sand_cast -> reticula:ingot_clay_mold
+espresso_flavored:nugget_sand_cast -> reticula:nugget_clay_mold
+espresso_flavored:bottle_sand_cast -> reticula:bottle_clay_mold
+espresso_flavored:blank_sand_cast -> minecraft:clay_ball
+espresso_flavored:assembly_anvil -> reticula:tool_bench
+
+# Iron casts were dropped on 2026-12-29; old ones become fireclay molds.
+espresso_flavored:pickaxe_head_iron_cast -> reticula:pickaxe_head_fireclay_mold
+espresso_flavored:axe_head_iron_cast -> reticula:axe_head_fireclay_mold
+espresso_flavored:shovel_head_iron_cast -> reticula:shovel_head_fireclay_mold
+espresso_flavored:hoe_head_iron_cast -> reticula:hoe_head_fireclay_mold
+espresso_flavored:sword_blade_iron_cast -> reticula:sword_blade_fireclay_mold
+espresso_flavored:sword_guard_iron_cast -> reticula:sword_guard_fireclay_mold
+espresso_flavored:spear_head_iron_cast -> reticula:spear_head_fireclay_mold
+espresso_flavored:helmet_plate_iron_cast -> reticula:helmet_plate_fireclay_mold
+espresso_flavored:chestplate_plate_iron_cast -> reticula:chestplate_plate_fireclay_mold
+espresso_flavored:leggings_plate_iron_cast -> reticula:leggings_plate_fireclay_mold
+espresso_flavored:boots_plate_iron_cast -> reticula:boots_plate_fireclay_mold
+espresso_flavored:ingot_iron_cast -> reticula:ingot_fireclay_mold
+espresso_flavored:nugget_iron_cast -> reticula:nugget_fireclay_mold
+espresso_flavored:hammer_head_iron_cast -> reticula:hammer_head_fireclay_mold
+espresso_flavored:dolabra_head_iron_cast -> reticula:dolabra_head_fireclay_mold
+espresso_flavored:knife_blade_iron_cast -> reticula:knife_blade_fireclay_mold
+espresso_flavored:bottle_iron_cast -> reticula:bottle_fireclay_mold

@@ -19,7 +19,7 @@
     "minecraft:iron_bars",
     "#minecraft:dyes",
     "reticula:small_gear",
-    "reticula:steel_frame_iron_cast",
-    "reticula:gear_iron_cast"
+    "reticula:steel_frame_iron_mold",
+    "reticula:gear_iron_mold"
   ]
 }

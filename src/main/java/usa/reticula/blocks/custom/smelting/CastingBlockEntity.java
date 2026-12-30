@@ -30,8 +30,8 @@ import usa.reticula.recipes.ReticulaRecipes;
  * Shared by the casting table and basin ({@link CastingBlock#isBasin()}). A faucet fills it through {@link #fill}; the
  * first drop poured locks in a {@link CastingTableRecipe} or {@link CastingBasinRecipe}, looked up by the metal and
  * whatever lies on the table. Once full it cools for the recipe's cooling time, then the result appears and the item on
- * the table goes through {@link Casts#afterPour}: a reusable cast stays under the result until both are taken. A blank
- * cast on a table takes a part pressed into it ({@link #pressHead}); taking the part back leaves the shaped cast.
+ * the table goes through {@link Molds#afterPour}: a reusable mold stays under the result until both are taken. A blank
+ * mold on a table takes a part pressed into it ({@link #pressHead}); taking the part back leaves the shaped mold.
  * Recipes live on the server only, so only the server ever starts a pour.
  */
 public class CastingBlockEntity extends BlockEntity {
@@ -54,7 +54,7 @@ public class CastingBlockEntity extends BlockEntity {
 		return this.getBlockState().getBlock() instanceof final CastingBlock block && block.isBasin();
 	}
 
-	/** The cast, blank cast, bucket or part lying on a table. */
+	/** The mold, clay, bucket or part lying on a table. */
 	public ItemStack onTable() {
 		return this.onTable;
 	}
@@ -63,7 +63,7 @@ public class CastingBlockEntity extends BlockEntity {
 		return this.output;
 	}
 
-	/** The part lying in a blank cast, if one is being pressed. */
+	/** The part lying in clay, if one is being pressed. */
 	public ItemStack pressed() {
 		return this.pressed;
 	}
@@ -116,7 +116,7 @@ public class CastingBlockEntity extends BlockEntity {
 			return null;
 		}
 		// A can takes any metal that has a fluid, so it needs no recipe per metal. Like a bucket, it never cools.
-		if (!this.isBasin() && Casts.isEmptyCan(this.onTable)) {
+		if (!this.isBasin() && Molds.isEmptyCan(this.onTable)) {
 			final FluidVariant fluid = CopperCanItem.fluidOf(incoming);
 			return fluid.isBlank() ? null : new Pour(CopperCanItem.with(this.onTable, fluid), CopperCanItem.MB, 1);
 		}
@@ -190,7 +190,7 @@ public class CastingBlockEntity extends BlockEntity {
 			}
 			be.output = be.pending;
 			be.pending = ItemStack.EMPTY;
-			final ItemStack left = Casts.afterPour(be.onTable);
+			final ItemStack left = Molds.afterPour(be.onTable);
 			if (left.isEmpty() && !be.onTable.isEmpty() && be.onTable.isDamageableItem()) {
 				level.playSound(null, pos, SoundEvents.ITEM_BREAK.value(), SoundSource.BLOCKS, 0.8F, 1.0F);
 			}
@@ -203,7 +203,7 @@ public class CastingBlockEntity extends BlockEntity {
 	}
 
 	public boolean placeOnTable(final ItemStack stack) {
-		if (this.isBasin() || !this.onTable.isEmpty() || !this.output.isEmpty() || !Casts.fitsTable(stack)) {
+		if (this.isBasin() || !this.onTable.isEmpty() || !this.output.isEmpty() || !Molds.fitsTable(stack)) {
 			return false;
 		}
 		this.onTable = stack.split(1);
@@ -211,9 +211,9 @@ public class CastingBlockEntity extends BlockEntity {
 		return true;
 	}
 
-	/** Presses one of {@code stack} into a blank cast lying on the table. */
+	/** Presses one of {@code stack} into clay lying on the table. */
 	public boolean pressHead(final ItemStack stack) {
-		if (!Casts.isBlankCast(this.onTable) || !this.pressed.isEmpty() || Casts.pressShape(stack) == null) {
+		if (!Molds.isClay(this.onTable) || !this.pressed.isEmpty() || Molds.pressShape(stack) == null) {
 			return false;
 		}
 		this.pressed = stack.split(1);
@@ -224,7 +224,7 @@ public class CastingBlockEntity extends BlockEntity {
 		return true;
 	}
 
-	/** Takes the output if there is one, then a pressed part (the blank cast keeps its shape), otherwise what's on the table; empty when busy or bare. */
+	/** Takes the output if there is one, then a pressed part (the clay keeps its shape), otherwise what's on the table; empty when busy or bare. */
 	public ItemStack take() {
 		if (!this.output.isEmpty()) {
 			final ItemStack taken = this.output;
@@ -234,10 +234,10 @@ public class CastingBlockEntity extends BlockEntity {
 		}
 		if (!this.pressed.isEmpty()) {
 			final ItemStack head = this.pressed;
-			final ForgePartShape shape = Casts.pressShape(head);
+			final ForgePartShape shape = Molds.pressShape(head);
 			this.pressed = ItemStack.EMPTY;
 			if (shape != null) {
-				this.onTable = Casts.imprint(this.onTable, shape);
+				this.onTable = Molds.imprint(shape);
 			}
 			this.markUpdated();
 			return head;

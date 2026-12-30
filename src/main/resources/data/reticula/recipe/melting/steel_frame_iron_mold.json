@@ -1,0 +1,13 @@
+{
+	"fabric:load_conditions": [
+		{
+			"condition": "fabric:all_mods_loaded",
+			"values": ["reticula_tech_unlocked"]
+		}
+	],
+	"type": "reticula:melting",
+	"amount": 180,
+	"ingredient": "reticula:steel_frame_iron_mold",
+	"metal": "iron",
+	"time": 388
+}

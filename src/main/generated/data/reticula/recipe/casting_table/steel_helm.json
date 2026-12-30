@@ -1,7 +1,10 @@
 {
   "type": "reticula:casting_table",
   "amount": 450,
-  "cast": "reticula:helmet_plate_iron_cast",
+  "cast": [
+    "reticula:helmet_plate_fireclay_mold",
+    "reticula:helmet_plate_netherite_scrap_mold"
+  ],
   "cooling_time": 183,
   "metal": "steel",
   "result": {

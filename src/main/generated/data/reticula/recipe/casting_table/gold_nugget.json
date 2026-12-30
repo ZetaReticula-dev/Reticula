@@ -2,8 +2,9 @@
   "type": "reticula:casting_table",
   "amount": 10,
   "cast": [
-    "reticula:nugget_sand_cast",
-    "reticula:nugget_iron_cast"
+    "reticula:nugget_clay_mold",
+    "reticula:nugget_fireclay_mold",
+    "reticula:nugget_netherite_scrap_mold"
   ],
   "cooling_time": 19,
   "metal": "gold",
