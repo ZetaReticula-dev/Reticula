@@ -104,6 +104,7 @@ import usa.reticula.items.custom.enchanting.SpellBookItem;
 import usa.reticula.items.custom.ender.ThemedEye;
 import usa.reticula.items.custom.ender.ThemedEyeItem;
 import usa.reticula.items.custom.LashingPotatoItem;
+import usa.reticula.items.custom.RottenTomatoItem;
 import usa.reticula.items.custom.SnareBallItem;
 import usa.reticula.items.custom.MoltenMetalBucketItem;
 import usa.reticula.items.custom.WoodenBucketItem;
@@ -2312,7 +2313,7 @@ public final class ReticulaItems {
 		ONION = registerItem("onion", p -> new BlockItem(ReticulaBlocks.ONION_CROP, p), new ReticulaItemProperties().meal(2, 0.3F).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 		RICE = registerItem("rice", p -> new BlockItem(ReticulaBlocks.RICE_CROP, p), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		RICE_PANICLE = registerItem("rice_panicle", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-		ROTTEN_TOMATO = registerItem("rotten_tomato", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
+		ROTTEN_TOMATO = registerItem("rotten_tomato", RottenTomatoItem::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 		PUMPKIN_SLICE = registerItem("pumpkin_slice", Item::new, new ReticulaItemProperties().meal(2, 0.3F).compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		STRAW = registerItem("straw", Item::new, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
 		WHEAT_DOUGH = registerItem("wheat_dough", Item::new, new ReticulaItemProperties().meal(2, 0.2F));

@@ -56,6 +56,8 @@ public class TomatoCropBlock extends CropBlock implements TrellisLoggable {
 	/** As far as Farmer's Delight's tomatoes climb. */
 	private static final int MAX_HEIGHT = 3;
 	private static final int CLIMB_CHANCE = 5;
+	/** A potato's chance of also giving a poisonous one; the loot table uses the same for breaking a ripe plant. */
+	private static final float ROTTEN_CHANCE = 0.02F;
 	private static final VoxelShape SHAPE_X = Shapes.or(Block.column(12.0, 0.0, 16.0), TrellisBlock.shape(Direction.Axis.X));
 	private static final VoxelShape SHAPE_Z = Shapes.or(Block.column(12.0, 0.0, 16.0), TrellisBlock.shape(Direction.Axis.Z));
 
@@ -269,6 +271,10 @@ public class TomatoCropBlock extends CropBlock implements TrellisLoggable {
 		}
 
 		popResource(level, pos, new ItemStack(ReticulaItems.TOMATO, 2 + level.getRandom().nextInt(2)));
+		// Server only: the client's roll means nothing, and popResource spawns nothing there anyway.
+		if (!level.isClientSide() && level.getRandom().nextFloat() < ROTTEN_CHANCE) {
+			popResource(level, pos, new ItemStack(ReticulaItems.ROTTEN_TOMATO));
+		}
 		level.playSound(player, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 		final BlockState harvested = state.setValue(AGE, 2);
 		level.setBlock(pos, harvested, 2);

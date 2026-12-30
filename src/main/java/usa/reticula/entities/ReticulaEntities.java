@@ -44,6 +44,7 @@ import usa.reticula.entities.custom.Moobloom;
 import usa.reticula.entities.custom.Moolip;
 import usa.reticula.entities.custom.SeatEntity;
 import usa.reticula.entities.custom.Snowman;
+import usa.reticula.entities.custom.ThrownRottenTomato;
 import usa.reticula.entities.custom.ThrownSnareBall;
 import usa.reticula.entities.custom.WildFish;
 import usa.reticula.items.ReticulaItems;
@@ -61,6 +62,7 @@ public final class ReticulaEntities {
 	public static final EntityType<LashingPotatoHook> LASHING_POTATO_HOOK;
 	public static final EntityType<GrapplingHook> GRAPPLING_HOOK;
 	public static final EntityType<ThrownSnareBall> SNARE_BALL;
+	public static final EntityType<ThrownRottenTomato> ROTTEN_TOMATO;
 	public static final EntityType<CoreBurner> CORE_BURNER;
 	public static final EntityType<Butterfly> BUTTERFLY;
 	public static final EntityType<Crab> CRAB;
@@ -225,6 +227,15 @@ public final class ReticulaEntities {
 						.clientTrackingRange(4)
 						.updateInterval(10)
 						.build(snareBallId));
+
+		ResourceKey<EntityType<?>> rottenTomatoId = ResourceKey.create(Registries.ENTITY_TYPE, Reticula.id("rotten_tomato"));
+		ROTTEN_TOMATO = Registry.register(BuiltInRegistries.ENTITY_TYPE, rottenTomatoId,
+				EntityType.Builder.<ThrownRottenTomato>of(ThrownRottenTomato::new, MobCategory.MISC)
+						.noLootTable()
+						.sized(0.25F, 0.25F)
+						.clientTrackingRange(4)
+						.updateInterval(10)
+						.build(rottenTomatoId));
 
 		ResourceKey<EntityType<?>> coreBurnerId = ResourceKey.create(Registries.ENTITY_TYPE, Reticula.id("core_burner"));
 		CORE_BURNER = Registry.register(BuiltInRegistries.ENTITY_TYPE, coreBurnerId,
