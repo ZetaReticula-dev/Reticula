@@ -53,6 +53,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.WritableRegistry;
@@ -350,6 +351,7 @@ public class ReticulaClient implements ClientModInitializer {
 		ModelLayerRegistry.registerModelLayer(SnareBallRenderer.SHELL_LAYER, SnareBallModel::createShellLayer);
 		ModelLayerRegistry.registerModelLayer(SnareBallRenderer.PEARL_LAYER, SnareBallModel::createPearlLayer);
 		EntityRenderers.register(entityRenderers, ReticulaEntities.SNARE_BALL, SnareBallRenderer::new);
+		EntityRenderers.register(entityRenderers, ReticulaEntities.ROTTEN_TOMATO, ThrownItemRenderer::new);
 
 		// Deferred to the next frame so the screen swap doesn't happen mid-click inside the container screen.
 		PlayerMaskItem.setSkinEditorOpener(slot -> {

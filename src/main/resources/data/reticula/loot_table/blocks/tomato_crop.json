@@ -55,6 +55,26 @@
       "rolls": 1
     },
     {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "reticula:tomato_crop",
+        "state": {
+          "age": "3"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:random_chance",
+            "chance": 0.02
+          },
+          "name": "reticula:rotten_tomato"
+        }
+      ],
+      "rolls": 1
+    },
+    {
       "entries": [
         {
           "type": "minecraft:alternatives",
