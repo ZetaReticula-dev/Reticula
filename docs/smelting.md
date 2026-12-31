@@ -53,7 +53,7 @@ clients with Fabric's `RecipeSynchronization` because the smelter's slots check 
 
 **Ore yield** (`SmelterTier.nuggetsPerOreIngot`, `MeltingRecipes.yield`): per ingot's worth of raw ore a bloomery gives 12 nuggets (120 mB, 3 raw → 4 ingots),
 fireclay 15 (150 mB, 3 raw → 5) and cinder 18 (180 mB, 3 raw → 6). Always whole nuggets, rounded down (nether gold ore, worth 4: 5 / 6 / 8), so nothing
-is left in the tank that can't be poured; don't go back to percentages.
+is left in the tank that can't be poured; don't go back to percentages. Ancient debris is not an ore recipe: 1 debris is 90 mB, one netherite scrap, in any smelter.
 
 **Casting channels** (`CastingChannelBlock`, 2026-12-27) spread one faucet's pour over several casting blocks. Bottom to top: tables/basins, channels, faucet, so
 the drain sits two blocks above the tables. Channels join sideways by themselves and open a spout (`down`) over a casting block or another channel. They hold no

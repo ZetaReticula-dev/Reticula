@@ -1045,8 +1045,6 @@
   "block.reticula.copper_wire.nothing_to_connect": "Nothing on the %s side to connect to",
   "gamerule.reticula.copper_wire_network_cap": "Copper wire network cap",
   "gamerule.reticula.copper_wire_network_cap.description": "Most copper wires one connected network can have. A bigger network carries no signal at all.",
-  "gamerule.reticula.elytra_rocket_reference_speed": "Elytra rocket reference speed",
-  "gamerule.reticula.elytra_rocket_reference_speed.description": "Blocks per second of plain elytra gliding. While boosted by a rocket, an elytra loses 1 durability per this many blocks flown instead of 1 per second.",
   "block.reticula.brick_furnace": "Brick Furnace",
   "block.reticula.brick_drain": "Brick Drain",
   "block.reticula.brick_heater": "Brick Heater",
