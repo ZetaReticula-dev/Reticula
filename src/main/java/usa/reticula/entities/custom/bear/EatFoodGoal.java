@@ -81,7 +81,8 @@ public class EatFoodGoal extends Goal {
 
 	@Override
 	public void tick() {
-		if (this.food == null) {
+		// canContinueToUse isn't checked every tick, so another bear or a hopper can empty the stack in between.
+		if (this.food == null || !this.food.isAlive() || this.food.getItem().isEmpty()) {
 			return;
 		}
 		this.bear.getLookControl().setLookAt(this.food);
