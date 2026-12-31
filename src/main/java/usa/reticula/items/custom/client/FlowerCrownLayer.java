@@ -7,6 +7,7 @@ import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -34,6 +35,9 @@ import usa.reticula.items.custom.FlowerCrownItem;
 public class FlowerCrownLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M> {
 	public static final ModelLayerLocation LAYER = new ModelLayerLocation(Reticula.id("flower_crown"), "main");
 
+	/** Just outside the skin's hat layer, which is 0.5 out from the head, so the band hugs the head without flickering against it. */
+	private static final CubeDeformation BAND = new CubeDeformation(0.6F, 0.0F, 0.6F);
+
 	private final Model<Unit> model;
 
 	public FlowerCrownLayer(final RenderLayerParent<S, M> renderer, final ModelPart crown) {
@@ -44,15 +48,15 @@ public class FlowerCrownLayer<S extends HumanoidRenderState, M extends HumanoidM
 	public static LayerDefinition createLayer() {
 		final MeshDefinition mesh = new MeshDefinition();
 		final PartDefinition root = mesh.getRoot();
-		root.addOrReplaceChild("band", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -7.0F, -5.0F, 10.0F, 2.0F, 10.0F), PartPose.ZERO);
+		root.addOrReplaceChild("band", CubeListBuilder.create().texOffs(0, 0).addBox(-4.0F, -7.0F, -4.0F, 8.0F, 2.0F, 8.0F, BAND), PartPose.ZERO);
 		for (int i = 0; i < 4; i++) {
 			final PartDefinition side = root.addOrReplaceChild("side_" + i, CubeListBuilder.create(), PartPose.rotation(0.0F, i * Mth.HALF_PI, 0.0F));
-			plane(side, "bloom", 0, 12, 7, 8, 0.0F, -4.5F, -5.8F, -0.15F);
-			plane(side, "right_leaf", 22, 12, 4, 3, -3.75F, -6.5F, -5.3F, 0.3F);
-			plane(side, "left_leaf", 22, 12, 4, 3, 3.75F, -4.5F, -5.3F, 0.3F);
+			plane(side, "bloom", 0, 12, 7, 8, 0.0F, -4.5F, -5.2F, -0.08F);
+			plane(side, "right_leaf", 22, 12, 4, 3, -3.5F, -6.5F, -4.8F, 0.3F);
+			plane(side, "left_leaf", 22, 12, 4, 3, 3.5F, -4.5F, -4.8F, 0.3F);
 			final PartDefinition corner = root.addOrReplaceChild("corner_" + i, CubeListBuilder.create(),
 					PartPose.rotation(0.0F, i * Mth.HALF_PI + Mth.HALF_PI / 2.0F, 0.0F));
-			plane(corner, "bloom", 14, 12, 4, 4, 0.0F, -4.75F, -7.4F, -0.15F);
+			plane(corner, "bloom", 14, 12, 4, 4, 0.0F, -4.75F, -6.8F, -0.08F);
 		}
 		return LayerDefinition.create(mesh, 64, 32);
 	}
