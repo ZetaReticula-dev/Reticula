@@ -71,9 +71,13 @@ public final class InfuserOptions {
 	/** Vanilla's table stops counting at 15 bookshelves; so does the infuser. */
 	public static final int MAX_BOOKSHELVES = 15;
 
-	/** Gear only: enchanted books come from the spell book, so the infuser can't copy them onto plain books. */
+	/**
+	 * Gear only: enchanted books come from the spell book, so the infuser can't copy them onto plain books. Elytra are named
+	 * because vanilla leaves them without the enchantable component (anvil only).
+	 */
 	public static boolean accepts(final ItemStack stack) {
-		return !stack.is(Items.BOOK) && !stack.is(Items.ENCHANTED_BOOK) && stack.has(DataComponents.ENCHANTABLE);
+		return !stack.is(Items.BOOK) && !stack.is(Items.ENCHANTED_BOOK)
+				&& (stack.has(DataComponents.ENCHANTABLE) || stack.is(Items.ELYTRA));
 	}
 
 	/** The anvil's rule (what the enchantment supports), not the vanilla table's narrower primary items. */
