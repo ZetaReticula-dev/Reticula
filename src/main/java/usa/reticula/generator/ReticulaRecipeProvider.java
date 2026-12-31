@@ -5177,7 +5177,7 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 melting("iron_ore", Ingredient.of(Items.IRON_ORE), MoltenMetal.IRON, MoltenMetal.INGOT, true);
                 melting("deepslate_iron_ore", Ingredient.of(Items.DEEPSLATE_IRON_ORE), MoltenMetal.IRON, MoltenMetal.INGOT, true);
                 melting("netherite_scrap", Ingredient.of(Items.NETHERITE_SCRAP), MoltenMetal.DEBRIS, MoltenMetal.INGOT, false);
-                melting("ancient_debris", Ingredient.of(Items.ANCIENT_DEBRIS), MoltenMetal.DEBRIS, MoltenMetal.INGOT, true);
+                melting("ancient_debris", Ingredient.of(Items.ANCIENT_DEBRIS), MoltenMetal.DEBRIS, MoltenMetal.INGOT, false);
                 melting("netherite_ingot", Ingredient.of(Items.NETHERITE_INGOT), MoltenMetal.NETHERITE, MoltenMetal.INGOT, false);
                 melting("netherite_block", Ingredient.of(Items.NETHERITE_BLOCK), MoltenMetal.NETHERITE, MoltenMetal.BLOCK, false);
                 melting("copper_pickaxe_head", Ingredient.of(ReticulaItems.COPPER_PICKAXE_HEAD), MoltenMetal.COPPER, ForgePartShape.PICKAXE_HEAD.castAmount(), false);

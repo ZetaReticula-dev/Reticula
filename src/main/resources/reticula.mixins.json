@@ -4,14 +4,12 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"CarvedPumpkinBlockMelonGolemMixin",
-		"FireworkRocketEntityElytraBoostMixin",
 		"GlowSquidBucketableMixin",
 		"CraftingMenuLockedRecipesMixin",
 		"InventoryMenuWornItemsMixin",
 		"PlayerListOfflineInvseeMixin",
 		"ItemEntityDeathDropMixin",
 		"LivingEntityDeathDropMixin",
-		"LivingEntityElytraRocketMixin",
 		"ServerGamePacketListenerImplWornItemsMixin",
 		"ServerGamePacketListenerToolBeltMixin",
 		"TheEndBiomeSourceCellsMixin"

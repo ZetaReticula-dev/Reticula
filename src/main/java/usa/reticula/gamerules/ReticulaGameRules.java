@@ -18,7 +18,6 @@ import usa.reticula.Reticula;
 
 public final class ReticulaGameRules {
 	public static final GameRule<Integer> COPPER_WIRE_NETWORK_CAP;
-	public static final GameRule<Integer> ELYTRA_ROCKET_REFERENCE_SPEED;
 	public static final GameRule<Boolean> FISHING_MINIGAME;
 	public static final GameRule<Boolean> RECIPE_LOCKS;
 	public static final GameRule<Boolean> SHARED_RECIPE_UNLOCKS;
@@ -29,12 +28,6 @@ public final class ReticulaGameRules {
 		COPPER_WIRE_NETWORK_CAP = Registry.register(BuiltInRegistries.GAME_RULE, Reticula.id("copper_wire_network_cap"),
 				new GameRule<>(GameRuleCategory.UPDATES, GameRuleType.INT, new IntegerArgument(copperWireNetworkCapBounds),
 						GameRuleTypeVisitor::visitInteger, ExtraCodecs.inRange(Codec.INT, copperWireNetworkCapBounds.asRange()), i -> i, 1024,
-						FeatureFlagSet.of()));
-
-		final MinMaxBounds.Bounds<Integer> elytraRocketReferenceSpeedBounds = MinMaxBounds.Bounds.atLeast(1);
-		ELYTRA_ROCKET_REFERENCE_SPEED = Registry.register(BuiltInRegistries.GAME_RULE, Reticula.id("elytra_rocket_reference_speed"),
-				new GameRule<>(GameRuleCategory.PLAYER, GameRuleType.INT, new IntegerArgument(elytraRocketReferenceSpeedBounds),
-						GameRuleTypeVisitor::visitInteger, ExtraCodecs.inRange(Codec.INT, elytraRocketReferenceSpeedBounds.asRange()), i -> i, 10,
 						FeatureFlagSet.of()));
 
 		FISHING_MINIGAME = Registry.register(BuiltInRegistries.GAME_RULE, Reticula.id("fishing_minigame"),
