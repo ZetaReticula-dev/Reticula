@@ -82,10 +82,7 @@ public final class OfflineInventory {
 		if (equipped != null) {
 			this.equipment.setAll(EntityEquipment.CODEC.parse(this.ops(), equipped).getOrThrow());
 		}
-		Tag wornTag = this.data.getCompoundOrEmpty(AttachmentTarget.NBT_ATTACHMENT_KEY).get(wornKey());
-		if (wornTag == null) {
-			wornTag = this.data.get(wornKey()); // Saved before the worn slots were an attachment.
-		}
+		final Tag wornTag = this.data.getCompoundOrEmpty(AttachmentTarget.NBT_ATTACHMENT_KEY).get(wornKey());
 		if (wornTag != null) {
 			final SimpleContainer saved = PlayerWornItems.ATTACHMENT.persistenceCodec().parse(this.ops(), wornTag).getOrThrow();
 			for (int i = 0; i < PlayerWornItems.SIZE; i++) {
@@ -161,7 +158,6 @@ public final class OfflineInventory {
 		final CompoundTag attachments = this.data.getCompoundOrEmpty(AttachmentTarget.NBT_ATTACHMENT_KEY);
 		attachments.put(wornKey(), now.get(wornKey()));
 		this.data.put(AttachmentTarget.NBT_ATTACHMENT_KEY, attachments);
-		this.data.remove(wornKey());
 		NbtUtils.addCurrentDataVersion(this.data);
 		try {
 			final Path folder = this.server.getWorldPath(LevelResource.PLAYER_DATA_DIR);

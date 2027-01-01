@@ -30,8 +30,6 @@ Mostly Airtight builds on these. Reticula never looks for it.
 
 ## Left for step 5, in Mostly Airtight
 
-- Block entity aliases for `electric_blast_furnace` and `energy_hatch`, pointing at Reticula's. The converter can't rename those two, because the tungsten furnace
-  has blocks by the same names.
 - Recipes for chrome, stainless steel and nichrome in Reticula's furnace.
 - The distillation tower, air separator, clean room and centrifuge as `MachineKind`s, and liquid oxygen as the arc furnace's `boost`.
 - Its chapters of the Handbook.

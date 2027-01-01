@@ -100,15 +100,6 @@ public final class MoltenTank {
 		this.entries.clear();
 		input.listOrEmpty(key, Entry.CODEC).stream().filter(entry -> entry.amount > 0)
 				.forEach(entry -> this.entries.add(new Entry(entry.metal, MoltenMetal.wholeNuggets(entry.amount))));
-		// Until 2026-12-27 it was a flat int array of (number, amount) pairs.
-		input.getIntArray(key).ifPresent(packed -> {
-			for (int i = 0; i + 1 < packed.length; i += 2) {
-				final MoltenMetal metal = MoltenMetal.byOldNumber(packed[i]);
-				if (metal != null && packed[i + 1] > 0) {
-					this.entries.add(new Entry(metal, MoltenMetal.wholeNuggets(packed[i + 1])));
-				}
-			}
-		});
 	}
 
 	public static final class Entry {

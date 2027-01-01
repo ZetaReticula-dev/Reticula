@@ -124,16 +124,8 @@ Checked on 2026-12-28. These are what moving day has to solve.
 
 ### The server world
 
-**The world on the user's server must survive the move** (user, 2026-12-28). A world stores everything by its full name, so the new ID needs a converted world. The
-user chose a converter over keeping the old ID hidden.
-
-**Built 2026-12-28:** [`world_converter/`](../world_converter/README.md). It copies a world, renames everything in the copy, reads it back and writes a report. Tried on
-copies of all 18 test worlds and the dev server's world: no errors, no old names left. A separate program compared two of them with the originals: the same apart
-from the names. **Not tried in the game yet, nor on the real server world.**
-
-- Terrain shape doesn't depend on the mod's name, so new land should line up with old land.
-- **Moving something over from Mostly Airtight?** Add its line to `world_converter/renames.txt` in the same step (`mostly_airtight:tin_ingot -> reticula:tin_ingot`).
-- Mostly Airtight's aliases from Espresso Flavored must point at `reticula:` after step 5.
+**The converters are gone** (user, 2027-01-01): `world_converter/`, the registry aliases for old item and block ids, and the code that read old save formats.
+An Espresso Flavored world, or a Reticula one saved with old ids or formats, isn't brought up to date any more. They're in Git history if needed.
 
 ## Moving day
 
@@ -149,7 +141,6 @@ Each step ends with something that works. Don't start one before the last one is
 | **5. Mostly Airtight** | Take out what moved, require Reticula, fix recipes, tags and the build file | It compiles against Reticula's jar |
 | **6. Tests** | Move the tests for motion, power, workshop, electricity, belts, metals, machines and copper armor. Run both mods' tests, with the user's OK | As many pass as before the move |
 | **7. Papers** | Project notes in both, `factory-tree.md`, `power-design.md`, the split of the design docs | Nothing points at the old folder |
-| **Server test** | Back up the server world. Convert it with `world_converter/`, open the converted **copy** in Reticula and check bases, chests, player inventories, mobs, the End biomes, sky lagoons and recipe unlocks | Nothing is missing. Only then does the real server switch, with the backup kept |
 | **8. Play** | The user plays from flint to the copper suit | The user is happy, and only then do the old folders go |
 
 - **No new features on moving day,** except what the table of problems asks for. Otherwise nobody can tell a broken move from a broken feature.
@@ -168,8 +159,7 @@ Each step ends with something that works. Don't start one before the last one is
 
 | # | Question | For now |
 |---|---|---|
-| R-a | How do we save the server world? | **A converter** (user, 2026-12-28), see "The server world" |
-| R-g | Does the server run Mostly Airtight too? | Assume yes, so what moves over gets a line in `renames.txt` |
+| R-g | Does the server run Mostly Airtight too? | Assume yes |
 | R-b | Are the two mixins for the copper suit OK? | **Yes** (user, 2026-12-28) |
 | R-c | Is the guidance computer the ending? | Yes, but it's built last |
 | R-d | A new Git history in the new folder? | **Yes** (user, 2026-12-28) |
