@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#minecraft:netherite_tool_materials",
+  "base": "reticula:diamond_dolabra",
+  "result": {
+    "id": "reticula:netherite_dolabra"
+  },
+  "template": "minecraft:netherite_upgrade_smithing_template"
+}

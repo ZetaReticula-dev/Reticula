@@ -24,6 +24,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
@@ -5274,6 +5275,10 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                 upgrade(RecipeCategory.COMBAT, Items.DIAMOND_LEGGINGS, ReticulaItems.STEEL_LEGGINGS, Ingredient.of(Items.DIAMOND), "XXX", "XSX", "X X");
                 upgrade(RecipeCategory.COMBAT, Items.DIAMOND_BOOTS, ReticulaItems.STEEL_BOOTS, Ingredient.of(Items.DIAMOND), "XSX", "X X");
 
+                netheriteUpgrade(RecipeCategory.TOOLS, ReticulaItems.DIAMOND_HAMMER, ReticulaItems.NETHERITE_HAMMER);
+                netheriteUpgrade(RecipeCategory.TOOLS, ReticulaItems.DIAMOND_DOLABRA, ReticulaItems.NETHERITE_DOLABRA);
+                netheriteUpgrade(RecipeCategory.COMBAT, ReticulaItems.DIAMOND_KNIFE, ReticulaItems.NETHERITE_KNIFE);
+
                 shaped(RecipeCategory.DECORATIONS, ReticulaBlocks.SAWMILL)
                         .pattern("#I")
                         .pattern("# ")
@@ -5732,6 +5737,14 @@ public class ReticulaRecipeProvider extends FabricRecipeProvider {
                         new CraftingRecipe.CraftingBookInfo(category == RecipeCategory.TOOLS || category == RecipeCategory.COMBAT ? CraftingBookCategory.EQUIPMENT : CraftingBookCategory.MISC, ""),
                         ShapedRecipePattern.of(Map.of('X', material, 'S', Ingredient.of(source)), rows), Ingredient.of(source), new ItemStackTemplate(result)),
                         advancement.build(this.output, id, category));
+            }
+
+            /** The vanilla netherite upgrade: template, diamond tool and netherite ingot at a smithing table. */
+            private void netheriteUpgrade(final RecipeCategory category, final Item base, final Item result) {
+                SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), Ingredient.of(base),
+                                this.tag(ItemTags.NETHERITE_TOOL_MATERIALS), category, result)
+                        .unlocks(getHasName(base), has(base))
+                        .save(this.output, Reticula.id(getItemName(result) + "_smithing").toString());
             }
 
             private void castingTable(final String name, final Ingredient cast, final MoltenMetal metal, final int amount, final ItemStackTemplate result) {
