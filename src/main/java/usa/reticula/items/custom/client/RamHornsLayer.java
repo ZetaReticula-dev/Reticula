@@ -49,13 +49,16 @@ public class RamHornsLayer<S extends HumanoidRenderState, M extends HumanoidMode
 		return LayerDefinition.create(mesh, 32, 32);
 	}
 
-	/** Four square-cut blocks flat against the helmet: back along the top, down behind, then forward to a tip. */
+	/**
+	 * Four square-cut blocks flat against the helmet: back along the top, down behind, then forward to a tip.
+	 * They end above y = -1, the top of a chestplate's shoulders, with room to look up and down a little before they touch it.
+	 */
 	private static void addHorn(final PartDefinition root, final String name, final float side) {
 		final CubeListBuilder horn = CubeListBuilder.create().mirror(side > 0.0F);
-		block(horn, side, 0, 0, -8.5F, -3.0F, 4, 4, 7);
-		block(horn, side, 0, 11, -4.5F, 0.0F, 3, 5, 4);
-		block(horn, side, 14, 11, -2.5F, -3.0F, 3, 3, 3);
-		block(horn, side, 14, 17, -2.5F, -5.0F, 2, 2, 2);
+		block(horn, side, 0, 0, -8.5F, -3.0F, 4, 3, 7);
+		block(horn, side, 0, 11, -5.5F, 0.0F, 3, 4, 4);
+		block(horn, side, 14, 11, -4.5F, -3.0F, 3, 3, 3);
+		block(horn, side, 14, 17, -4.5F, -5.0F, 2, 2, 2);
 		root.addOrReplaceChild(name, horn, PartPose.ZERO);
 	}
 
