@@ -35,7 +35,7 @@ the anvil's repair cost don't change it, and infusing doesn't touch `REPAIR_COST
 gear only, not books. Recipes are generated in `ReticulaRecipeProvider` with `infusing(enchantment)` from
 `InfusingRecipe.default*` formulas; curses have none. The vanilla table is untouched. The Enchanter's Codex (`enchanters_codex`,
 guide `guide/enchanters_codex/`) has its own page background (`book.json` `background`) and `recipe` pages can show infusing
-recipes. Librarians sell no enchanted books (see `docs/vanilla-overrides.md`); the codex deliberately doesn't mention that. Textures:
+recipes. Librarians sell enchanted books as in vanilla. Textures:
 `dev_textures/enchanting/` (`infuser_v4.py` infuser top/side, `infuser_book.py` floating book, previewed with `_book3d.py`;
 `gen.py` lectern and codex, its infuser part is the old design; `gui_v2.py` infuser screen, a 512x256 sheet with the sprite map in
 its docstring, laid out like the game by `gui_mock.py`, which mirrors `EnchantingInfuserScreen`'s constants by hand; `gui_gen.py` is

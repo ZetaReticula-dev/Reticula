@@ -31,8 +31,6 @@
 - `assets/minecraft/items/{copper,iron,golden,diamond,netherite}_{pickaxe,axe,shovel,hoe,sword,spear}.json` — vanilla's item model wrapped in a `select` on `reticula:handle_wood` (fallback = vanilla's model). If vanilla changes one of these files, rewrap it; if a vanilla tool texture changes, rerun `dev_textures/handled_tools/gen.py` and reinstall.
 - `assets/minecraft/atlases/blocks.json` — adds only `entity/enchantment/enchanting_infuser_book` (atlas files merge, so nothing of vanilla's is
   replaced). `EnchantingInfuserRenderer.submit` is a copy of `EnchantTableRenderer.submit` with that sprite: re-diff it on a bump.
-- `data/minecraft/tags/villager_trade/librarian/level_{1..4}.json` — vanilla copies (`replace: true`) minus the
-  `emerald_and_book_enchanted_book` trades, so librarians sell no enchanted books (see `docs/enchanting.md`). Re-copy and re-strip on a bump.
 - `data/minecraft/tags/**` — confirm each tag file still exists in vanilla; a renamed tag is silently ignored
   (26.4 renamed `freeze_immune_entity_types` → `immune_to_freezing`).
 - Deprecation warnings that vanilla itself still triggers (`FluidTags.WATER`/`LAVA`, `ofLegacyCopy`, `isSolid`,
