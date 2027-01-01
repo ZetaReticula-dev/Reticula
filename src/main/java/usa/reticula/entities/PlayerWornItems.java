@@ -8,11 +8,8 @@ import com.mojang.serialization.Codec;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,19 +48,11 @@ public final class PlayerWornItems {
 	public static final AttachmentType<SimpleContainer> ATTACHMENT = AttachmentRegistry.create(Reticula.id("worn_items"),
 			builder -> builder.initializer(() -> new SimpleContainer(SIZE)).persistent(CODEC).copyOnDeath());
 
-	/**
-	 * Where {@code PlayerWornItemsMixin} used to save the slots, at the top level of the player's data. Vanilla drops
-	 * unknown keys the next time it saves the player, so it can only be read back off disk.
-	 * TODO: remove {@link #migrateLegacySave} once every world has been opened since the switch to {@link #ATTACHMENT}.
-	 */
-	private static final String LEGACY_SAVE_KEY = "reticula:worn_items";
-
 	private PlayerWornItems() {}
 
 	public static void bootstrap() {
 		ServerTickEvents.END_SERVER_TICK.register(PlayerWornItems::mirrorAll);
 		ServerLivingEntityEvents.AFTER_DEATH.register(PlayerWornItems::dropOnDeath);
-		ServerPlayerEvents.JOIN.register(PlayerWornItems::migrateLegacySave);
 	}
 
 	public static SimpleContainer of(final Player player) {
@@ -128,26 +117,5 @@ public final class PlayerWornItems {
 				level.addFreshEntity(drop);
 			}
 		}
-	}
-
-	/**
-	 * Moves slots saved by the old mixin into {@link #ATTACHMENT}. By the time {@code JOIN} fires the player is loaded,
-	 * but the file on disk still has the old key until the next save, so it's read again from there with the same
-	 * {@code loadPlayerData} vanilla used (which also handles the singleplayer owner).
-	 */
-	private static void migrateLegacySave(final ServerPlayer player) {
-		final MinecraftServer server = player.level().getServer();
-		server.getPlayerList().loadPlayerData(player.nameAndId()).ifPresent(data -> {
-			final Tag legacy = data.get(LEGACY_SAVE_KEY);
-			final SimpleContainer worn = of(player);
-			if (legacy == null || !worn.isEmpty()) {
-				return;
-			}
-			CODEC.parse(server.registryAccess().createSerializationContext(NbtOps.INSTANCE), legacy).ifSuccess(loaded -> {
-				for (int i = 0; i < SIZE; i++) {
-					worn.setItem(i, loaded.getItem(i));
-				}
-			});
-		});
 	}
 }

@@ -1654,20 +1654,6 @@ public final class ReticulaItems {
 		INGOT_CLAY_MOLD = registerItem("ingot_clay_mold", p -> new MoldItem(ForgePartShape.INGOT, p), new Item.Properties());
 		NUGGET_CLAY_MOLD = registerItem("nugget_clay_mold", p -> new MoldItem(ForgePartShape.NUGGET, p), new Item.Properties());
 		BOTTLE_CLAY_MOLD = registerItem("bottle_clay_mold", p -> new MoldItem(ForgePartShape.BOTTLE, p), new Item.Properties());
-		// Molds were called casts until 2026-12-29, and came in sand and iron before clay, fireclay and netherite scrap. Old
-		// worlds load the old ids as these and save the new ones. An alias isn't followed twice, so each goes straight to today's id.
-		for (final ForgePartShape shape : ForgePartShape.values()) {
-			if (!shape.noClayMold()) {
-				addMoldAlias(shape.serializedName() + "_sand_cast", shape.serializedName() + "_clay_mold");
-				addMoldAlias(shape.serializedName() + "_clay_cast", shape.serializedName() + "_clay_mold");
-			}
-			addMoldAlias(shape.serializedName() + "_fireclay_cast", shape.serializedName() + "_fireclay_mold");
-			addMoldAlias(shape.serializedName() + "_iron_cast", shape.serializedName() + "_fireclay_mold");
-			addMoldAlias(shape.serializedName() + "_netherite_scrap_cast", shape.serializedName() + "_netherite_scrap_mold");
-		}
-		addMoldAlias("gear_iron_cast", "gear_iron_mold");
-		addMoldAlias("steel_frame_iron_cast", "steel_frame_iron_mold");
-		BuiltInRegistries.ITEM.addAlias(Reticula.id("blank_sand_cast"), BuiltInRegistries.ITEM.getKey(Items.CLAY_BALL));
 		PICKAXE_HEAD_FIRECLAY_MOLD = registerItem("pickaxe_head_fireclay_mold", p -> new MoldItem(ForgePartShape.PICKAXE_HEAD, p), new Item.Properties().durability(MoldItem.FIRECLAY_USES));
 		AXE_HEAD_FIRECLAY_MOLD = registerItem("axe_head_fireclay_mold", p -> new MoldItem(ForgePartShape.AXE_HEAD, p), new Item.Properties().durability(MoldItem.FIRECLAY_USES));
 		SHOVEL_HEAD_FIRECLAY_MOLD = registerItem("shovel_head_fireclay_mold", p -> new MoldItem(ForgePartShape.SHOVEL_HEAD, p), new Item.Properties().durability(MoldItem.FIRECLAY_USES));
@@ -1789,7 +1775,6 @@ public final class ReticulaItems {
 		BLUE_SNARE_BALL = registerItem("blue_snare_ball", SnareBallItem::new, new Item.Properties().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 		INDIGO_SNARE_BALL = registerItem("indigo_snare_ball", SnareBallItem::new, new Item.Properties().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
 		VIOLET_SNARE_BALL = registerItem("violet_snare_ball", SnareBallItem::new, new Item.Properties().stacksTo(16).dispensed(DispenseBehaviorIds.DEFAULT_PROJECTILE));
-		BuiltInRegistries.ITEM.addAlias(Reticula.id("snare_ball"), Reticula.id("red_snare_ball"));
 
 		MUSIC_DISC_SUNDAY_CLOTHES = registerItem("music_disc_sunday_clothes", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).jukeboxPlayable(SUNDAY_CLOTHES_SONG));
 
@@ -1912,7 +1897,6 @@ public final class ReticulaItems {
 		STEEL_CASING = registerPartItem("steel_casing", ReticulaBlocks.STEEL_CASING);
 		RIBBED_CASING = registerPartItem("ribbed_casing", ReticulaBlocks.RIBBED_CASING);
 		LID_CASING = registerPartItem("lid_casing", ReticulaBlocks.LID_CASING);
-		BuiltInRegistries.ITEM.addAlias(Reticula.id("fire_bricks"), Reticula.id("fireclay_bricks"));
 		MACHINE_CONTROLS = registerPartItem("machine_controls", ReticulaBlocks.MACHINE_CONTROLS);
 		ITEM_HATCH = registerPartItem("item_hatch", ReticulaBlocks.ITEM_HATCH);
 		PIPE_HATCH = registerPartItem("pipe_hatch", ReticulaBlocks.PIPE_HATCH);
@@ -2839,8 +2823,6 @@ public final class ReticulaItems {
 		CLAY_FURNACE = registerBlockItem("clay_furnace", ReticulaBlocks.CLAY_FURNACE);
 		CORE_BURNER = registerBlockItem("core_burner", ReticulaBlocks.CORE_BURNER);
 		TOOL_BENCH = registerBlockItem("tool_bench", ReticulaBlocks.TOOL_BENCH);
-		// The assembly anvil became part of the tool bench on 2026-12-29.
-		BuiltInRegistries.ITEM.addAlias(Reticula.id("assembly_anvil"), Reticula.id("tool_bench"));
 		CRAFTING_BENCH = registerBlockItem("crafting_bench", ReticulaBlocks.CRAFTING_BENCH);
 		SAWMILL = registerBlockItem("sawmill", ReticulaBlocks.SAWMILL);
 		ENCHANTING_INFUSER = registerBlockItem("enchanting_infuser", ReticulaBlocks.ENCHANTING_INFUSER);
@@ -3299,10 +3281,6 @@ public final class ReticulaItems {
 		WARPED_STUMP = registerBlockItem("warped_stump", ReticulaBlocks.WARPED_STUMP);
 		STRIPPED_WARPED_STUMP = registerBlockItem("stripped_warped_stump", ReticulaBlocks.STRIPPED_WARPED_STUMP);
 
-	}
-
-	private static void addMoldAlias(final String oldId, final String id) {
-		BuiltInRegistries.ITEM.addAlias(Reticula.id(oldId), Reticula.id(id));
 	}
 
 	private static Item registerItem(final String name, final Function<Item.Properties, Item> factory, final Item.Properties properties) {

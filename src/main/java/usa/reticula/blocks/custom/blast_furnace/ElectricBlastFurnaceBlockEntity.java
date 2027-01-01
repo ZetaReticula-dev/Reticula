@@ -279,8 +279,7 @@ public class ElectricBlastFurnaceBlockEntity extends BlockEntity implements Menu
 		this.result = input.read("Result", ItemStack.CODEC).orElse(ItemStack.EMPTY);
 		this.progress = input.getIntOr("Progress", 0);
 		this.time = input.getIntOr("Time", 0);
-		// Furnaces from when they were in Espresso Flavored counted in EU a tick, and 256 EU are a kJ.
-		this.kilowatts = input.getDoubleOr("Kilowatts", input.getIntOr("EnergyPerTick", 0) * TICKS_PER_SECOND / EnergyHatchBlockEntity.OLD_ENERGY);
+		this.kilowatts = input.getDoubleOr("Kilowatts", 0.0);
 	}
 
 	@Override

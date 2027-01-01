@@ -14,7 +14,7 @@ Throwable item that catches any non-hostile mob and lets it out again. Code: `it
   ends. The one that shrinks or grows is a client-side copy built from the stack (`getDisplayMob`, like a spawner's), so no mixin
   into mob rendering is needed. A ball that falls into the void mid-catch drops its item where the mob stood.
 - **Colours:** seven items, `<red|orange|yellow|green|blue|indigo|violet>_snare_ball`. They differ only
-  in looks. The old `snare_ball` id is aliased to `red_snare_ball` (`ReticulaItems`), so balls saved before 2026-12-26 keep their mob.
+  in looks.
 - **Recipe:** 4 snapnut shells of one colour round an ender pearl make 4 balls of that colour (see "Snapnuts" in `farming-cooking.md`).
 - **Model:** two skin layers like a player head and its hat: an 8 px cube, and the same cube 0.25 px larger all round. The dark jaw line is
   the inner layer showing through; the base's outer layer has one extra row that holds the lower teeth. The pearl is drawn again full bright.

@@ -15,8 +15,6 @@ import usa.reticula.blocks.custom.power.PowerNets;
 public final class EnergyHatchBlockEntity extends BlockEntity {
 	/** In kJ. */
 	static final double CAPACITY = 125.0;
-	/** What a kJ was while the furnace was in Espresso Flavored, in EU. */
-	static final double OLD_ENERGY = 256.0;
 	/** In kW. A bit more than the hungriest recipe, so one hatch is enough. */
 	private static final double MOST_KILOWATTS = 25.0;
 	private static final int TICKS_BETWEEN_CHARGES = 20;
@@ -63,7 +61,7 @@ public final class EnergyHatchBlockEntity extends BlockEntity {
 	@Override
 	protected void loadAdditional(final ValueInput input) {
 		super.loadAdditional(input);
-		this.power = Math.clamp(input.getDoubleOr("Power", input.getIntOr("Energy", 0) / OLD_ENERGY), 0.0, CAPACITY);
+		this.power = Math.clamp(input.getDoubleOr("Power", 0.0), 0.0, CAPACITY);
 	}
 
 	@Override

@@ -53,13 +53,6 @@ public final class MoltenMetal {
 	public static final MoltenMetal BRASS = register("brass", 0xDCA24B, 1050, () -> ReticulaBlocks.MOLTEN_BRASS);
 	public static final MoltenMetal CUPRONICKEL = register("cupronickel", 0xDC8056, 1300, () -> ReticulaBlocks.MOLTEN_CUPRONICKEL);
 
-	/**
-	 * What the numbers in worlds saved before 2026-12-27 mean: until then this was an enum, and saves held the ordinal. The metals after
-	 * glass moved to Mostly Airtight for a day; chrome and stainless steel still live there.
-	 */
-	private static final List<String> OLD_ORDER = List.of("copper", "gold", "iron", "debris", "netherite", "steel", "glass", "tin", "zinc", "nickel",
-			"bronze", "brass", "cupronickel", "chrome", "stainless_steel");
-
 	/** By id, as casting recipes write it. Ours go without their namespace ("copper"), other mods' with it ("mostly_airtight:tin"). */
 	public static final Codec<MoltenMetal> CODEC = Codec.STRING.comapFlatMap(name -> {
 		final MoltenMetal metal = byName(name);
@@ -197,15 +190,6 @@ public final class MoltenMetal {
 		return id == null ? null : byId(id);
 	}
 
-	/** See {@link #OLD_ORDER}. */
-	static @Nullable MoltenMetal byOldNumber(final int number) {
-		if (number < 0 || number >= OLD_ORDER.size()) {
-			return null;
-		}
-		final String name = OLD_ORDER.get(number);
-		return METALS.stream().filter(metal -> metal.getName().equals(name)).findFirst().orElse(null);
-	}
-
 	static void save(final ValueOutput output, final String key, final @Nullable MoltenMetal metal) {
 		if (metal != null) {
 			output.putString(key, metal.getSerializedName());
@@ -213,6 +197,6 @@ public final class MoltenMetal {
 	}
 
 	static @Nullable MoltenMetal load(final ValueInput input, final String key) {
-		return input.getString(key).map(MoltenMetal::byName).orElseGet(() -> byOldNumber(input.getIntOr(key, -1)));
+		return input.getString(key).map(MoltenMetal::byName).orElse(null);
 	}
 }

@@ -1869,8 +1869,6 @@ public class ReticulaBlocks {
 		CORE_BURNER = registerBlock("core_burner", CoreBurnerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TNT));
 
 		TOOL_BENCH = registerBlock("tool_bench", ToolBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion());
-		// The assembly anvil became part of the tool bench on 2026-12-29.
-		BuiltInRegistries.BLOCK.addAlias(Reticula.id("assembly_anvil"), Reticula.id("tool_bench"));
 		CRAFTING_BENCH = registerBlock("crafting_bench", CraftingBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion());
 		SAWMILL = registerBlock("sawmill", SawmillBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE));
 		ENCHANTING_INFUSER = registerBlock("enchanting_infuser", EnchantingInfuserBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE));
@@ -1995,7 +1993,6 @@ public class ReticulaBlocks {
 		STEEL_CASING = registerBlock("steel_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		RIBBED_CASING = registerBlock("ribbed_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		LID_CASING = registerBlock("lid_casing", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
-		BuiltInRegistries.BLOCK.addAlias(Reticula.id("fire_bricks"), Reticula.id("fireclay_bricks"));
 		MACHINE_CONTROLS = registerBlock("machine_controls", MachineControlsBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON).lightLevel(state -> state.getValue(WorkingBlock.LIT) ? 6 : 0));
 		ITEM_HATCH = registerBlock("item_hatch", ItemHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
 		PIPE_HATCH = registerBlock("pipe_hatch", PipeHatchBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 9.0F).sound(BlockSoundSets.IRON));
